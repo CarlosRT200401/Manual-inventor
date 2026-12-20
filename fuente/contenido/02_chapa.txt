@@ -1,0 +1,120 @@
+=== intro section=especiales
+Inventor tiene <b>entornos especializados</b> que hacen en minutos lo que a mano llevaría horas. Con <b>chapa metálica</b> diseñas piezas plegadas (guardas, cajas, soportes) y obtienes el <b>desarrollo plano</b> exacto para cortar con láser y plegar, con el factor K y los alivios calculados solos. Con el <b>Generador de estructuras</b> dibujas un esqueleto de líneas y Inventor coloca perfiles normalizados (tubos, IPE, angulares), los corta a inglete y saca la lista de cortes. Con <b>Tubos y tuberías</b> y <b>Cable y arnés</b> enrutas tuberías, mangueras y cables dentro del ensamble. Con <b>Design Accelerator</b> calculas y generas engranajes, ejes, rodamientos, uniones atornilladas, chavetas y resortes según norma. El <b>Centro de contenido</b> es una biblioteca con miles de tornillos, tuercas, arandelas, rodamientos y perfiles listos para insertar.
+
+Al terminar podrás diseñar la guarda, el bastidor y la transmisión del reductor con elementos normalizados y calculados, y pasar los planos de corte al taller.
+
+=== tree after=c-reglas title="Valores por defecto de chapa (Sheet Metal Defaults)"
+Usar regla de espesor :: si está marcado manda el espesor de la regla; si no, escribes el espesor de esta pieza.
+Regla de chapa (Sheet Metal Rule) :: conjunto de valores guardado con nombre (por ejemplo "Acero 2 mm"). Botón lápiz para editarla.
+  Pestaña Chapa :: material y espesor.
+    Material :: el de la chapa.
+    Espesor :: el de la plancha.
+    Distancia de separación (Gap) :: holgura entre caras en esquinas.
+    Estilo de desarrollo :: método de cálculo del desarrollo.
+      Factor K lineal :: posición de la fibra neutra (0,3 a 0,5 típico; 0,44 por defecto). Más bajo = más estiramiento.
+      Tabla de plegado :: valores medidos en tu plegadora para cada espesor y radio. El método más exacto.
+      Ecuación personalizada :: fórmula propia.
+  Pestaña Plegado :: cómo se doblan las esquinas.
+    Radio :: radio interior del plegado (normalmente igual al espesor).
+    Forma de alivio :: corte en la esquina para que la chapa no se rasgue: rectangular, redondo o ninguno.
+    Anchura / profundidad de alivio :: tamaño del corte.
+    Transición de plegado :: ninguna, intersección, línea recta, arco, recorte.
+  Pestaña Esquina :: esquinas donde se juntan tres caras: forma del alivio, tamaño.
+Estilo de desarrollo :: puede diferir de la regla para esta pieza.
+
+=== tree after=c-operaciones title="Pestaña Chapa: todas las operaciones"
+Cara (Face) :: crea la primera pared desde un perfil cerrado (como una extrusión de espesor fijo).
+Pestaña de contorno (Contour Flange) :: desde un perfil abierto (una "U", una "L") crea la chapa ya doblada con radios automáticos. La forma más rápida de hacer canales y perfiles.
+  Perfil :: línea abierta.
+  Arista :: opcional, para extender a lo largo de una arista.
+  Extensión :: distancia, desde-hasta, ancho.
+Pestaña (Flange) :: dobla una pared desde una arista.
+  Aristas :: una o varias; modo bucle para todo el contorno.
+  Altura :: distancia y desde dónde medirla (exterior, interior, tangente).
+  Ángulo :: 90° por defecto.
+  Posición del plegado :: dentro de la cara, desde la cara, fuera de la cara, tangente.
+  Ancho :: arista completa, ancho, desfase, desde-hasta.
+Dobladillo (Hem) :: pliega el borde sobre sí mismo para eliminar filos: simple, gota, enrollado, doble.
+Pliegue (Bend) :: une dos caras separadas con un plegado.
+Plegado (Fold) :: dobla una cara existente a lo largo de una línea de boceto.
+Redondeo de esquina (Corner Round) :: redondea las esquinas vivas del contorno.
+Chaflán de esquina :: achaflana esas esquinas.
+Unión de esquina (Corner Seam) :: cierra o define la junta entre dos pestañas adyacentes (solapada, a tope, simétrica).
+Rasgado (Rip) :: abre una chapa cerrada (por ejemplo un tubo de chapa) para poder desarrollarla.
+Corte (Cut) :: corta un perfil a través de la chapa; opción "cortar a través del pliegue" para que el agujero se mantenga al desarrollar.
+Herramienta de punzonado (Punch Tool) :: inserta formas normalizadas (persianas, embuticiones, agujeros especiales) desde una biblioteca .ide.
+Pestaña solevada (Lofted Flange) :: transición entre dos perfiles (rectángulo a círculo) con plegado por facetas o conformado.
+Pestaña de contorno enrollada (Contour Roll) :: chapa curvada por rodillos alrededor de un eje.
+Desdoblar / Redoblar (Unfold/Refold) :: desdobla temporalmente para añadir un corte sobre la chapa plana y luego vuelve a doblar.
+Convertir en chapa :: transforma una pieza normal de espesor uniforme en chapa.
+Crear desarrollo (Flat Pattern) :: genera la chapa plana (ver siguiente apartado).
+
+=== tree after=c-desarrollo title="Desarrollo: lo que puedes hacer sobre la chapa plana"
+Editar orientación del desarrollo :: qué cara queda arriba y alineación horizontal o vertical.
+Extensión del desarrollo :: tamaño del rectángulo envolvente (para comprar plancha).
+Guardar copia como (DXF/DWG) :: exporta el contorno para láser.
+  Capas :: contorno exterior, interior, líneas de plegado arriba/abajo, punzonados. Puedes apagar o renombrar capas según tu máquina.
+  Versión de archivo :: versión de AutoCAD.
+  Convertir splines a polilíneas :: para máquinas que no leen splines.
+Notas de plegado en el plano :: dirección, ángulo y radio de cada plegado en el dibujo del desarrollo.
+Tabla de plegados :: en el plano, lista de plegados con su orden.
+
+=== tree after=e-frame title="Pestaña Diseño > Estructura: Generador de estructuras"
+Insertar (Insert Frame) :: coloca perfiles sobre líneas de un esqueleto.
+  Selección de miembro :: familia del perfil.
+    Norma :: ISO, DIN, ANSI...
+    Familia :: tubo cuadrado, IPE, UPN, angular, redondo...
+    Tamaño :: por ejemplo 40x40x3.
+    Material y aspecto :: del perfil.
+  Orientación :: giro del perfil y desfase horizontal/vertical respecto a la línea, punto de anclaje (centro, esquinas).
+  Ubicación :: aristas o dos puntos donde se coloca cada miembro.
+  Nombre de archivos :: dónde guardar cada perfil.
+Cambiar (Change) :: sustituye tamaño o familia de miembros ya colocados.
+Inglete (Miter) :: corta dos miembros a 45° en la unión; separación de corte y bisectriz.
+Muesca (Notch) :: corta un perfil con la forma del otro (uniones en "T" de tubos).
+Recortar/Alargar a cara :: termina miembros contra una cara.
+Recortar a estructura (Trim to Frame) :: termina dos miembros uno contra otro.
+Alargar o acortar miembro :: ajusta el largo con un valor.
+Remate de extremo (End Treatment) :: placas de cierre en extremos.
+Reutilizar (Reuse) :: un mismo miembro en otro sitio sin crear archivo nuevo.
+Actualizar :: tras cambiar el esqueleto, recalcula los perfiles.
+Información de miembro :: longitud, cortes, ángulos (para la lista de cortes).
+Análisis de estructura (Entornos) :: cálculo por vigas: cargas, apoyos, diagramas de momento y cortante, deformada.
+
+=== tree after=e-tuberias title="Tubos y tuberías (Tube &amp; Pipe)"
+Ejecuciones (Runs) :: contenedor de las tuberías dentro del ensamble.
+Estilos de tubos y tuberías :: material, norma, diámetro, tipo de unión (soldada, roscada, con brida) y accesorios por defecto.
+Nueva ruta (Route) :: dibuja el recorrido.
+  Modo automático :: Inventor propone codos a 90° o 45° entre dos puntos.
+  Modo manual :: vas punto a punto con la brújula 3D.
+  Ruta flexible :: para mangueras (curva suave con longitud).
+Poblar ruta :: coloca tubos y codos según el estilo.
+Insertar accesorio :: válvulas, bridas, tes desde el Centro de contenido.
+Conectar accesorios :: une extremos.
+Informe ISOGEN :: isométricos de tubería para fabricación.
+Cable y arnés (Cable &amp; Harness) :: cables, mazos y cintas planas: conectores con pines, longitud real de cada cable, lista de corte y planos de mazo (Nailboard).
+
+=== tree after=e-da title="Design Accelerator: qué calcula cada generador"
+Uniones atornilladas (Bolted Connection) :: coloca tornillo, arandelas y tuerca en agujeros, con la longitud correcta. Pestaña cálculo: precarga, cizalla, presión en rosca.
+Pasadores / chavetas / estrías :: dimensiona por norma y calcula presión admisible.
+Ejes (Shaft) :: dibuja un eje por tramos (cilindro, cono, chaflán, ranura de anillo, chavetero, rosca). Pestaña cálculo: apoyos, cargas, diagramas de momento flector y deflexión.
+Engranajes rectos (Spur Gears) :: módulo, número de dientes, ancho, ángulo de presión, desplazamiento del perfil; calcula resistencia según ISO 6336 o DIN 3990 y genera la geometría del diente.
+Engranajes helicoidales, cónicos, sinfín :: igual para otros tipos.
+Rodamientos (Bearing) :: elige por diámetro y calcula vida L10 a partir de carga y velocidad.
+Correas y cadenas :: transmisiones por correa en V, dentada o cadena de rodillos con tensores.
+Levas :: disco, lineal o cilíndrica a partir de una ley de movimiento.
+Resortes :: compresión, tracción, torsión y Belleville, con cálculo de fuerzas y fatiga.
+Uniones soldadas :: cálculo de cordones.
+Calculadoras (sin geometría) :: tolerancias y ajustes, uniones por presión, frenos, potencia, tornillos de potencia.
+Manual del ingeniero (Engineer's Handbook) :: teoría y fórmulas de cada cálculo.
+
+=== tree after=e-cc title="Centro de contenido (Content Center)"
+Colocar desde el Centro de contenido :: en ensamble, Colocar > Colocar desde el Centro de contenido.
+  Árbol de categorías :: Fijaciones (pernos, tuercas, arandelas, pasadores), Perfiles estructurales, Ejes, Rodamientos, Tubos y tuberías, Piezas de molde...
+  Filtros :: norma (ISO, DIN, ANSI, JIS), por ejemplo solo ISO.
+  Vista de tabla :: elegir tamaño y longitud en una tabla.
+  AutoDrop :: arrastras el tornillo a un agujero y él solo detecta el diámetro y la longitud.
+  Como personalizado / como estándar :: estándar = archivo de solo lectura compartido; personalizado = copia editable.
+Editor del Centro de contenido :: crear bibliotecas propias de solo lectura o lectura-escritura con tus piezas de catálogo.
+Publicar pieza :: convierte una iPart o pieza paramétrica tuya en familia del Centro de contenido.
+Actualizar :: refresca piezas cuando la biblioteca cambia de versión.

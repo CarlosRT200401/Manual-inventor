@@ -1,0 +1,154 @@
+=== intro section=optimizacion
+<b>Optimizar</b> es dejar que el ordenador busque la mejor pieza. Hay dos caminos. La <b>optimización paramétrica</b> prueba combinaciones de medidas que tú eliges (espesor de 10 a 16 mm, radio de 3 a 8) y te dice cuál cumple los límites con menos masa. La <b>optimización topológica</b>, que en Inventor se llama <b>Generador de forma</b> (Shape Generator), parte de un bloque de material y quita todo lo que no trabaja, dejando una forma orgánica parecida a un hueso. Aquí aprendes las dos, con cada opción explicada, y el flujo completo para pasar de la forma "nube" que propone el generador a una pieza real que se puede fabricar y validar.
+
+=== tree after=generador-de-forma-shape-generator title="Generador de forma: botón por botón"
+Generador de forma (Modelo 3D > Explorar) :: abre el entorno de optimización topológica sobre la pieza actual.
+  Estudio :: como en Análisis de tensión, puedes tener varios estudios por pieza.
+Material :: material de la pieza (necesita E, Poisson y densidad).
+Restricciones :: fija, de pasador, sin fricción (las mismas que en Análisis de tensión). Pon las sujeciones reales; si están mal, la forma resultante no sirve.
+Cargas :: fuerza, presión, momento, rodamiento, gravedad, cargas de cuerpo, remota.
+  Varios casos de carga :: si la pieza trabaja de varias maneras (carga de trabajo, de montaje, golpe lateral), defínelas como casos distintos para que la forma resista todas; si las sumas en un solo caso, la forma solo resiste la combinación.
+Conservar región (Preserve Region) :: volumen que el generador no puede quitar.
+  Geometría :: cara, cuerpo o caja/cilindro alrededor de agujeros, apoyos y zonas de unión.
+  Desfase / espesor :: cuánto material mínimo dejar alrededor (por ejemplo 5 mm alrededor de cada agujero).
+  Forma :: envolvente de caja o cilindro.
+Plano de simetría :: obliga a que el resultado sea simétrico respecto a uno, dos o tres planos (más fácil de fabricar y de remodelar).
+Configuración del generador de forma :: objetivos y límites.
+  Objetivo :: maximizar la rigidez (la opción del generador de Inventor).
+  Reducción de masa :: porcentaje a quitar (60% = queda el 40%) o masa objetivo en kg.
+  Tamaño mínimo de miembro (Minimum Member Size) :: espesor mínimo de cualquier nervio o barra; ponlo según tu proceso (3 a 5 mm en fresado o fundición, menos en impresión 3D).
+  Resolución de malla :: tamaño de elemento del cálculo; más fino = formas con más detalle y cálculo más lento. Empieza grueso para explorar y afina al final.
+  Opciones avanzadas :: control de malla, tolerancias de convergencia.
+Generar forma (Generate Shape) :: ejecuta la optimización. Muestra la masa conservada.
+Resultados :: la forma como malla, con regulador de densidad para ver más o menos material.
+Subir de nivel la forma (Promote Shape) :: envía la malla resultante al entorno de pieza como cuerpo de malla de referencia.
+Exportar :: STL u OBJ para impresión 3D o para trabajar la malla en otro programa.
+
+=== html end=optimizacion
+<h3 id="o-flujo">Flujo completo: de la forma del generador a la pieza fabricable</h3>
+<ol class="steps">
+  <li><b>Duplica la pieza</b> o crea un estado de modelo "Optimizada": nunca trabajes sobre el original validado.</li>
+  <li>En el generador define cargas y restricciones <b>iguales a las del análisis de tensión</b> que ya validaste. Usa varios casos de carga si la pieza trabaja de varias formas.</li>
+  <li><b>Conservar región</b> alrededor de cada agujero, del alojamiento del eje y de las caras de apoyo, con un margen de 3 a 5 mm.</li>
+  <li><b>Simetría</b> si el diseño lo admite. Empieza con reducción de masa moderada (40–50%) y resolución gruesa: varios intentos rápidos enseñan más que uno lento.</li>
+  <li><b>Generar forma</b> y mira la malla: ¿por dónde viaja la carga? Las barras que aparecen son los caminos de carga.</li>
+  <li><b>Subir de nivel</b> la forma. En la pieza aparece como cuerpo de malla de referencia.</li>
+  <li><b>Remodela por encima</b> con herramientas de sólidos: bocetos sobre planos de simetría siguiendo la silueta de la malla, extrusiones, empalmes grandes, nervios y vaciados. Para formas orgánicas usa <b>Forma libre</b> y ajusta la jaula a la malla. Piensa en el proceso: en fresado, caras planas y radios de herramienta; en fundición, ángulos de salida y espesores uniformes; en impresión 3D, puedes acercarte mucho a la forma orgánica.</li>
+  <li>Si la malla es sencilla, prueba a convertirla directamente a sólido (comando de malla a BRep o el complemento Mesh Enabler, según la versión); el resultado suele ser pesado y difícil de editar, por eso remodelar suele ser mejor.</li>
+  <li><b>Valida</b> la pieza nueva con un <b>Análisis de tensión</b> y comprueba factor de seguridad, desplazamiento y convergencia. El generador no garantiza resistencia: solo reparte el material.</li>
+  <li>Compara masa y FS con la pieza original y documenta la decisión.</li>
+</ol>
+<div class="tip"><b>Caso del proyecto</b>En la base MR-001 el cálculo a mano da FS ≈ 67: tiene muchísimo material de sobra. Con un 60% de reducción el generador propone pasar de 3,38 kg a 1,35 kg; la pieza remodelada debe volver a analizarse antes de aceptarla.</div>
+
+<h3 id="o-comparar">Paramétrica, generador de forma o diseño generativo: cuál usar</h3>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Herramienta</th><th>Qué varía</th><th>Resultado</th><th>Cuándo usarla</th></tr></thead>
+  <tbody>
+    <tr><td>Tabla paramétrica (Inventor)</td><td>Medidas que tú eliges</td><td>La mejor combinación de valores</td><td>La forma ya es buena; solo falta afinar espesores y radios</td></tr>
+    <tr><td>Generador de forma (Inventor)</td><td>Dónde hay material dentro de un volumen</td><td>Una malla orientativa que remodelas</td><td>Aligerar una pieza existente; ideas de forma en minutos, en tu PC</td></tr>
+    <tr><td>Diseño generativo (Fusion)</td><td>La forma completa, con procesos de fabricación y materiales</td><td>Decenas de diseños sólidos ya fabricables para comparar</td><td>Piezas nuevas con objetivos de masa o coste, varios materiales y procesos</td></tr>
+  </tbody>
+</table></div>
+
+=== intro section=generativo
+El <b>diseño generativo</b> es el paso siguiente a la optimización topológica: en lugar de pedir "quita material de este bloque", le dices al programa <b>qué debe conectar</b>, <b>qué espacio no puede ocupar</b>, <b>qué cargas</b> soporta y <b>cómo se fabricará</b>, y la nube calcula decenas de soluciones distintas con varios materiales y procesos (impresión 3D, fresado de 3 y 5 ejes, fundición, corte 2D). Tú eliges comparando masa, coste, factor de seguridad y desplazamiento. En el ecosistema de Autodesk vive en <b>Fusion</b>; desde Inventor envías la geometría con la pestaña <b>Fusion</b> o con STEP y traes el resultado de vuelta.
+
+=== tree after=generativo title="Fusion > Diseño generativo: todas las opciones"
+Configuración del estudio :: tipo de estudio generativo y unidades.
+Espacio de diseño (Design Space) :: dónde puede y no puede haber material.
+  Conservar geometría (verde) :: cuerpos que deben quedar tal cual: aros de agujeros, bridas, caras de apoyo.
+  Geometría de obstáculo (rojo) :: zonas prohibidas: espacio del eje, de la llave para apretar tornillos, otras piezas.
+    Desfase de obstáculo :: holgura alrededor de los obstáculos.
+  Forma inicial (Starting Shape) :: opcional; una forma de partida que el solver modifica.
+  Plano de simetría :: soluciones simétricas.
+Casos de carga (Load Cases) :: cada situación de trabajo con sus restricciones y cargas.
+  Restricciones :: fija, pasador, sin fricción, desplazamiento impuesto.
+  Cargas :: fuerza, presión, momento, carga de rodamiento, fuerza remota, gravedad.
+  Varios casos :: el resultado debe resistir todos por separado.
+Objetivos (Objectives) :: qué buscar.
+  Minimizar masa :: con un factor de seguridad objetivo (por ejemplo 2).
+  Maximizar rigidez :: con un objetivo de masa.
+  Límites :: desplazamiento máximo, frecuencia mínima (en algunas versiones).
+Fabricación (Manufacturing) :: restricciones de proceso; puedes marcar varios a la vez y obtendrás soluciones para cada uno.
+  Sin restricciones :: la forma más eficiente (normalmente para impresión 3D).
+  Aditiva :: orientación de construcción, ángulo de voladizo máximo, espesor mínimo.
+  Fresado 2,5 / 3 / 5 ejes :: direcciones de herramienta y diámetro mínimo de herramienta.
+  Corte 2D :: chorro de agua, láser o plasma (formas extruidas).
+  Fundición a presión :: dirección de desmoldeo y espesores.
+Materiales :: lista de materiales candidatos (aluminio, acero, titanio, plásticos); cada uno da soluciones distintas.
+Precomprobación y generar :: comprueba que todo esté definido y envía a la nube (consume créditos o requiere la extensión correspondiente).
+Explorar (Explore) :: los resultados.
+  Miniaturas / gráfico de dispersión :: compara soluciones por masa, coste, FS, desplazamiento, material y proceso.
+  Filtros :: oculta lo que no cumple.
+  Iteraciones :: ver cómo evolucionó cada solución.
+  Comparar :: dos o más lado a lado.
+Crear diseño desde el resultado :: convierte el resultado en geometría editable.
+  Desde malla :: la forma tal cual.
+  Desde contorno / BRep :: sólido con historia (en procesos 2,5 ejes y corte 2D) que puedes editar.
+  T-Spline :: forma libre editable para afinar.
+Volver a Inventor :: exporta STEP o usa la pestaña Fusion de Inventor para traer el diseño a tu ensamble.
+
+=== intro section=post
+Calcular es fácil; <b>creerse el resultado</b> es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el <b>informe técnico</b> y cómo comprobar con una <b>cuenta a mano</b> que el orden de magnitud es correcto. Un FEA sin verificación es una ilustración bonita, no una prueba de ingeniería.
+
+=== tree after=lo-que-hay-que-mirar-en-orden title="Lista de comprobación antes de dar por bueno un FEA"
+Unidades :: ¿N y mm?, ¿MPa?, ¿la carga es 3 000 N y no 3 000 kN?
+Material :: ¿tiene E, Poisson, densidad y límite elástico reales? ¿Es el del estado de fabricación?
+Restricciones :: ¿la deformada se mueve como imaginabas? ¿Hay zonas que deberían moverse y no lo hacen?
+Cargas :: ¿la suma de reacciones coincide con la suma de cargas? ¿Dirección y cara correctas?
+Malla :: ¿2 o 3 elementos en los espesores? ¿convergencia por debajo del 10%?
+Singularidades :: ¿el máximo está en una arista viva, en el borde de una restricción o en el punto de una carga puntual? Entonces no es el valor real.
+Contactos :: ¿hay piezas que se atraviesan? ¿la presión de contacto es razonable?
+Hipótesis lineal :: ¿la tensión máxima es menor que el límite elástico y el desplazamiento pequeño frente al tamaño de la pieza? Si no, hace falta un análisis no lineal.
+Cálculo a mano :: ¿el mismo orden de magnitud que un cálculo simplificado de vigas o placas?
+Factor de seguridad :: ¿supera el objetivo con cargas mayoradas y en el caso más desfavorable?
+
+=== html before=anexos
+<!-- ================= 15 NUEVAS ================= -->
+<section id="nuevas" class="band">
+  <div class="wrap">
+    <h2>15. Tecnologías nuevas y hacia dónde va el diseño mecánico <span class="tag new">tendencias</span></h2>
+    <p class="lead">Las herramientas cambian rápido. Este módulo resume las tecnologías que se están extendiendo en diseño y simulación, cómo se relacionan con Inventor y qué conviene aprender después de dominar el resto del manual. Las funciones exactas cambian en cada versión: revisa <span class="path">Ayuda › Novedades</span> de tu Inventor y de Fusion.</p>
+    <div class="intro"><b>Qué vas a poder hacer con este tema</b>
+    <p>Entender qué son el diseño generativo, la optimización topológica, las estructuras reticulares (lattice), la simulación en la nube y en tiempo real, la simulación sin malla, la IA aplicada al CAD, la automatización con la API y el gemelo digital, y decidir cuándo vale la pena usarlas en tus proyectos.</p></div>
+
+    <h3 id="n-mapa">Mapa de tecnologías</h3>
+<h3 id="n-ruta">Qué aprender después de este manual</h3>
+<ol class="steps">
+  <li><b>Domina la validación</b>: convergencia, singularidades y verificación a mano (módulos 9 y 14). Es lo que separa a quien colorea modelos de quien hace ingeniería.</li>
+  <li><b>Aprende iLogic y un poco de la API</b>: automatizar te ahorra más horas que cualquier comando nuevo.</li>
+  <li><b>Haz un diseño generativo completo</b> en Fusion con la base MR-001: conserva agujeros y alojamiento, obstáculo en el espacio del eje, dos casos de carga, aluminio y acero, fresado de 3 ejes e impresión 3D. Compara con lo que dio el Generador de forma.</li>
+  <li><b>Diseña una pieza para impresión 3D</b> con estructura reticular interior y valídala.</li>
+  <li><b>Pasa a Inventor Nastran</b> cuando necesites no linealidad, fatiga o vibraciones.</li>
+  <li><b>Sigue las novedades</b>: cada versión de Inventor y Fusion añade funciones de automatización e IA; revisa la página de novedades al actualizar.</li>
+</ol>
+  </div>
+</section>
+
+=== tree after=n-mapa title="Tecnologías nuevas: qué son y dónde las encuentras"
+Optimización topológica :: quitar el material que no trabaja dentro de un volumen. En Inventor: Generador de forma (módulo 12).
+Diseño generativo :: muchas soluciones automáticas según objetivos, materiales y procesos; en la nube. En Autodesk: Fusion (módulo 13).
+Estructuras reticulares (lattice) :: rellenar el interior de una pieza impresa en 3D con celdas repetidas (giroides, panales, rejillas) para aligerar, absorber impactos o disipar calor.
+  Dónde :: Fusion (diseño volumétrico y extensiones de fabricación aditiva), Netfabb y otros programas de fabricación aditiva.
+  Variables :: tipo de celda, tamaño de celda, espesor de barra, gradación (más denso donde hay más tensión).
+Fabricación aditiva metálica y polimérica :: diseñar para impresión: sin ángulos de desmoldeo, con voladizos menores de unos 45°, soportes mínimos y orientación de construcción.
+  En Inventor :: Entornos > Impresión 3D prepara la pieza, orientación y exportación (STL, 3MF).
+Simulación en la nube :: el cálculo se ejecuta en servidores, no en tu PC: muchos casos a la vez y modelos grandes sin bloquear tu equipo.
+  Fusion Simulation :: estático, modal, térmico, pandeo, no lineal, simulación de eventos (caídas e impactos), moldeo por inyección y estudios electrónicos, según la licencia.
+Simulación en tiempo real y sin malla :: resultados aproximados mientras cambias la geometría, sin preparar una malla.
+  Ejemplos del mercado :: Ansys Discovery (tiempo real con GPU), Altair SimSolid (sin malla, ensambles grandes). Sirven para explorar rápido; la validación final sigue siendo un FEA convencional con convergencia.
+IA aplicada al CAD :: funciones que automatizan tareas repetitivas.
+  Planos automáticos :: generar vistas, cotas y lista de piezas de forma automática (Fusion ya ofrece dibujos automatizados).
+  Restricciones automáticas de boceto :: proponer cotas y restricciones para dejar un boceto completo.
+  Asistentes de texto :: preguntar en lenguaje natural cómo hacer algo o pedir una acción.
+  Búsqueda de piezas similares :: encontrar piezas parecidas en bibliotecas para reutilizarlas.
+Automatización con la API de Inventor :: todo lo que haces con el ratón se puede programar en VB.NET, C# o Python (vía COM).
+  iLogic :: reglas dentro de Inventor (módulo 4).
+  Complementos (Add-ins) :: aplicaciones propias con botones en la cinta.
+  Agentes de IA conectados a Inventor :: este mismo manual se construyó así: un asistente de IA controló Inventor por la API para crear las piezas, el ensamble, el plano, los estudios y las capturas.
+Integración Inventor–Fusion :: la pestaña Fusion de Inventor envía modelos para usar diseño generativo, CAM o simulación en la nube y trae los resultados.
+Gemelo digital (Digital Twin) :: modelo 3D conectado a los datos reales de la máquina en funcionamiento (sensores) para predecir mantenimiento y comparar con la simulación.
+Colaboración en la nube y PDM :: Vault, Autodesk Docs y Fusion Manage: datos en un servidor central, revisiones, flujos de aprobación y acceso desde cualquier lugar.
+Realidad aumentada y virtual :: revisar diseños a escala real con gafas o tabletas antes de fabricar.
+Diseño de fábricas :: Factory Design Utilities para distribuir máquinas y transportadores en una planta en 2D y 3D.
+

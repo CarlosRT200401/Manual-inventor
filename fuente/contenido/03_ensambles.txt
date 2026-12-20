@@ -1,0 +1,103 @@
+=== intro section=ensambles
+Un <b>ensamble</b> (.iam) junta piezas y define cómo se tocan y cómo se mueven entre sí, igual que en la máquina real. Aquí aprendes a colocar componentes, fijar el primero, unirlos con <b>uniones</b> (la forma moderna, un clic por relación) o con <b>restricciones</b> clásicas, a dar movimiento (giro del eje, engranajes que arrastran), a detectar <b>piezas en conflicto</b> y <b>choques</b>, a diseñar de arriba hacia abajo (<b>top-down</b>) con un esqueleto maestro, a crear variantes con estados de modelo y vistas de diseño, a mantener rápidos los ensambles grandes y a sacar la <b>lista de materiales</b>. También verás las <b>presentaciones</b> (.ipn) para despieces animados.
+
+Al terminar tendrás el reductor completo montado, moviéndose, sin interferencias, con su lista de materiales y su vista explosionada.
+
+=== tree after=a-colocar title="Pestaña Ensamblar: panel Componente"
+Colocar (Place, P) :: inserta una pieza o subensamble existente. Clic derecho > Colocar fijo en el origen para el primero.
+  Colocar desde el Centro de contenido :: tornillería y perfiles normalizados.
+  Colocar componentes importados :: STEP, SolidWorks, Creo, CATIA... (AnyCAD: se pueden mantener vinculados al original).
+  Colocar desde Vault / desde Fusion :: según los complementos.
+Crear (Create) :: crea una pieza nueva dentro del ensamble (in situ), dibujando sobre las caras de las otras piezas.
+Patrón (Pattern) :: repite componentes.
+  Asociativo :: sigue un patrón de operación de una pieza (un tornillo en cada agujero del patrón).
+  Rectangular / circular :: filas o alrededor de un eje.
+Simetría (Mirror) :: crea la versión espejo de componentes (archivos nuevos para piezas asimétricas).
+Copiar (Copy) :: copia componentes como archivos nuevos independientes.
+Sustituir (Replace) :: cambia un componente por otro manteniendo restricciones cuando la geometría se parece.
+Fijar / Liberar (Grounded) :: un componente fijo no se mueve; al menos uno debe estarlo.
+Mover / Girar libre :: mover a mano (respeta restricciones si existen al soltar; usa clic derecho > Mover libre para ignorarlas temporalmente).
+Activar / Editar :: doble clic en una pieza para editarla dentro del ensamble; el resto se ve transparente.
+Hacer adaptativo :: la pieza toma su tamaño de la geometría de otras (ver Top-Down).
+
+=== tree after=a-uniones title="Unión (Joint, J): cada tipo"
+Automática :: Inventor deduce el tipo según las caras elegidas.
+Rígida :: sin movimiento (soldada, atornillada).
+Rotacional :: gira alrededor de un eje (eje en rodamiento, bisagra).
+Corredera :: se desliza en una dirección (guía lineal).
+Cilíndrica :: gira y desliza a lo largo del mismo eje (pistón en cilindro).
+Plana :: se mueve sobre un plano (pieza sobre mesa).
+Esférica :: gira en todas direcciones (rótula).
+Parámetros comunes :: en todas las uniones.
+  Origen 1 / Origen 2 :: punto y ejes de cada pieza que se harán coincidir (centro de un círculo, punto medio de arista, centro de cara).
+  Alinear :: invierte la orientación.
+  Desfase / Espacio entre caras :: separación entre orígenes.
+  Pestaña Límites :: ángulo o distancia mínima y máxima (por ejemplo una puerta que solo abre 110°).
+  Animar :: vista previa del movimiento.
+  Bloquear / Proteger :: clic derecho en la unión; bloquea el grado de libertad temporalmente.
+
+=== tree after=a-restricciones title="Restringir (Constrain, C): cada tipo"
+Pestaña Ensamblaje :: relaciones de posición.
+  Coincidencia (Mate) :: caras enfrentadas, ejes coincidentes, punto con punto.
+    Solución :: Coincidencia (caras opuestas) o Al ras (Flush, caras en el mismo sentido).
+    Desfase :: distancia entre las caras.
+  Ángulo :: ángulo entre caras o aristas: dirigido, no dirigido o con referencia explícita.
+  Tangente :: cilindro o esfera tocando una cara o cilindro (interior o exterior).
+  Inserción (Insert) :: tornillo en agujero en un paso: ejes coincidentes y caras al ras.
+  Simetría :: dos componentes simétricos respecto a un plano.
+Pestaña Movimiento :: relaciones de transmisión.
+  Rotación :: dos piezas giran con una relación (engranajes): relación o número de dientes, sentido directo o inverso.
+  Rotación-traslación :: piñón y cremallera: distancia por vuelta.
+Pestaña Transicional :: una cara sigue a otra mientras se mueve (leva y seguidor).
+Pestaña Conjunto de restricciones :: alinear sistemas de coordenadas de usuario (UCS) de dos piezas.
+Conducir (Drive) :: clic derecho en una restricción de ángulo o distancia > Conducir: anima de un valor a otro, con pasos, y detecta colisiones durante el movimiento.
+Grados de libertad :: Vista > Grados de libertad muestra las flechas de lo que aún puede moverse.
+
+=== tree after=a-estados title="Vistas de diseño y otras representaciones"
+Vista de diseño (Design View) :: guarda visibilidad, colores y cámara sin cambiar el modelo. Ejemplo: "Explosion_Visual", "Sin tapa".
+  Bloquear :: impide que se cambie al trabajar.
+  Asociativa :: en planos, la vista sigue los cambios de la vista de diseño.
+Posicional (Positional) :: guarda posiciones de movimiento (cilindro recogido / extendido) cambiando valores de restricciones.
+Estado de modelo :: suprime componentes, cambia BOM o iProperties por variante (Sin_Guarda).
+Estado de sustitución :: reemplaza el ensamble por una pieza simplificada para usarla en ensambles mayores.
+
+=== tree after=a-grandes title="Inspeccionar y rendimiento en ensambles"
+Análisis de interferencias :: elige conjuntos de componentes; muestra los volúmenes que se atraviesan en rojo y su volumen.
+Detección de contacto :: con Conducir o arrastre, detiene el movimiento al chocar (activa "Contact Solver" en los componentes).
+Modo Express :: abre solo gráficos; los comandos se activan al cargar completo.
+Simplificar (Simplify) :: crea una pieza ligera del ensamble quitando detalles internos (para enviar a clientes o usar en layouts).
+Nivel de detalle de gráficos :: menos facetas al girar.
+Abrir con estado de sustitución :: no carga las piezas originales.
+Suprimir componentes :: libera memoria (no los carga); Visibilidad solo los oculta.
+Opciones de ensamble :: actualización diferida, carga rápida, abrir componentes en modo de solo lectura.
+
+=== tree after=a-bom title="Lista de materiales (BOM)"
+Vista Modelo :: árbol completo del ensamble (todo, sin agrupar).
+Vista Solo piezas :: todas las piezas en lista plana con cantidades totales (para compras y fabricación).
+Vista Estructurada :: por niveles (primer nivel o todos), con subensambles.
+Estructura de cada componente :: cómo cuenta en la lista.
+  Normal :: se fabrica o compra, aparece.
+  Comprado :: aparece como un solo elemento aunque sea un subensamble (un motor).
+  Fantasma :: el subensamble no aparece, pero sus piezas sí (agrupación solo para modelar).
+  Referencia :: no aparece ni cuenta masa (contexto, piezas de terceros).
+  Inseparable :: subensamble soldado que se trata como unidad.
+Cantidad base y unidades :: piezas por unidad, metros (perfiles, cables), kg.
+Combinar filas con mismo número de pieza :: agrupa idénticos.
+Exportar lista de materiales :: a Excel, CSV o Access.
+Ordenar y renumerar :: números de elemento que usarán los globos del plano.
+
+=== html end=ensambles
+<h3 id="a-presentacion">Presentaciones (.ipn): despieces y animaciones de montaje</h3>
+<p>Archivo &gt; Nuevo &gt; Presentación. Inserta el ensamble y crea "historias" de desplazamientos que puedes reproducir, exportar a vídeo o usar como vista explosionada en el plano.</p>
+
+=== tree after=a-presentacion title="Entorno de presentación"
+Insertar modelo :: elige el ensamble y la vista de diseño.
+Ajustar componentes (Tweak Components) :: mueve o gira componentes; cada ajuste queda como paso de la línea de tiempo.
+  Movimiento :: traslación en X, Y, Z o rotación.
+  Trazo (Trail) :: línea que indica el recorrido del componente en el plano.
+  Duración :: tiempo del paso en la animación.
+Panel de guion gráfico (Storyboard) :: línea de tiempo con todos los pasos; arrastra para reordenar o solapar.
+Instantánea (Snapshot) :: vistas fijas que puedes usar en planos o como imagen.
+Cámara :: captura posiciones de cámara para recorridos.
+Opacidad :: desvanece componentes durante la animación.
+Publicar vídeo / imagen :: AVI o WMV y PNG de alta resolución para manuales de montaje.

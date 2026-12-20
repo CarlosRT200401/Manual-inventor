@@ -1,0 +1,11 @@
+* text=auto
+*.ipt binary
+*.iam binary
+*.idw binary
+*.ipn binary
+*.xlsx binary
+*.pdf binary
+*.jpg binary
+*.png binary
+*.dxf -text
+*.stp -text

@@ -1,0 +1,14 @@
+# Copias automáticas y archivos temporales de Inventor
+OldVersions/
+*.lck
+*.bak
+~$*
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

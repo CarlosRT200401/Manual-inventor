@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Inventor paso a paso</title>
+<meta name="claude:search" content="Manual completo de Autodesk Inventor 2024 en español, paso a paso, construido sobre un proyecto modelo real (soporte de reductor). Cubre piezas, superficies, chapa, estructuras, ensambles, iLogic, planos 2D, gestión de datos y análisis de tensión, con más de cien capturas de pantalla e índice navegable. Guía, tutorial o curso práctico de CAD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a18);--ink:light-dark(#14201d,#e8efe9);--mut:light-dark(#4d5f5a,#a9bbb4);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--line:light-dark(#d9e3df,#2a3a36);--card:light-dark(#f4f8f6,#152522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 14px}
+h3{font-size:22px;margin:34px 0 10px}
+h4{font-size:17px;margin:22px 0 6px}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:4px}
+pre{background:#0d1f1b;color:#e6f5c8;padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.5;position:relative}
+pre code{background:none;padding:0;color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero p{color:var(--lime);font-size:18px;max-width:58ch}
+.hero img{width:100%;border-radius:10px;display:block;box-shadow:0 18px 50px #0006}
+.kpis{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px}
+.kpis b{display:block;font:700 34px/1 "Inter Tight";color:#fff}.kpis span{color:var(--lime);font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.top{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.top a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card)}
+nav.top a:hover,nav.top a:focus-visible{background:var(--deep);color:#fff;outline:none}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+section.band{background:var(--card)}
+.lead{font-size:18px;color:var(--mut);max-width:75ch}
+p,li{max-width:78ch}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:44px;margin:10px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font:700 14px/30px "Inter Tight";text-align:center}
+.path{font-weight:600;color:var(--deep)}
+:root[data-theme=dark] .path{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .path{color:var(--lime)}}
+.tip,.warn{border-left:4px solid var(--deep);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:80ch}
+.warn{border-color:var(--coral)}
+.tip b:first-child,.warn b:first-child{display:block;margin-bottom:2px}
+figure{margin:18px 0;max-width:980px}
+figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.g2 figure{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:"Inter Tight";background:var(--card)}
+.toc{columns:2 340px;column-gap:40px;padding:0;list-style:none}
+.toc>li{break-inside:avoid;margin:0 0 18px}
+.toc>li>a{font:700 18px/1.25 "Inter Tight";text-decoration:none}
+.toc ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
+.toc ul a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--lime);color:var(--deep);vertical-align:middle;margin-left:6px}
+.tag.no{background:#ffe1dc;color:#8a2516}
+.copy{position:absolute;top:8px;right:8px;background:var(--lime);color:var(--deep);border:0;border-radius:6px;padding:6px 10px;font:600 13px Inter;cursor:pointer;min-height:32px}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:6px}
+#lb.on{display:flex}
+footer{background:var(--deep);color:var(--lime);padding:30px 0;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Inventor 2024, paso a paso con un proyecto real</h1>
+      <p>Cada herramienta explicada sobre el mismo proyecto modelo: un soporte de reductor con base, eje, carcasa, guarda de chapa, bastidor, plano y análisis. Sigue el índice o salta directo a lo que necesitas hacer hoy.</p>
+      <div class="kpis">
+        <div><b>14</b><span>módulos</span></div>
+        <div><b>100+</b><span>capturas reales</span></div>
+        <div><b>12</b><span>archivos del proyecto</span></div>
+      </div>
+    </div>
+    <img src="img/06_02_ensamble_restringido.jpg" alt="Ensamble del proyecto modelo MR-100 Reductor en Inventor">
+  </div>
+</header>
+
+<nav class="top" aria-label="Secciones">
+  <div class="scroll">
+    <a href="#indice">Índice</a><a href="#preparacion">Preparación</a><a href="#piezas">1 Piezas</a><a href="#especiales">2 Chapa y estructuras</a><a href="#ensambles">3 Ensambles</a><a href="#automatizacion">4 iLogic</a><a href="#dibujo">5 Planos 2D</a><a href="#datos">6 Datos</a><a href="#fea-fund">7 FEA base</a><a href="#tension">8 Tensión</a><a href="#malla">9 Malla</a><a href="#nastran">10 Nastran</a><a href="#dinamica">11 Dinámica</a><a href="#optimizacion">12 Optimización</a><a href="#generativo">13 Generativo</a><a href="#post">14 Resultados</a><a href="#anexos">Anexos</a>
+  </div>
+</nav>
+
+<!-- ================= INDICE ================= -->
+<section id="indice">
+  <div class="wrap">
+    <h2>Índice: dónde encontrar cada cosa</h2>
+    <p class="lead">Las etiquetas <span class="tag">probado</span> marcan lo que se construyó de verdad en el proyecto modelo; <span class="tag no">no instalado</span> marca módulos que tu Inventor no tiene (se explican igual, paso a paso).</p>
+    <ul class="toc">
+      <li><a href="#preparacion">0. Preparación</a><ul>
+        <li><a href="#p-proyecto">Proyecto modelo y lista de archivos</a></li>
+        <li><a href="#p-ipj">Archivo de proyecto .ipj</a></li>
+        <li><a href="#p-opciones">Opciones de aplicación, documento y unidades</a></li>
+        <li><a href="#p-plantillas">Plantillas y estilos corporativos</a></li></ul></li>
+      <li><a href="#piezas">1. Modelado de piezas avanzado</a><ul>
+        <li><a href="#m-intencion">Estrategia paramétrica e intención de diseño</a></li>
+        <li><a href="#m-parametros">Parámetros de usuario y ecuaciones</a></li>
+        <li><a href="#m-boceto">Boceto totalmente restringido</a></li>
+        <li><a href="#m-operaciones">Extrusión, agujero, patrón, empalme, chaflán</a></li>
+        <li><a href="#m-material">Material e iProperties</a></li>
+        <li><a href="#m-revolucion">Revolución, chavetero y rosca (eje)</a></li>
+        <li><a href="#m-excel">Vincular parámetros con Excel</a></li>
+        <li><a href="#m-estados">Estados de modelo</a></li>
+        <li><a href="#m-multicuerpo">Multicuerpo y Crear componentes</a></li>
+        <li><a href="#m-derivar">Derivar y esqueleto maestro</a></li>
+        <li><a href="#m-superficies">Superficies: solevación, parche, coser</a></li>
+        <li><a href="#m-continuidad">Continuidad G1/G2 y barrido</a></li>
+        <li><a href="#m-analisis">Análisis de cebra, curvatura y desmoldeo</a></li>
+        <li><a href="#m-formalibre">Forma libre (T-Splines)</a></li></ul></li>
+      <li><a href="#especiales">2. Chapa, estructuras, tuberías, Design Accelerator</a><ul>
+        <li><a href="#c-reglas">Chapa: reglas, factor K y alivios</a></li>
+        <li><a href="#c-operaciones">Cara, pestaña, redondeo de esquina, dobladillo</a></li>
+        <li><a href="#c-desarrollo">Desarrollo y exportación a DXF</a></li>
+        <li><a href="#c-solevada">Transición por pestaña solevada</a></li>
+        <li><a href="#e-frame">Generador de estructuras</a></li>
+        <li><a href="#e-tuberias">Tubos y tuberías, cable y arnés</a></li>
+        <li><a href="#e-da">Design Accelerator</a></li>
+        <li><a href="#e-cc">Centro de contenido</a></li></ul></li>
+      <li><a href="#ensambles">3. Ensambles</a><ul>
+        <li><a href="#a-colocar">Colocar y fijar componentes</a></li>
+        <li><a href="#a-uniones">Uniones (Joints)</a></li>
+        <li><a href="#a-restricciones">Restricciones, movimiento, transicional, conducir</a></li>
+        <li><a href="#a-conflictos">Diagnóstico de restricciones en conflicto</a></li>
+        <li><a href="#a-topdown">Diseño Top-Down y piezas adaptativas</a></li>
+        <li><a href="#a-estados">Estados de modelo y vistas de diseño</a></li>
+        <li><a href="#a-grandes">Interferencias y grandes ensambles</a></li>
+        <li><a href="#a-bom">Lista de materiales (BOM)</a></li></ul></li>
+      <li><a href="#automatizacion">4. Automatización y estandarización</a><ul>
+        <li><a href="#i-ilogic">iLogic: reglas, navegador, activadores</a></li>
+        <li><a href="#i-config">Configuradores y formularios</a></li>
+        <li><a href="#i-export">Exportación automática PDF, DXF, STEP</a></li>
+        <li><a href="#i-cc">Personalizar el Centro de contenido</a></li></ul></li>
+      <li><a href="#dibujo">5. Documentación 2D</a><ul>
+        <li><a href="#d-normas">Normas ISO / ASME</a></li>
+        <li><a href="#d-vistas">Vistas base, proyectadas, sección, detalle, rotura</a></li>
+        <li><a href="#d-cotas">Acotado funcional</a></li>
+        <li><a href="#d-iso286">Ajustes y tolerancias ISO 286</a></li>
+        <li><a href="#d-gdt">GD&amp;T y datums</a></li>
+        <li><a href="#d-lista">Lista de piezas y globos</a></li></ul></li>
+      <li><a href="#datos">6. Gestión de datos</a><ul>
+        <li><a href="#g-vinculos">Vínculos rotos y migración</a></li>
+        <li><a href="#g-vault">Vault: revisiones y check-in/out</a></li></ul></li>
+      <li><a href="#fea-fund">7. Fundamentos FEA y preparación</a></li>
+      <li><a href="#tension">8. Análisis de tensión (estático)</a></li>
+      <li><a href="#malla">9. Mallado y convergencia</a></li>
+      <li><a href="#nastran">10. Inventor Nastran (avanzados)</a></li>
+      <li><a href="#dinamica">11. Simulación dinámica</a></li>
+      <li><a href="#optimizacion">12. Tabla paramétrica y Generador de forma</a></li>
+      <li><a href="#generativo">13. Diseño generativo (Fusion)</a></li>
+      <li><a href="#post">14. Post-proceso y verificación manual</a></li>
+      <li><a href="#anexos">Anexos</a><ul>
+        <li><a href="#x-lecciones">Errores reales encontrados y cómo evitarlos</a></li>
+        <li><a href="#x-atajos">Atajos y glosario ES/EN</a></li></ul></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 0 PREPARACION ================= -->
+<section id="preparacion" class="band">
+  <div class="wrap">
+    <h2>0. Preparación: antes de dibujar la primera línea</h2>
+    <p class="lead">Tres decisiones evitan el 80% de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.</p>
+
+    <h3 id="p-proyecto">Proyecto modelo y lista de archivos</h3>
+    <p>Todo el manual se apoya en un único producto: un <b>soporte de reductor</b>. Los archivos están en <code>Manual_Inventor\modelo</code>. Ábrelos en paralelo mientras lees: verás el árbol, los nombres y los parámetros reales.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Archivo</th><th>Qué es</th><th>Qué enseña</th></tr></thead>
+      <tbody>
+        <tr><td>MR-000_Esqueleto.ipt</td><td>Pieza maestra multicuerpo (carcasa + tapa)</td><td>Esqueleto, multicuerpo, vaciado</td></tr>
+        <tr><td>MR-001_Base.ipt</td><td>Placa base con alojamiento</td><td>Parámetros, boceto, extrusión, agujero, patrón, empalme, chaflán, análisis de tensión, Generador de forma</td></tr>
+        <tr><td>MR-002_Eje.ipt</td><td>Eje escalonado</td><td>Revolución, chavetero, rosca, Excel, estados de modelo, iLogic</td></tr>
+        <tr><td>MR-003_Tapa.ipt</td><td>Tapa derivada del esqueleto</td><td>Derivar cuerpos y parámetros</td></tr>
+        <tr><td>MR-004_Guarda.ipt</td><td>Guarda de chapa 2 mm</td><td>Chapa, pestañas, desarrollo, DXF</td></tr>
+        <tr><td>MR-005_Transicion.ipt</td><td>Secciones para transición rectángulo-círculo</td><td>Pestaña solevada</td></tr>
+        <tr><td>MR-010_Superficies.ipt</td><td>Tolva + mango</td><td>Solevación de superficie, parche, coser, G2, barrido</td></tr>
+        <tr><td>MR-100_Reductor.iam</td><td>Ensamble principal</td><td>Uniones, restricciones, estados, BOM</td></tr>
+        <tr><td>MR-200_Bastidor.iam + esqueleto</td><td>Bastidor sobre boceto 3D</td><td>Generador de estructuras</td></tr>
+        <tr><td>MR-001_Base.idw</td><td>Plano de 2 hojas</td><td>Vistas, sección, detalle, cotas, lista de piezas, globos</td></tr>
+        <tr><td>parametros_reductor.xlsx</td><td>Tabla de parámetros</td><td>Vínculo con Excel</td></tr>
+        <tr><td>.pdf / .stp / .dxf</td><td>Salidas exportadas</td><td>Exportación</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tip"><b>Convención de nombres usada</b>Códigos <code>MR-xxx</code> como número de pieza, operaciones con nombre que explica su función (<code>Ext_Placa</code>, <code>Corte_Eje</code>, <code>Patron_Agujeros</code>) y parámetros cortos sin chocar con unidades. Renombrar operaciones es gratis y vale oro cuando el modelo falla seis meses después.</div>
+
+    <h3 id="p-ipj">Archivo de proyecto (.ipj)</h3>
+    <p>El proyecto le dice a Inventor <b>dónde buscar</b> archivos, bibliotecas y el Centro de contenido. Si un ensamble abre con piezas "no encontradas", casi siempre es el proyecto.</p>
+    <ol class="steps">
+      <li>Cierra todos los documentos (no se puede cambiar de proyecto con archivos abiertos).</li>
+      <li><span class="path">Archivo › Gestionar › Proyectos</span> (o en la pantalla Inicio, icono de proyectos).</li>
+      <li><b>Nuevo</b> › <i>Nuevo proyecto de usuario único</i> (o Vault si usas Vault) › nombre y carpeta raíz (por ejemplo <code>Manual_Inventor\modelo</code>).</li>
+      <li>En la parte inferior revisa: <b>Espacio de trabajo</b> (carpeta raíz), <b>Rutas de búsqueda locales</b>, <b>Bibliotecas</b> (carpetas de solo lectura: normalizados, piezas de proveedor), <b>Carpetas</b> › <i>Plantillas</i>, <i>Estilos de diseño</i> y <i>Archivos del Centro de contenido</i>.</li>
+      <li>En <b>Opciones</b> fija <i>Usar nombres de archivo únicos = Sí</i> y el número de versiones antiguas.</li>
+      <li>Doble clic en el proyecto para activarlo (aparece un check).</li>
+    </ol>
+    <figure><img src="img/11_04_proyectos_ipj.jpg" loading="lazy" alt="Diálogo Proyectos"><figcaption>Diálogo Proyectos: arriba la lista de proyectos, abajo las rutas del activo. Las carpetas de plantillas y estilos se pueden apuntar a un servidor común para toda la empresa.</figcaption></figure>
+    <div class="tip"><b>Regla de oro</b>Un proyecto por cliente o por producto, todas las rutas relativas dentro de la carpeta raíz y las bibliotecas fuera. Así puedes mover o zipear la carpeta completa sin romper vínculos.</div>
+
+    <h3 id="p-opciones">Opciones de aplicación, opciones del documento y unidades</h3>
+    <p><b>Opciones de la aplicación</b> (<span class="path">Herramientas › Opciones › Opciones de la aplicación</span>) afectan a tu Inventor en cualquier archivo; <b>Configuración del documento</b> (<span class="path">Herramientas › Configuración del documento</span>) se guarda dentro de cada archivo.</p>
+    <div class="g2">
+      <figure><img src="img/11_03_opciones_aplicacion.jpg" loading="lazy" alt="Opciones de la aplicación"><figcaption>Opciones de la aplicación. Pestañas clave: General (deshacer, selección), Archivos (plantilla por defecto), Pieza (boceto al crear pieza nueva), Ensamblaje (modo Express, actualización diferida), Boceto (restricciones automáticas).</figcaption></figure>
+      <figure><img src="img/11_02_config_documento.jpg" loading="lazy" alt="Configuración del documento"><figcaption>Configuración del documento: pestaña <b>Unidades</b> (longitud, ángulo, masa, precisión), <b>Boceto</b>, <b>Modelado</b> (tolerancia 3D) y <b>Lista de materiales</b>.</figcaption></figure>
+    </div>
+    <div class="warn"><b>Lo que pasó en el proyecto modelo</b>La plantilla métrica por defecto de esta instalación crea piezas en <b>centímetros</b> y la de dibujo en <b>pulgadas</b>. Las cotas del primer plano salieron como 3.94 en lugar de 100 mm. Solución: <span class="path">Herramientas › Configuración del documento › Unidades › Longitud = milímetro</span> y en el plano <span class="path">Administrar › Editor de estilos › Norma por defecto (ISO)</span>. Mejor aún: corrige tus plantillas una vez (siguiente apartado).</div>
+
+    <h3 id="p-plantillas">Plantillas y estilos corporativos (.ipt, .iam, .idw/.dwg)</h3>
+    <ol class="steps">
+      <li>Crea un archivo nuevo con la plantilla métrica más parecida a lo que quieres.</li>
+      <li>Configura unidades (mm), material por defecto, iProperties fijas (empresa, diseñador, proyecto) en <span class="path">Archivo › iProperties</span>, parámetros de usuario habituales y, en planos, la norma, el borde, el cajetín y las capas.</li>
+      <li>En planos: <span class="path">Administrar › Editor de estilos</span>; edita la norma (ISO o ASME), el estilo de cota (decimales, separador coma, tolerancias), el de texto y la lista de piezas. Luego <span class="path">Administrar › Guardar estilos en biblioteca</span> para compartirlos.</li>
+      <li>Guarda como <code>.ipt/.iam/.idw/.dwg</code> dentro de la carpeta <b>Plantillas</b> del proyecto. Para que sea la plantilla por defecto, nómbrala <code>Standard.ipt</code>, <code>Standard.iam</code>, <code>Standard.idw</code> o elígela en <span class="path">Archivo › Nuevo</span> con el botón de configuración (unidad y norma por defecto).</li>
+      <li>Para chapa usa una plantilla propia (<code>Sheet Metal.ipt</code>) con tus reglas de chapa ya cargadas (<a href="#c-reglas">ver 2.1</a>).</li>
+    </ol>
+    <figure><img src="img/11_05_pestana_administrar.jpg" loading="lazy" alt="Pestaña Administrar"><figcaption>Pestaña Administrar: Parámetros, Editor de estilos, Actualizar/Limpiar estilos, Derivar, Crear componentes, iLogic y el Asistente de reglas.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 1 PIEZAS ================= -->
+<section id="piezas">
+  <div class="wrap">
+    <h2>1. Modelado de piezas de nivel avanzado</h2>
+    <p class="lead">Se construye la base <b>MR-001</b> completamente parametrizada: cambiando un número (largo, ancho, diámetro del eje) todo el modelo se recalcula sin errores.</p>
+
+    <h3 id="m-intencion">Estrategia paramétrica e intención de diseño</h3>
+    <ul>
+      <li><b>Empieza desde el origen</b>: proyecta el punto de origen y acota la geometría respecto a él (simetrías al centro). Así las operaciones de ensamble usan los planos de origen.</li>
+      <li><b>Boceto simple, operaciones explícitas</b>: deja empalmes, chaflanes y patrones para operaciones 3D, no los dibujes en el boceto.</li>
+      <li><b>Orden lógico</b>: forma base › operaciones que agregan › que quitan › patrones › empalmes/chaflanes › cosméticas (roscas).</li>
+      <li><b>Cotas con significado</b>: acota lo que el plano necesita (distancia entre agujeros, no al borde del chaflán).</li>
+      <li><b>Nombra</b> operaciones, bocetos y parámetros. Pulsa F2 o doble clic lento en el navegador.</li>
+      <li><b>Prueba la robustez</b>: cambia los parámetros a valores extremos y verifica que no hay operaciones en rojo.</li>
+    </ul>
+    <figure><img src="img/01_01_pieza_nueva.jpg" loading="lazy" alt="Pieza nueva"><figcaption>Pieza nueva: pestaña Modelo 3D y navegador con Estados del modelo, Vista y Origen (planos YZ, XZ, XY, ejes y punto central).</figcaption></figure>
+
+    <h3 id="m-parametros">Parámetros de usuario y ecuaciones <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Administrar › Parámetros</span> (icono <i>fx</i>, también en la barra rápida).</li>
+      <li>Clic en <b>Añadir numérico</b>. Escribe nombre, unidad (mm, deg, ul = sin unidad) y la <b>ecuación</b> (puede usar otros parámetros: <code>L/2 - mx</code>).</li>
+      <li>Marca <b>Clave</b> para los parámetros que controlan el producto (aparecen filtrados y en iLogic) y <b>Exportar</b> para convertirlos en iProperty personalizada (útil en lista de piezas).</li>
+      <li>Usa la columna <b>Comentario</b> para dejar la regla de diseño escrita.</li>
+      <li>Al acotar en un boceto, escribe el nombre del parámetro en lugar del número.</li>
+    </ol>
+    <figure><img src="img/01_02_dialogo_parametros.jpg" loading="lazy" alt="Diálogo de parámetros"><figcaption>Parámetros de la base: L=200, Anc=120, esp=12, mx=20, d_ag=11, nag=2, D_boss=70, H_boss=55, d_eje=35, r_f=5.</figcaption></figure>
+    <div class="warn"><b>Nombres que Inventor rechaza</b>En el proyecto, <code>A</code> (amperio), <code>dag</code> (decagramo), <code>Lb</code> (libra) y <code>Wb</code> (weber) dieron error porque coinciden con unidades. Usa nombres con guion bajo o más largos: <code>Anc</code>, <code>d_ag</code>, <code>L_b</code>.</div>
+    <p>Funciones útiles en ecuaciones: <code>ceil()</code>, <code>floor()</code>, <code>round()</code>, <code>max()</code>, <code>min()</code>, <code>sqrt()</code>, <code>sin()</code> (en grados con unidad), <code>isolate(expr; mm; ul)</code> para quitar unidades. Para recuentos de patrón usa unidad <code>ul</code>.</p>
+
+    <h3 id="m-boceto">Boceto totalmente restringido <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Modelo 3D › Iniciar boceto 2D</span> (tecla <b>S</b>) y elige el plano XY.</li>
+      <li><span class="path">Boceto › Proyectar geometría</span> sobre el punto central del origen.</li>
+      <li>Dibuja un <b>Rectángulo</b> de dos puntos (o centrado). No te preocupes por las medidas.</li>
+      <li><span class="path">Boceto › Cota</span> (tecla <b>D</b>): ancho = <code>L</code>, alto = <code>Anc</code>, y desde el origen a los lados <code>L/2</code> y <code>Anc/2</code>.</li>
+      <li>Abajo a la derecha la barra de estado debe decir <b>Totalmente restringido</b>. Las líneas pasan de verde a negro/azul oscuro (según el tema).</li>
+      <li><b>Terminar boceto</b> (o clic derecho › Aceptar).</li>
+    </ol>
+    <figure><img src="img/01_03_boceto_restringido.jpg" loading="lazy" alt="Boceto restringido"><figcaption>Las cotas muestran <code>fx:</code> porque están ligadas a parámetros. F8 muestra restricciones geométricas, F9 las oculta.</figcaption></figure>
+    <div class="tip"><b>Restricciones geométricas que más se usan</b>Coincidente, colineal, concéntrica, fija, paralela, perpendicular, horizontal, vertical, tangente, <b>suave G2</b>, simétrica e igual. Con <i>Relajar</i> (barra de estado) puedes arrastrar geometría sobre-restringida temporalmente.</div>
+
+    <h3 id="m-operaciones">Extrusión, agujero, patrón, empalme y chaflán <span class="tag">probado</span></h3>
+    <h4>Extrusión</h4>
+    <ol class="steps">
+      <li><span class="path">Modelo 3D › Extrusión</span> (tecla <b>E</b>). Si hay un solo perfil cerrado, se selecciona solo.</li>
+      <li><b>Comportamiento</b>: dirección (normal, inversa, simétrica, asimétrica) y <b>Distancia A</b> = <code>esp</code>. Otros límites: <i>Hasta</i>, <i>Hasta siguiente</i>, <i>Pasante</i>, <i>Entre</i>.</li>
+      <li><b>Salida</b>: unir, cortar, intersecar o <b>nuevo sólido</b> (multicuerpo). En <i>Propiedades avanzadas</i>: ángulo de inclinación (desmoldeo) e iMate.</li>
+      <li>Aceptar. Renombra la operación: <code>Ext_Placa</code>.</li>
+    </ol>
+    <figure><img src="img/01_04_dialogo_extrusion.jpg" loading="lazy" alt="Panel de extrusión"><figcaption>Panel de propiedades de Extrusión (Inventor 2024). El <b>+</b> verde aplica y deja el comando abierto para la siguiente.</figcaption></figure>
+    <p>Con la misma lógica se agregó el <b>alojamiento</b> (círculo <code>D_boss</code> extruido <code>H_boss</code> desde la cara superior) y el <b>corte del eje</b> (círculo <code>d_eje</code>, salida <i>Cortar</i>, extensión <i>Pasante</i>).</p>
+    <h4>Agujero</h4>
+    <ol class="steps">
+      <li>Crea un boceto en la cara superior con un <b>Punto</b> (herramienta Punto, que sirve de centro de agujero) acotado a <code>L/2 - mx</code> y <code>Anc/2 - mx</code> del origen.</li>
+      <li><span class="path">Modelo 3D › Agujero</span> (tecla <b>H</b>). Toma automáticamente los centros de agujero del boceto.</li>
+      <li>Tipo: <b>simple, holgura, roscado o cónico</b>; asiento: ninguno, <b>avellanado</b>, <b>escariado</b> o refrentado. Diámetro = <code>d_ag</code>, terminación <b>Pasante</b>.</li>
+      <li>Para tornillos estándar elige <i>Holgura</i>: Inventor calcula el diámetro según la norma (ISO, ajuste normal) y el plano podrá poner la nota de agujero automática.</li>
+    </ol>
+    <figure><img src="img/01_05_dialogo_agujero.jpg" loading="lazy" alt="Panel de agujero"><figcaption>Panel Agujero: posición, tipo, asiento, comportamiento y la vista previa del perfil del agujero.</figcaption></figure>
+    <h4>Patrón rectangular</h4>
+    <ol class="steps">
+      <li><span class="path">Modelo 3D › Patrón › Rectangular</span>. Operaciones: el agujero.</li>
+      <li>Dirección 1: eje X, recuento <code>nag</code>, distancia <code>L - 2*mx</code>. Dirección 2: eje Y, <code>nag</code>, <code>Anc - 2*mx</code>. Usa la flecha para invertir sentido.</li>
+      <li>Botón <b>&gt;&gt;</b>: método de cálculo (Optimizado / Idéntico / Ajustar) y orientación. Puedes suprimir ocurrencias individuales desde el navegador.</li>
+    </ol>
+    <figure><img src="img/01_06_dialogo_patron_rect.jpg" loading="lazy" alt="Patrón rectangular"><figcaption>Patrón rectangular. También existen patrón circular, patrón por boceto (puntos sueltos) y simetría.</figcaption></figure>
+    <h4>Empalme y chaflán</h4>
+    <div class="g2">
+      <figure><img src="img/01_07_dialogo_empalme.jpg" loading="lazy" alt="Empalme"><figcaption>Empalme de arista con radio <code>r_f</code> en la base del alojamiento. Tipos: arista (constante, variable, retroceso), <b>cara</b> y <b>completo</b>. Opción <i>G2 suave</i> para continuidad de curvatura.</figcaption></figure>
+      <figure><img src="img/01_08_dialogo_chaflan.jpg" loading="lazy" alt="Chaflán"><figcaption>Chaflán de 8 mm en las 4 esquinas verticales: distancia, distancia y ángulo, o dos distancias.</figcaption></figure>
+    </div>
+    <figure><img src="img/01_09_base_terminada.jpg" loading="lazy" alt="Base terminada"><figcaption>Base terminada con 7 operaciones nombradas y sanas. Prueba: cambia <code>L</code> a 260 en fx y pulsa <b>Actualizar</b>; los agujeros se mueven solos porque dependen de <code>L - 2*mx</code>.</figcaption></figure>
+
+    <h3 id="m-material">Material e iProperties <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Barra rápida (arriba): lista <b>Material</b> › Acero. La lista <b>Aspecto</b> solo cambia el color, no la masa.</li>
+      <li><span class="path">Archivo › iProperties</span>: pestaña <b>Proyecto</b> (Número de pieza MR-001, Descripción, Diseñador), <b>Física</b> (masa, centro de gravedad, inercias; pulsa Actualizar), <b>Personalizada</b> (campos propios para cajetín y BOM).</li>
+      <li>Las iProperties alimentan el cajetín, la lista de piezas y las reglas de iLogic: llénalas siempre.</li>
+    </ol>
+    <figure><img src="img/11_01_iproperties.jpg" loading="lazy" alt="iProperties"><figcaption>iProperties de la base: masa calculada 3,38 kg en acero.</figcaption></figure>
+
+    <h3 id="m-revolucion">Revolución, chavetero y rosca: el eje <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Boceto en XY con el medio perfil del eje (contorno cerrado) y una línea sobre el eje X que servirá de eje de giro. Cotas: <code>d_pta/2</code>, <code>d_eje/2</code>, <code>d_cola/2</code>, <code>L_pta</code>, <code>L_asiento</code>, <code>L_eje</code>.</li>
+      <li><span class="path">Modelo 3D › Revolución</span> (tecla <b>R</b>): perfil, eje = la línea inferior, extensión <b>Completa</b> (360°) o ángulo.</li>
+      <li><b>Chavetero</b>: <span class="path">Plano › Desfase desde plano</span> el XZ a <code>d_pta/2</code> (tangente a la punta). Boceto rectangular 30 x 8 y extrusión <i>Cortar</i> 4 mm hacia dentro. (En ensambles también lo hace el Design Accelerator <i>Chaveta</i>.)</li>
+      <li><b>Chaflán</b> 1 x 45° en ambos extremos.</li>
+      <li><span class="path">Modelo 3D › Rosca</span>: selecciona la cara cilíndrica, tipo <i>ISO Metric profile</i>, designación <b>M30x2</b>, clase 6g, longitud 20 mm. Es una rosca <b>cosmética</b>: aparece en el plano con su nota, pero no modela los filetes (más liviano).</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/02_02_boceto_revolucion.jpg" loading="lazy" alt="Boceto de revolución"><figcaption>Medio perfil del eje con cotas ligadas a parámetros de Excel.</figcaption></figure>
+      <figure><img src="img/02_03_dialogo_revolucion.jpg" loading="lazy" alt="Revolución"><figcaption>Panel Revolución: perfil, eje y extensión.</figcaption></figure>
+      <figure><img src="img/02_04_dialogo_rosca.jpg" loading="lazy" alt="Rosca"><figcaption>Panel Rosca: norma, tamaño, designación, clase, dirección y longitud.</figcaption></figure>
+      <figure><img src="img/02_05_eje_terminado.jpg" loading="lazy" alt="Eje terminado"><figcaption>Eje terminado: revolución, chavetero 8x4, chaflanes y rosca M30x2.</figcaption></figure>
+    </div>
+
+    <h3 id="m-excel">Vincular parámetros con Excel <span class="tag">probado</span></h3>
+    <p>Útil cuando varios archivos comparten medidas (diámetro de eje en la base, el eje y el rodamiento) o cuando ventas entrega una hoja con las variantes.</p>
+    <ol class="steps">
+      <li>Prepara la hoja con <b>columna A = nombre</b>, <b>B = valor</b>, <b>C = unidad</b>, <b>D = comentario</b>. Si hay encabezado, los datos empiezan en A2.</li>
+      <li><span class="path">Administrar › Parámetros › Vincular</span> y elige el .xlsx. En <b>Celda inicial</b> pon A2. Marca <i>Vincular</i> (si eliges <i>Incrustar</i> se copia dentro del archivo y ya no se actualiza).</li>
+      <li>Los parámetros aparecen en un grupo con el nombre del archivo: se usan igual que los de usuario, pero solo se cambian desde Excel.</li>
+      <li>Tras editar la hoja: <b>Actualizar</b> en Inventor (o <span class="path">Administrar › Actualizar</span>).</li>
+    </ol>
+    <figure><img src="img/02_01_parametros_excel.jpg" loading="lazy" alt="Parámetros vinculados a Excel"><figcaption>Arriba el grupo vinculado <code>parametros_reductor.xlsx</code> (d_eje, L_eje, d_pta); abajo parámetros de usuario que usan esos valores (<code>d_cola = d_eje - 5 mm</code>).</figcaption></figure>
+    <div class="warn"><b>Error real</b>La primera hoja tenía el comentario en la columna C y los valores como texto "35 mm": Inventor importó cero parámetros sin avisar. La columna C es <b>siempre la unidad</b>.</div>
+
+    <h3 id="m-estados">Estados de modelo <span class="tag">probado</span></h3>
+    <p>Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda variantes con distintos valores de parámetros, operaciones suprimidas, iProperties y materiales.</p>
+    <ol class="steps">
+      <li>En el navegador, expande <b>Estados del modelo</b> › clic derecho › <b>Nuevo</b>. Nómbralo (<code>Punta_Larga_80</code>).</li>
+      <li>Doble clic para activarlo. Abre fx y cambia <code>L_pta</code> a 80 mm. El cambio queda solo en ese estado; un lápiz junto al nombre indica qué estado se edita.</li>
+      <li>Para editar todos a la vez cambia el ámbito de edición a <b>Todos los estados</b> (icono junto al nombre).</li>
+      <li>Clic derecho en Estados del modelo › <b>Editar mediante hoja de cálculo</b> para gestionar muchas variantes en Excel.</li>
+      <li>En el ensamble y en el plano eliges qué estado mostrar (clic derecho en el componente o en las propiedades de la vista).</li>
+    </ol>
+    <figure><img src="img/02_07_estado_modelo_largo.jpg" loading="lazy" alt="Estado de modelo"><figcaption>Estado <code>Punta_Larga_80</code> activo: misma longitud total, punta más larga.</figcaption></figure>
+    <div class="tip"><b>Limitación encontrada</b>Un parámetro que viene de Excel no se puede variar por estado de modelo (el valor lo manda la hoja). Varía parámetros de usuario.</div>
+
+    <h3 id="m-multicuerpo">Multicuerpo y Crear componentes <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Modela varias piezas dentro de un mismo .ipt usando <b>Salida › Nuevo sólido</b> en la extrusión. En el esqueleto se crearon <code>Carcasa</code> y <code>Tapa</code> (renómbralos en la carpeta <i>Cuerpos sólidos</i>).</li>
+      <li>Las operaciones posteriores preguntan a qué cuerpo afectan (Vaciado, Empalme, Combinar, Dividir).</li>
+      <li><span class="path">Administrar › Crear componentes</span>: selecciona los cuerpos, define nombre de ensamble destino, plantillas y ubicación. Cada cuerpo se convierte en una pieza derivada ligada al original y se crea un ensamble con ellas en posición.</li>
+      <li><span class="path">Modelo 3D › Combinar</span> une, resta o interseca cuerpos; <b>Dividir</b> parte un cuerpo con un plano o superficie.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/03_01_esqueleto_multicuerpo.jpg" loading="lazy" alt="Multicuerpo"><figcaption>Esqueleto con dos cuerpos sólidos y la carcasa vaciada (6 mm, cara de junta abierta).</figcaption></figure>
+      <figure><img src="img/03_05_dialogo_crear_componentes.jpg" loading="lazy" alt="Crear componentes"><figcaption>Crear componentes: selección de cuerpos, ensamble destino y plantillas.</figcaption></figure>
+      <figure><img src="img/03_03_dialogo_vaciado.jpg" loading="lazy" alt="Vaciado"><figcaption>Vaciado: caras a eliminar, espesor, dirección (interior, exterior, ambas) y espesores únicos por cara.</figcaption></figure>
+      <figure><img src="img/03_04_cinta_administrar_crear_componentes.jpg" loading="lazy" alt="Cinta Administrar"><figcaption>Derivar y Crear componentes están en la pestaña Administrar, grupo Diseño.</figcaption></figure>
+    </div>
+
+    <h3 id="m-derivar">Derivar y esqueletos maestros <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Pieza nueva vacía › <span class="path">Administrar › Derivar</span> › elige <code>MR-000_Esqueleto.ipt</code>.</li>
+      <li>En el diálogo marca solo lo que quieres traer: el cuerpo <b>Tapa</b>, los parámetros <code>Lc</code>, <code>Wc</code>, <code>h_tapa</code>, bocetos o planos de trabajo. Opciones: un cuerpo sólido, cuerpos separados, superficies o reducir (shrinkwrap); escala y simetría.</li>
+      <li>Aceptar. La pieza derivada queda vinculada: si cambias el esqueleto, la tapa se actualiza (aparece un rayo amarillo de "actualizar").</li>
+      <li>Añade operaciones propias encima (agujeros de tornillo, juntas). Para cortar el vínculo: clic derecho en el componente derivado › <b>Romper vínculo</b> o <b>Suprimir vínculo</b>.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/03_06_dialogo_derivar_abrir.jpg" loading="lazy" alt="Derivar"><figcaption>Primer paso de Derivar: elegir el archivo origen.</figcaption></figure>
+      <figure><img src="img/03_07_pieza_derivada_tapa.jpg" loading="lazy" alt="Tapa derivada"><figcaption>MR-003_Tapa: solo el cuerpo Tapa y tres parámetros vinculados.</figcaption></figure>
+    </div>
+    <div class="tip"><b>Esqueleto maestro, en una frase</b>Una sola pieza contiene las medidas que importan (bocetos de layout, planos, parámetros clave); todas las demás piezas las derivan. Cambias el esqueleto y cambia el producto entero sin restricciones de ensamble frágiles.</div>
+
+    <h3 id="m-superficies">Superficies: solevación, parche y coser <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Dos bocetos en planos paralelos (rectángulo 80x60 en XY y círculo Ø50 a 100 mm).</li>
+      <li><span class="path">Modelo 3D › Solevación</span>: selecciona las secciones en orden, <b>Salida = Superficie</b>. Pestañas: <i>Curvas</i> (secciones y rieles o línea central), <i>Condiciones</i> (libre, tangente, suave G2, ángulo y peso en cada extremo), <i>Transición</i> (emparejar puntos entre secciones para controlar el giro).</li>
+      <li><span class="path">Superficie › Parche</span> (Parche de contorno): selecciona el contorno abierto de cada extremo. Condición de contorno tangente o suave cuando parcheas sobre superficies curvas.</li>
+      <li><span class="path">Superficie › Coser</span>: selecciona todas las superficies. Si cierran un volumen, el resultado es un <b>sólido</b>. Usa <i>Buscar aristas restantes</i> para ver huecos y ajusta la tolerancia.</li>
+      <li><b>Esculpir</b> (Superficie › Esculpir): añade o quita material de un sólido usando superficies como límites. <b>Engrosar/Desfase</b>: da espesor a una superficie o la desfasa.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/04_01_solevacion_superficie.jpg" loading="lazy" alt="Solevación"><figcaption>Solevación como superficie abierta.</figcaption></figure>
+      <figure><img src="img/04_02_dialogo_solevacion.jpg" loading="lazy" alt="Diálogo solevación"><figcaption>Diálogo Solevación: Curvas, Condiciones y Transición.</figcaption></figure>
+      <figure><img src="img/04_03_dialogo_parche.jpg" loading="lazy" alt="Parche"><figcaption>Parche de contorno.</figcaption></figure>
+      <figure><img src="img/04_04_dialogo_coser.jpg" loading="lazy" alt="Coser"><figcaption>Coser superficies, con tolerancia y análisis de aristas libres.</figcaption></figure>
+      <figure><img src="img/04_13_dialogo_engrosar.jpg" loading="lazy" alt="Engrosar"><figcaption>Engrosar/Desfase.</figcaption></figure>
+      <figure><img src="img/04_05_solido_cosido.jpg" loading="lazy" alt="Sólido cosido"><figcaption>La tolva ya es sólida (carpeta Cuerpos sólidos) y las superficies quedan ocultas.</figcaption></figure>
+    </div>
+
+    <h3 id="m-continuidad">Continuidad tangente (G1), de curvatura (G2) y barrido <span class="tag">probado</span></h3>
+    <p><b>G0</b>: las curvas se tocan. <b>G1</b>: además comparten tangente (no hay quiebre, pero el reflejo salta). <b>G2</b>: además comparten curvatura (el reflejo fluye; exigido en piezas visibles, moldes y fluidos).</p>
+    <ol class="steps">
+      <li>Boceto en XZ: línea, <b>Spline</b> (interpolación) y otra línea.</li>
+      <li>Restricción <b>Tangente</b> = G1, o <b>Suave (G2)</b> entre spline y cada línea (Boceto › Restringir › icono de G2).</li>
+      <li>Clic derecho en la spline › <b>Mostrar curvatura</b>: el peine debe empezar en cero junto a la línea si es G2.</li>
+      <li>Plano normal a la trayectoria en su inicio (<span class="path">Plano › Normal a curva en punto</span>) y boceto con un círculo Ø20.</li>
+      <li><span class="path">Modelo 3D › Barrido</span>: perfil, trayectoria, orientación (fija o <i>paralela a trayectoria</i>). Tipo <b>Trayectoria y riel guía</b> para controlar el giro o la escala del perfil; <b>Trayectoria y superficie guía</b> para mantener el perfil normal a una superficie.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/04_06_trayectoria_g2.jpg" loading="lazy" alt="Trayectoria G2"><figcaption>Trayectoria con restricciones suaves (G2).</figcaption></figure>
+      <figure><img src="img/04_08_superficies_resultado.jpg" loading="lazy" alt="Resultado superficies"><figcaption>Mango barrido y tolva cosida.</figcaption></figure>
+    </div>
+
+    <h3 id="m-analisis">Análisis de cebra, curvatura y ángulo de salida <span class="tag">probado</span></h3>
+    <p><span class="path">Inspeccionar › Cebra / Curvatura / Ángulo de salida / Gaussiano / Sección transversal</span>. Las bandas de cebra continuas confirman G2; si se quiebran hay G1; si saltan hay G0.</p>
+    <div class="g2">
+      <figure><img src="img/04_16_pestana_inspeccionar.jpg" loading="lazy" alt="Inspeccionar"><figcaption>Pestaña Inspeccionar: medir, propiedades físicas, análisis.</figcaption></figure>
+      <figure><img src="img/04_11_dialogo_curvatura.jpg" loading="lazy" alt="Curvatura"><figcaption>Análisis de curvatura (peines sobre caras).</figcaption></figure>
+      <figure><img src="img/04_10_dialogo_angulo_salida.jpg" loading="lazy" alt="Ángulo de salida"><figcaption>Análisis de ángulo de salida para piezas moldeadas o fundidas.</figcaption></figure>
+      <figure><img src="img/04_12_dialogo_gaussiana.jpg" loading="lazy" alt="Gaussiano"><figcaption>Curvatura gaussiana.</figcaption></figure>
+    </div>
+
+    <h3 id="m-formalibre">Forma libre (T-Splines)</h3>
+    <ol class="steps">
+      <li><span class="path">Modelo 3D › Forma libre</span> › primitiva (Caja, Plano, Cilindro, Esfera, Toroide, Bola cuadrada) o <b>Cara</b>.</li>
+      <li>Define tamaño, número de caras y simetría (importante: activa simetría desde el inicio).</li>
+      <li>Al aceptar entras en el entorno <b>Forma libre</b>: <b>Editar forma</b> (mover caras, aristas, vértices con el manipulador; Alt+arrastrar extruye), <b>Insertar arista</b>, <b>Subdividir</b>, <b>Puente</b>, <b>Pliegue/Despliegue</b>, <b>Soldar vértices</b>, <b>Alinear</b> a geometría existente, <b>Engrosar</b>.</li>
+      <li>Usa caja de visualización (Ctrl+1/2/3) para alternar suave y caja de control.</li>
+      <li><b>Terminar forma libre</b>: el resultado es un sólido o superficie normal sobre el que puedes seguir con operaciones paramétricas.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/04_14_pestana_forma_libre.jpg" loading="lazy" alt="Pestaña Forma libre"><figcaption>Herramientas de Forma libre.</figcaption></figure>
+      <figure><img src="img/04_15_forma_libre_caja.jpg" loading="lazy" alt="Caja de forma libre"><figcaption>Creación de una caja de forma libre: longitud, anchura, altura, caras y simetría.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ESPECIALES ================= -->
+<section id="especiales" class="band">
+  <div class="wrap">
+    <h2>2. Chapa, estructuras, tuberías y Design Accelerator</h2>
+
+    <h3 id="c-reglas">Chapa metálica: reglas, factor K y alivios <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Archivo › Nuevo › Sheet Metal (mm).ipt</span>, o en una pieza normal <span class="path">Modelo 3D › Convertir en chapa</span>.</li>
+      <li><span class="path">Chapa › Valores por defecto de chapa</span>: elige la <b>Regla de chapa</b>, material y espesor (o desmarca <i>usar espesor de la regla</i> y escribe el tuyo: 2 mm).</li>
+      <li>Botón lápiz (editar regla) abre el Editor de estilos de chapa:
+        <ul>
+          <li><b>Chapa</b>: espesor, separación (gap) y <b>regla de desarrollo</b>: <i>Factor K</i> (lineal, típico 0,33 a 0,44), tabla de plegado o ecuación.</li>
+          <li><b>Plegado</b>: radio de plegado (habitual = espesor), forma del <b>alivio de plegado</b> (rectangular, redondo, ninguno) con ancho, profundidad y mínimo restante.</li>
+          <li><b>Esquina</b>: forma del <b>alivio de esquina</b> (cuadrado, redondo, soldadura, intersección lineal, desgarre) y tamaño, para esquinas de 2 y 3 pliegues.</li>
+        </ul></li>
+      <li>Guarda la regla en el estilo de la plantilla para no repetir.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/05_01_pestana_chapa.jpg" loading="lazy" alt="Pestaña Chapa"><figcaption>Pestaña Chapa: Cara, Pestaña de contorno, Pestaña solevada, Pestaña, Dobladillo, Plegado, Pliegue, Corte, Punzonado, Desplegar/Replegar, Crear desarrollo.</figcaption></figure>
+      <figure><img src="img/05_02_valores_chapa.jpg" loading="lazy" alt="Valores de chapa"><figcaption>Valores por defecto de chapa: regla, material, espesor y regla de desarrollo.</figcaption></figure>
+    </div>
+    <div class="tip"><b>Factor K, en concreto</b>Ubica la fibra neutra: longitud de plegado = (π/180) · ángulo · (R + K·t). Con R = t = 2 mm, 90° y K = 0,44: 1,571 · (2 + 0,88) = 4,52 mm. Pide al taller su K real (o su tabla de plegado) y cárgalo en la regla.</div>
+
+    <h3 id="c-operaciones">Cara, pestaña, redondeo de esquina y dobladillo <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><b>Cara</b>: boceto rectangular 180 x 120 › <span class="path">Chapa › Cara</span>. Toma el espesor de la regla.</li>
+      <li><b>Pestaña</b>: selecciona 3 aristas superiores (Ctrl para varias) › altura 40 mm, ángulo 90°. Opciones: medida desde intersección exterior/interior, posición del plegado (dentro, fuera, tangente), anchura (arista, desfase, de...a). Las esquinas se cierran con el alivio de la regla.</li>
+      <li><b>Redondeo de esquina</b> y <b>Chaflán de esquina</b> para matar aristas vivas.</li>
+      <li><b>Dobladillo</b>: simple, gota de agua, enrollado o doble.</li>
+      <li><b>Corte</b> (con boceto, puede atravesar el plegado con <i>Cortar a través del plegado</i>) y <b>Punzonado</b> (iFeatures de biblioteca).</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/05_03_dialogo_cara.jpg" loading="lazy" alt="Cara"><figcaption>Cara: perfil, desfase y opciones de plegado.</figcaption></figure>
+      <figure><img src="img/05_04_dialogo_pestana.jpg" loading="lazy" alt="Pestaña"><figcaption>Pestaña: aristas, altura, ángulo y pestañas de forma/esquina.</figcaption></figure>
+      <figure><img src="img/05_05_dialogo_redondeo_esquina.jpg" loading="lazy" alt="Redondeo"><figcaption>Redondeo de esquina.</figcaption></figure>
+      <figure><img src="img/05_06_dialogo_dobladillo.jpg" loading="lazy" alt="Dobladillo"><figcaption>Dobladillo: tipo, separación y longitud.</figcaption></figure>
+    </div>
+    <figure><img src="img/05_09_guarda_3d.jpg" loading="lazy" alt="Guarda de chapa"><figcaption>Guarda MR-004 terminada.</figcaption></figure>
+
+    <h3 id="c-desarrollo">Desarrollo (Flat Pattern) y exportación a DXF <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Chapa › Crear desarrollo</span>. Se abre la pestaña Desarrollo y aparece el nodo <i>Desarrollo</i> en el navegador.</li>
+      <li>Revisa <b>Extensiones</b> (largo x ancho de la plancha): en el modelo, 193 x 216,5 mm.</li>
+      <li><b>Orden de plegado</b> y <b>Orientación</b> (alinear horizontal, cara A/B, invertir) en la pestaña Desarrollo.</li>
+      <li>Exporta: clic derecho en <i>Desarrollo</i> › <b>Guardar copia como</b> › DXF. Asigna capas (contorno exterior, perfiles interiores, líneas de plegado arriba/abajo) y versión de AutoCAD; desactiva capas de tangencias.</li>
+      <li>Para el plano, coloca una vista del desarrollo y <span class="path">Anotar › Notas de plegado</span> y tabla de plegado.</li>
+    </ol>
+    <figure><img src="img/05_11_desarrollo.jpg" loading="lazy" alt="Desarrollo"><figcaption>Desarrollo de la guarda, exportado a <code>MR-004_Guarda_desarrollo.dxf</code>.</figcaption></figure>
+    <p>Cadena de opciones DXF usada en la exportación automática (también sirve en iLogic):</p>
+<pre><code>FLAT PATTERN DXF?AcadVersion=2010&amp;OuterProfileLayer=CONTORNO&amp;InteriorProfilesLayer=INTERIOR
+&amp;BendUpLayer=PLIEGUE_ARRIBA&amp;BendDownLayer=PLIEGUE_ABAJO&amp;InvisibleLayers=IV_TANGENT;IV_ROLL_TANGENT;IV_ROLL</code></pre>
+
+    <h3 id="c-solevada">Transición por pestaña solevada</h3>
+    <ol class="steps">
+      <li>Pieza de chapa con dos bocetos en planos paralelos: rectángulo 100 x 80 y círculo Ø60 a 120 mm.</li>
+      <li><span class="path">Chapa › Pestaña solevada</span>: selecciona ambos perfiles. Salida <b>Plegado conformado</b> (cono suave, para rolado) o <b>Plegado en prensa</b> (facetado: define tolerancia de cuerda, ángulo o distancia de faceta).</li>
+      <li>Cierra con <b>Separar</b> (Rip) para que pueda desarrollarse: <span class="path">Chapa › Rasgar</span> por un punto o arista.</li>
+      <li>Crear desarrollo: verás las líneas de plegado de cada faceta.</li>
+    </ol>
+    <figure><img src="img/05_13_transicion_3d.jpg" loading="lazy" alt="Transición"><figcaption>MR-005: secciones preparadas para la pestaña solevada.</figcaption></figure>
+    <div class="tip"><b>Nota</b>La API de esta versión rechazó crear la pestaña solevada por código; desde la interfaz funciona como se describe.</div>
+
+    <h3 id="e-frame">Generador de estructuras (Frame Generator) <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><b>Esqueleto</b>: pieza con un boceto 3D o 2D de líneas (ejes de los perfiles). En el modelo, <code>MR-200_Esqueleto_Bastidor.ipt</code>: caja 600 x 400 x 500 con parámetros <code>L_b</code>, <code>W_b</code>, <code>H_b</code>. Colócala en un ensamble y guárdalo.</li>
+      <li><span class="path">Diseño › Insertar estructura</span>: norma (ISO, DIN, ANSI), familia (tubo cuadrado, IPE, UPN, ángulo), tamaño, material y orientación (girar, desfase, alinear). Selecciona líneas o arrastra ventana.</li>
+      <li>Te pedirá nombres de archivo: cada miembro es una pieza en una subcarpeta.</li>
+      <li>Uniones: <b>Inglete</b> (miter) entre dos miembros, <b>Recortar/Alargar</b> a cara, <b>Recortar a estructura</b>, <b>Muesca</b> (notch: copia el perfil de uno en otro, en T), <b>Unión en esquina</b> y <b>Remate</b> (end caps).</li>
+      <li><b>Reutilizar</b>: usa el mismo miembro en otra línea paralela sin duplicar archivos.</li>
+      <li><b>Lista de corte</b>: en el plano coloca la lista de piezas con las propiedades <i>G_L</i> (longitud) y ángulos de corte; o en el ensamble <span class="path">Lista de materiales › columnas G_L</span>. Análisis de estructura (vigas) en <span class="path">Entornos › Análisis de estructura</span>.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/07_01_esqueleto_bastidor.jpg" loading="lazy" alt="Esqueleto bastidor"><figcaption>Esqueleto de líneas en el ensamble del bastidor.</figcaption></figure>
+      <figure><img src="img/07_02_insertar_estructura.jpg" loading="lazy" alt="Insertar estructura"><figcaption>Panel Insertar estructura: norma, familia, tamaño, material, orientación.</figcaption></figure>
+    </div>
+    <div class="tip"><b>Truco</b>Parametriza el esqueleto, no los perfiles: cambia <code>H_b</code> y todos los miembros, ingletes y la lista de corte se actualizan.</div>
+
+    <h3 id="e-tuberias">Tubos y tuberías, cable y arnés</h3>
+    <p>Ambos están instalados (complementos "Sistemas enrutados"). Se activan desde un ensamble <b>guardado</b>, en <span class="path">Entornos</span>.</p>
+    <h4>Tubos y tuberías</h4>
+    <ol class="steps">
+      <li><span class="path">Entornos › Tubos y tuberías</span>: crea el subensamble <i>Tuberías</i> y un primer <i>Recorrido</i>.</li>
+      <li>Elige <b>Estilo de tubería</b> (material, norma, radio de curvado, accesorios por defecto): <span class="path">Estilos de tubos y tuberías</span>.</li>
+      <li><b>Nueva ruta</b> › <b>Ruta</b>: selecciona el punto de conexión inicial (un conector o un círculo) y luego el final; Inventor propone recorridos ortogonales (usa los manipuladores para cambiarlos). Para manguera usa el tipo flexible.</li>
+      <li><b>Colocar accesorio</b> (codos, tes, bridas del Centro de contenido) y <b>Poblar</b> para generar tubos y accesorios reales.</li>
+      <li>Informes ISOGEN y planos de tubería con tablas de recorrido.</li>
+    </ol>
+    <h4>Cable y arnés</h4>
+    <ol class="steps">
+      <li>Los conectores deben ser piezas con <b>pines</b> definidos (<span class="path">Arnés › Colocar pin</span> en la pieza).</li>
+      <li><span class="path">Entornos › Cable y arnés</span> crea el subensamble arnés.</li>
+      <li><b>Crear cable</b> (de pin a pin, eligiendo tipo de cable de la biblioteca), <b>Crear segmento</b> (trayectoria por puntos de trabajo) y <b>Enrutar</b> automática o manual.</li>
+      <li><b>Lista de conexiones</b> (import/export CSV), <b>Cinta plana</b> y <b>Tablero de clavos</b> (nailboard) para el plano de fabricación.</li>
+    </ol>
+    <figure><img src="img/06_10_pestana_entornos.jpg" loading="lazy" alt="Pestaña Entornos"><figcaption>Pestaña Entornos del ensamble: Tubos y tuberías, Cable y arnés, Simulación dinámica, Análisis de tensión, Análisis de estructura, Inventor Studio, BIM.</figcaption></figure>
+
+    <h3 id="e-da">Design Accelerator <span class="tag">probado</span></h3>
+    <p>Generadores con cálculo según norma que crean las piezas por ti. Requieren un ensamble guardado. Todos tienen pestaña <b>Diseño</b> (geometría) y <b>Cálculo</b> (verificación, resultados en HTML con el botón de informe).</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Generador</th><th>Dónde</th><th>Datos de entrada clave</th><th>Qué entrega</th></tr></thead>
+      <tbody>
+        <tr><td>Engranaje recto / helicoidal</td><td>Diseño › Engranaje recto</td><td>Módulo, dientes, distancia entre centros, ángulo de presión y hélice, ancho</td><td>Dos engranajes, cálculo de resistencia (ISO 6336/AGMA) y vida</td></tr>
+        <tr><td>Eje</td><td>Diseño › Eje</td><td>Secciones (cilindros, conos, polígonos), chaveteros, ranuras, chaflanes; apoyos y cargas</td><td>Eje modelado, diagramas de momento, deflexión y tensión</td></tr>
+        <tr><td>Conexión por perno</td><td>Diseño › Conexión por perno</td><td>Plano inicial, posición, terminación, diámetro, tornillo + arandelas + tuerca</td><td>Agujeros + tornillería del Centro de contenido; cálculo de precarga y fatiga</td></tr>
+        <tr><td>Rodamiento</td><td>Diseño › Rodamiento</td><td>Cara cilíndrica del eje y plano de inicio; filtro por tipo y diámetro</td><td>Rodamiento de catálogo; cálculo de vida L10</td></tr>
+        <tr><td>Resorte (compresión, extensión, torsión, Belleville)</td><td>Diseño › Compresión</td><td>Eje, cara inicial, longitudes, diámetro de alambre, material</td><td>Resorte modelado, fuerzas de trabajo y comprobación</td></tr>
+        <tr><td>Chaveta / ranuras</td><td>Diseño › Chaveta</td><td>Eje, cubo, norma de chaveta</td><td>Chavetero en eje y cubo + chaveta</td></tr>
+        <tr><td>Correas, cadenas, levas, juntas tóricas, pasadores</td><td>Diseño</td><td>Según generador</td><td>Componente + cálculo</td></tr>
+      </tbody>
+    </table></div>
+    <div class="g2">
+      <figure><img src="img/06_12_da_engranajes_rectos.jpg" loading="lazy" alt="Engranajes rectos"><figcaption>Engranajes rectos: módulo 2, 23/57 dientes, distancia entre centros 80 mm.</figcaption></figure>
+      <figure><img src="img/06_14_da_eje.jpg" loading="lazy" alt="Generador de ejes"><figcaption>Generador de ejes.</figcaption></figure>
+      <figure><img src="img/06_15_da_conexion_perno.jpg" loading="lazy" alt="Conexión por perno"><figcaption>Conexión por perno: tipo pasante o ciego, posición lineal/concéntrica/punto.</figcaption></figure>
+      <figure><img src="img/06_16_da_rodamiento.jpg" loading="lazy" alt="Rodamiento"><figcaption>Generador de rodamientos.</figcaption></figure>
+      <figure><img src="img/06_17_da_resorte_compresion.jpg" loading="lazy" alt="Resorte"><figcaption>Resorte de compresión.</figcaption></figure>
+      <figure><img src="img/06_18_da_chaveta.jpg" loading="lazy" alt="Chaveta"><figcaption>Chaveta paralela.</figcaption></figure>
+    </div>
+    <figure><img src="img/06_09_pestana_diseno_accelerators.jpg" loading="lazy" alt="Pestaña Diseño"><figcaption>Pestaña Diseño del ensamble: Generador de estructuras a la izquierda y Design Accelerator a la derecha.</figcaption></figure>
+
+    <h3 id="e-cc">Centro de contenido <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Ensamblar › Insertar desde el Centro de contenido</span>.</li>
+      <li>Navega por categorías (Elementos de fijación › Pernos › Cabeza hexagonal) o usa la búsqueda y filtros de norma (ISO 4017, DIN 933...).</li>
+      <li>Elige tamaño y longitud en la pestaña Tabla; marca <b>AutoDrop</b> para colocarlo arrastrando sobre un agujero (detecta diámetro y longitud).</li>
+      <li><b>Como estándar</b> (archivo en la carpeta del Centro de contenido, compartido) o <b>Como personalizado</b> (copia propia editable).</li>
+    </ol>
+    <figure><img src="img/06_19_centro_contenido_insertar.jpg" loading="lazy" alt="Centro de contenido"><figcaption>Navegador del Centro de contenido.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 3 ENSAMBLES ================= -->
+<section id="ensambles">
+  <div class="wrap">
+    <h2>3. Ensambles complejos y rendimiento</h2>
+
+    <h3 id="a-colocar">Colocar y fijar componentes <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Archivo › Nuevo › Standard (mm).iam</span> y guarda (<code>MR-100_Reductor.iam</code>) antes de seguir.</li>
+      <li><span class="path">Ensamblar › Insertar</span> (tecla <b>P</b>). Para el primero: clic derecho › <b>Colocar fijo en el origen</b>: queda <b>fijo</b> (chincheta) y alineado con el origen.</li>
+      <li>Inserta el resto en cualquier sitio; clic derecho permite girar 90° antes de colocar.</li>
+      <li>Desplazamiento libre y Rotación libre mueven sin restringir (útil para separar antes de unir).</li>
+    </ol>
+    <figure><img src="img/06_01_componentes_colocados.jpg" loading="lazy" alt="Componentes colocados"><figcaption>Base fija y el resto de componentes sueltos.</figcaption></figure>
+
+    <h3 id="a-uniones">Uniones (Joints) <span class="tag">probado</span></h3>
+    <p>Una unión posiciona y define el movimiento en un solo paso usando <b>orígenes</b> (centros de aristas circulares, puntos medios, vértices).</p>
+    <ol class="steps">
+      <li><span class="path">Ensamblar › Unión</span>. Tipo: <b>Automático</b>, Rígido, <b>Rotacional</b>, Corredera, Cilíndrico, Plano, Bola.</li>
+      <li>Origen 1: pasa el ratón por la arista circular del hombro del eje y haz clic en el punto central. Origen 2: arista superior del agujero de la base.</li>
+      <li>Botones <i>Invertir componente</i> y <i>Alinear</i> para corregir orientación; separación y límites (pestaña Límites: ángulo inicial, mínimo, máximo).</li>
+      <li>Aceptar. Arrastra el eje: solo puede girar.</li>
+    </ol>
+    <figure><img src="img/06_06_dialogo_union.jpg" loading="lazy" alt="Unión"><figcaption>Diálogo Unión: tipo, conectar (dos orígenes), alinear y separación.</figcaption></figure>
+
+    <h3 id="a-restricciones">Restricciones: estándar, movimiento, transicional y conducir <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Ensamblar › Restringir</span> (tecla <b>C</b>). Pestaña <b>Ensamblar</b>: <b>Coincidencia</b> (caras enfrentadas o ejes alineados), <b>Nivelación</b> (flush, caras mirando igual), <b>Ángulo</b>, <b>Tangente</b>, <b>Insertar</b> (eje + cara a la vez, ideal para tornillos) y <b>Simetría</b>.</li>
+      <li>En el modelo: tapa y guarda con dos Nivelaciones (planos YZ y XZ con la base) y una Nivelación con desfase en XY (90 mm y −60 mm).</li>
+      <li>Pestaña <b>Movimiento</b>: relación de <b>rotación</b> (engranajes, relación 57/23) o <b>rotación-traslación</b> (piñón-cremallera: distancia por revolución).</li>
+      <li>Pestaña <b>Transicional</b>: una cara sigue a otra (seguidor de leva).</li>
+      <li><b>Conjunto de restricciones</b>: alinea sistemas de coordenadas de usuario (SCU).</li>
+      <li><b>Conducir</b>: clic derecho en una restricción de ángulo o desfase › <b>Conducir</b>: define inicio, fin, pasos, repeticiones; marca <i>Detección de colisión</i> para que se detenga en el primer choque y graba AVI.</li>
+      <li>Usa <b>Contactos</b> (Inspeccionar › Activar resolución de contacto) para movimientos con choques reales.</li>
+    </ol>
+    <figure><img src="img/06_07_dialogo_restringir.jpg" loading="lazy" alt="Restringir"><figcaption>Diálogo Restringir con sus cuatro pestañas.</figcaption></figure>
+
+    <h3 id="a-conflictos">Diagnóstico de restricciones en conflicto <span class="tag">probado</span></h3>
+    <p>En el proyecto se usaron, a propósito, dos <i>Coincidencias</i> entre planos XY junto a <i>Nivelaciones</i> en los otros planos: la coincidencia exige normales opuestas y la nivelación normales iguales, imposible a la vez. Inventor lo avisa al abrir comandos:</p>
+    <figure><img src="img/06_13_aviso_restricciones_conflictivas.jpg" loading="lazy" alt="Aviso de conflicto"><figcaption>Aviso de restricciones conflictivas. Pulsa <b>Mensajes</b> para ver cuáles.</figcaption></figure>
+    <ol class="steps">
+      <li>En el navegador, las restricciones con problemas muestran un icono rojo o amarillo. Clic derecho › <b>Reconocer</b> o <b>Diagnosticar</b> abre el Diseñador de relaciones.</li>
+      <li>Suprime la sospechosa y vuelve a actualizar. Cambia Coincidencia por Nivelación (o al revés) o elimina la redundante.</li>
+      <li>Vista <b>Relaciones</b> del navegador (Modelado › Relaciones) para ver todo lo que restringe a un componente.</li>
+    </ol>
+
+    <h3 id="a-topdown">Diseño Top-Down con pieza maestra y piezas adaptativas</h3>
+    <ol class="steps">
+      <li><b>Esqueleto primero</b>: crea la pieza maestra con layout y parámetros (<a href="#m-derivar">ver 1.10</a>); colócala fija en el origen del ensamble.</li>
+      <li><b>Crear componente en contexto</b>: <span class="path">Ensamblar › Crear</span>, nombre y plantilla, elige una cara o plano del esqueleto como plano de boceto. Proyecta la geometría del esqueleto (queda vinculada).</li>
+      <li><b>Alternativa robusta</b>: deriva el esqueleto en cada pieza (<b>Crear componentes</b> o Derivar); evita referencias cruzadas entre piezas hermanas.</li>
+      <li><b>Piezas adaptativas</b>: clic derecho en un componente › <b>Adaptable</b>. Sus bocetos o extrusiones sin cotas se ajustan a las restricciones del ensamble (por ejemplo, una arandela que toma el diámetro del tornillo). Úsalas con moderación: ralentizan y son difíciles de depurar.</li>
+      <li>Desactiva el vínculo (<span class="path">clic derecho › Romper/Suprimir vínculo</span>) cuando el diseño se congele.</li>
+    </ol>
+
+    <h3 id="a-estados">Estados de modelo y vistas de diseño <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Estados del modelo (ensamble): nuevo estado <code>Sin_Guarda</code> › activarlo › clic derecho en la guarda › <b>Suprimir</b>. También pueden sustituir componentes o cambiar iProperties; reemplaza a los antiguos niveles de detalle.</li>
+      <li><b>Representaciones › Vista</b>: guardan visibilidad, colores, cámara y secciones, sin cambiar la BOM. Nueva vista <code>Explosion_Visual</code>.</li>
+      <li><b>Posicional</b>: guarda posiciones alternativas (ángulo de una unión, desfase de una restricción) para mostrar el mecanismo abierto y cerrado en el plano.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/06_04_estado_sin_guarda.jpg" loading="lazy" alt="Estado sin guarda"><figcaption>Estado de modelo sin guarda.</figcaption></figure>
+      <figure><img src="img/06_05_navegador_ensamble.jpg" loading="lazy" alt="Navegador ensamble"><figcaption>Navegador: Estados del modelo, Relaciones, Representaciones.</figcaption></figure>
+    </div>
+
+    <h3 id="a-grandes">Interferencias y gestión de grandes ensambles <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Inspeccionar › Analizar interferencia</span>: Grupo 1 y Grupo 2 (o todo contra todo). El informe lista volumen y centroide de cada choque. En el modelo: <b>0 interferencias</b>.</li>
+      <li><b>Modo Express</b>: <span class="path">Herramientas › Opciones de aplicación › Ensamblaje › Activar modo Express</span> y umbral de apertura. Abre solo gráficos; se pasa a modo completo con un clic cuando necesitas editar.</li>
+      <li><b>Actualización diferida</b> en la misma pestaña: no recalcula hasta que pulsas Actualizar.</li>
+      <li><b>Simplificar</b> (<span class="path">Ensamblar › Simplificar</span>): crea una pieza ligera con envolventes, quitando agujeros, piezas internas y detalles por tamaño. <b>Shrinkwrap</b> (Crear sustituto derivado) genera una pieza única para usar como sustituto en un estado de modelo.</li>
+      <li>Usa estados de modelo con sustitutos para ensambles de cientos de piezas y vistas de diseño para ocultar lo que no estás editando.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/06_08_dialogo_interferencias.jpg" loading="lazy" alt="Interferencias"><figcaption>Analizar interferencia.</figcaption></figure>
+      <figure><img src="img/06_11_pestana_inspeccionar_ensamble.jpg" loading="lazy" alt="Inspeccionar ensamble"><figcaption>Inspeccionar en ensamble: medir, interferencia, contactos, análisis de huecos.</figcaption></figure>
+    </div>
+
+    <h3 id="a-bom">Lista de materiales (BOM) <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Ensamblar › Lista de materiales</span>.</li>
+      <li>Pestaña <b>Modelo</b>: datos de cada archivo. Activa las vistas <b>Estructurado</b> (con subensambles, niveles) y <b>Solo piezas</b> (todo plano, para compras) con clic derecho en la pestaña.</li>
+      <li><b>Estructura de BOM</b> por componente: Normal, <b>Fantasma</b> (subensamble que no aparece, se ven sus hijos), <b>Referencia</b> (no cuenta), <b>Comprado</b>, <b>Inseparable</b> (soldadura).</li>
+      <li><b>Ítems virtuales</b>: crea un componente virtual (<span class="path">Ensamblar › Crear</span> › <i>Componente virtual</i>) para pintura, grasa o etiquetas: está en la BOM pero no tiene geometría.</li>
+      <li>Unidades de cantidad (por ejemplo metros de tubo usando un parámetro de longitud), combinación de filas y exportación a Excel.</li>
+    </ol>
+    <figure><img src="img/11_06_editor_bom.jpg" loading="lazy" alt="Lista de materiales"><figcaption>Editor de lista de materiales del reductor.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 4 AUTOMATIZACION ================= -->
+<section id="automatizacion" class="band">
+  <div class="wrap">
+    <h2>4. Automatización y estandarización</h2>
+
+    <h3 id="i-ilogic">iLogic: reglas, navegador y activadores <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Administrar › Navegador de iLogic</span> muestra Reglas, Formas y Formas globales.</li>
+      <li><span class="path">Administrar › Añadir regla</span> › nombre › se abre el editor: árbol de fragmentos (iProperties, parámetros, componentes, documentos, exportar), pestaña <b>Modelo</b> (arrastra un parámetro para escribir su nombre) y el área de código VB.NET.</li>
+      <li>Escribe la regla y <b>Guardar y ejecutar</b>. Por defecto se ejecuta cuando cambia un parámetro que aparece en el texto.</li>
+      <li><span class="path">Administrar › Activadores de evento</span>: ejecutar al abrir, antes de guardar, después de guardar, al cambiar iProperties, al cambiar geometría, etc.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/02_09_navegador_ilogic.jpg" loading="lazy" alt="Navegador iLogic"><figcaption>Navegador de iLogic con la regla <code>Dimensionar_Eje</code> del eje.</figcaption></figure>
+      <figure><img src="img/02_10_activadores_eventos.jpg" loading="lazy" alt="Activadores"><figcaption>Activadores de evento.</figcaption></figure>
+    </div>
+    <figure><img src="img/02_08_cinta_administrar_ilogic.jpg" loading="lazy" alt="Grupo iLogic"><figcaption>Grupo iLogic en Administrar: Añadir regla, Navegador de iLogic, Activadores de evento, iTrigger y Editor.</figcaption></figure>
+    <p>Regla real del eje (calcula el asiento, valida y escribe la descripción):</p>
+<pre><code>' Regla: Dimensionar_Eje  (se dispara al cambiar cualquier parametro usado aqui)
+' d_eje, L_eje y d_pta vienen de Excel (parametros_reductor.xlsx): aqui solo se LEEN
+L_asiento = Max(60, d_eje * 2)          ' asiento minimo = 2 x diametro
+If L_eje &lt; L_pta + L_asiento + 20 Then
+    MessageBox.Show("L_eje demasiado corto para el asiento", "Validacion")
+End If
+iProperties.Value("Project", "Description") = "EJE Ø" &amp; d_eje &amp; " x " &amp; L_eje &amp; " mm"
+iProperties.Value("Project", "Stock Number") = "SAE1045 Ø" &amp; Ceil(d_eje + 5)
+iLogicVb.UpdateWhenDone = True</code></pre>
+    <p>Resultado comprobado: Descripción = <code>EJE Ø35 x 180 mm</code>, L_asiento = 70 mm.</p>
+    <div class="tip"><b>Fragmentos que más vas a usar</b><code>Parameter("Pieza:1", "L") = 200</code> (parámetro de un componente) · <code>Component.IsActive("Guarda:1") = False</code> (suprimir) · <code>Feature.IsActive("Chaflan_Esquinas") = False</code> · <code>Component.Replace("Base:1", "Base_B.ipt", True)</code> · <code>iProperties.Material = "Acero"</code> · <code>InventorVb.DocumentUpdate()</code> · <code>ThisDoc.PathAndFileName(False)</code>.</div>
+
+    <h3 id="i-config">Configuradores de producto y automatización de iProperties</h3>
+    <ol class="steps">
+      <li>Define parámetros clave con valores múltiples: en fx, clic derecho en el parámetro › <b>Hacer multivalor</b> (lista desplegable: 160, 200, 250).</li>
+      <li><span class="path">Administrar › Añadir forma</span> (Formulario): arrastra parámetros, reglas (como botones) e iProperties; añade pestañas, grupos, imágenes y casillas.</li>
+      <li>Reglas de ensamble que fijan parámetros de las piezas, suprimen componentes según opciones y renombran archivos con <code>ThisDoc</code>.</li>
+      <li>Para variantes independientes: <span class="path">iLogic › iCopy</span> o <b>Copiar diseño</b> (Vault) generan copias con nombre nuevo de todo el conjunto.</li>
+    </ol>
+    <figure><img src="img/02_11_formulario_ilogic.jpg" loading="lazy" alt="Formulario iLogic"><figcaption>Añadir forma: el diseñador de formularios de iLogic.</figcaption></figure>
+<pre><code>' Regla de ensamble: configurador simple
+Parameter("MR-001_Base:1", "L") = Largo          ' parametro multivalor del ensamble
+Component.IsActive("MR-004_Guarda:1") = ConGuarda ' booleano True/False
+If Largo &gt; 220 Then Parameter("MR-001_Base:1", "nag") = 3
+iProperties.Value("Project", "Part Number") = "MR-100-" &amp; Largo
+iProperties.Value("Custom", "Configuracion") = IIf(ConGuarda, "Con guarda", "Sin guarda")</code></pre>
+
+    <h3 id="i-export">Exportación automática de PDF, DXF y STEP <span class="tag">probado</span></h3>
+    <p>Así se generaron <code>MR-001_Base.pdf</code>, <code>MR-001_Base.stp</code> y <code>MR-100_Reductor.stp</code>. Ponlo como regla con activador <i>Después de guardar</i>:</p>
+<pre><code>' Regla: Exportar_Salidas (pieza, ensamble o dibujo)
+Dim ruta As String = ThisDoc.PathAndFileName(False)   ' sin extension
+Select Case ThisDoc.Document.DocumentType
+  Case DocumentTypeEnum.kDrawingDocumentObject
+    ThisDoc.Document.SaveAs(ruta &amp; ".pdf", True)        ' PDF de todas las hojas
+  Case DocumentTypeEnum.kPartDocumentObject, DocumentTypeEnum.kAssemblyDocumentObject
+    ThisDoc.Document.SaveAs(ruta &amp; ".stp", True)        ' STEP AP214
+    If ThisDoc.Document.SubType = "{9C464203-9BAE-11D3-8BAD-0060B0CE6BB4}" Then
+      Dim smcd = ThisDoc.Document.ComponentDefinition
+      If Not smcd.HasFlatPattern Then smcd.Unfold : smcd.FlatPattern.ExitEdit
+      smcd.DataIO.WriteDataToFile("FLAT PATTERN DXF?AcadVersion=2010&amp;OuterProfileLayer=CONTORNO", ruta &amp; "_desarrollo.dxf")
+    End If
+End Select</code></pre>
+    <div class="warn"><b>Requisito</b>Los traductores (PDF, STEP, DWG) son complementos: si una exportación por código falla, actívalos en <span class="path">Herramientas › Complementos</span> (en el modelo estaban descargados y por eso fallaron al primer intento).</div>
+    <p>Para opciones finas (color, resolución, protocolo STEP AP242) usa el traductor con <code>NameValueMap</code>, como en los snippets <span class="path">Exportar</span> del editor de reglas.</p>
+
+    <h3 id="i-cc">Gestión y personalización del Centro de contenido</h3>
+    <ol class="steps">
+      <li>Las bibliotecas de solo lectura son de Autodesk; crea una <b>biblioteca de lectura/escritura</b> propia (Autodesk Vault Server o, en local, con el <i>Administrador de ADMS</i> o la biblioteca de escritorio: <span class="path">Herramientas › Opciones de la aplicación › Contenido</span>).</li>
+      <li>Añádela al proyecto (.ipj › Bibliotecas del Centro de contenido).</li>
+      <li><span class="path">Administrar › Editor del Centro de contenido</span>: copia una familia (clic derecho › Copiar en) a tu biblioteca y edita su tabla: añade filas (tamaños), columnas (código de proveedor, precio), material.</li>
+      <li>Publica piezas propias: crea una pieza parametrizada, conviértela en iPart o tabla y usa <span class="path">Administrar › Publicar pieza</span> eligiendo categoría y parámetros clave.</li>
+      <li>Define el nombre de archivo de los miembros (expresión con columnas) para evitar duplicados.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 5 DIBUJO ================= -->
+<section id="dibujo">
+  <div class="wrap">
+    <h2>5. Documentación técnica 2D y manufactura</h2>
+    <figure><img src="img/08_01_plano_base_vistas.jpg" loading="lazy" alt="Plano de la base"><figcaption>Plano MR-001: vista frontal acotada, lateral, isométrica sombreada, sección A-A y detalle B.</figcaption></figure>
+
+    <h3 id="d-normas">Normas de dibujo ISO / ASME <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Administrar › Editor de estilos › Norma</span>: elige <b>Norma por defecto (ISO)</b> o (ANSI-mm) y haz clic derecho › Activar. Define proyección (<b>primer diedro</b> para ISO, tercero para ASME), unidades, estilos de cota, texto, centros, rayado y lista de piezas.</li>
+      <li>Estilo de cota: unidades mm, precisión, separador decimal coma, tolerancia por defecto, ceros finales.</li>
+      <li>Borde y cajetín: <span class="path">Recursos para dibujos › Bordes/Cuadros de rotulación</span> en el navegador (clic derecho › Insertar). Edita el cajetín para que lea iProperties.</li>
+      <li>Guarda todo en tu plantilla .idw/.dwg (<a href="#p-plantillas">ver 0</a>).</li>
+    </ol>
+
+    <h3 id="d-vistas">Vistas base, proyectadas, sección, detalle y rotura <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Insertar vistas › Base</span>: archivo, estado de modelo, vista de diseño, orientación (ViewCube), estilo (líneas ocultas, sin ocultas, sombreado), escala (1:2) y etiqueta. Al colocarla, arrastra hacia los lados para crear <b>proyectadas</b> en el mismo comando.</li>
+      <li><b>Sección</b>: selecciona la vista padre, dibuja la línea de corte (puede ser quebrada), clic derecho › Continuar, coloca la vista. Opciones: profundidad, escala, rayado, corte <b>alineado</b> o desplazado.</li>
+      <li><b>Detalle</b>: vista padre, centro y radio (circular o rectangular), escala (1,5:1), estilo de borde (con o sin línea de conexión).</li>
+      <li><b>Rotura</b>: acorta piezas largas (el eje) con dos líneas de rotura; estilo rectangular o estructural.</li>
+      <li><b>Corte parcial</b> (Break Out): necesita un boceto cerrado asociado a la vista; profundidad desde punto o hasta agujero.</li>
+      <li><b>Recortar</b>, <b>Corte</b> (slice) y <b>Superpuesta</b> (posiciones) completan las vistas.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/08_02_pestana_colocar_vistas.jpg" loading="lazy" alt="Insertar vistas"><figcaption>Pestaña Insertar vistas.</figcaption></figure>
+      <figure><img src="img/08_03_dialogo_vista_base.jpg" loading="lazy" alt="Vista base"><figcaption>Diálogo Vista de dibujo (vista base).</figcaption></figure>
+    </div>
+
+    <h3 id="d-cotas">Acotado funcional <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li><span class="path">Anotar › Recuperar anotaciones de modelo</span>: trae las cotas del boceto (13 en la vista frontal). Elimina las que no son funcionales.</li>
+      <li><b>Cota</b> (tecla D): lineal, alineada, angular, diámetro, radio. <b>Línea base</b>, <b>Cadena</b> y <b>Coordenadas</b> para series.</li>
+      <li><b>Agujero y rosca</b>: nota automática con diámetro, profundidad y rosca (<code>4x Ø11 pasante</code>).</li>
+      <li>Acota según función: distancia entre agujeros de montaje desde un datum, no desde el chaflán; diámetros de ajuste con tolerancia.</li>
+      <li><b>Organizar</b> alinea y separa cotas automáticamente.</li>
+    </ol>
+    <figure><img src="img/08_04_pestana_anotar.jpg" loading="lazy" alt="Pestaña Anotar"><figcaption>Pestaña Anotar: cotas, notas de agujero, símbolos (superficie, soldadura, GD&amp;T), texto, tablas, listas y globos.</figcaption></figure>
+
+    <h3 id="d-iso286">Ajustes y tolerancias dimensionales (ISO 286)</h3>
+    <ol class="steps">
+      <li>Doble clic en la cota del alojamiento Ø35 › pestaña <b>Precisión y tolerancia</b>.</li>
+      <li>Método: <b>Límites/ajustes - Mostrar tamaño de tolerancia</b> (o <i>apilado</i>, <i>lineal</i>), agujero <b>H7</b>; en la cota del eje, eje <b>k6</b>.</li>
+      <li>Inventor calcula las desviaciones: Ø35 H7 = +0,025/0 y Ø35 k6 = +0,018/+0,002 (ajuste de transición para rodamiento).</li>
+      <li>También puedes definir la tolerancia en el modelo (fx › columna Tolerancia, o al editar la cota del boceto) y recuperarla en el plano.</li>
+      <li>Para tolerancias generales usa una nota: <i>Tolerancias generales ISO 2768-mK</i>.</li>
+    </ol>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Uso</th><th>Agujero</th><th>Eje</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td>Juego holgado (giratorio libre)</td><td>H11</td><td>c11</td><td>Juego</td></tr>
+        <tr><td>Deslizante preciso</td><td>H7</td><td>g6</td><td>Juego</td></tr>
+        <tr><td>Localizado, montaje a mano</td><td>H7</td><td>h6</td><td>Juego/transición</td></tr>
+        <tr><td>Rodamientos, poleas con chaveta</td><td>H7</td><td>k6</td><td>Transición</td></tr>
+        <tr><td>Bujes a presión</td><td>H7</td><td>p6</td><td>Apriete</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="d-gdt">Tolerancias geométricas (GD&amp;T) y datums</h3>
+    <ol class="steps">
+      <li><span class="path">Anotar › Símbolos › Identificador de referencia</span> (datum): clic en la arista o línea de cota, arrastra y coloca; letra A para la cara de apoyo (trasera de la placa), B para el agujero del eje.</li>
+      <li><span class="path">Anotar › Símbolos › Marco de control de operación</span>: clic en la geometría (o en la línea de cota para controlar un tamaño), luego en el diálogo elige símbolo, tolerancia, modificador (Ⓜ máximo material, Ⓛ mínimo) y datums.</li>
+      <li>Ejemplos para la base: planitud 0,05 en A; <b>perpendicularidad</b> Ø0,02 del agujero del eje respecto a A; <b>posición</b> Ø0,2 Ⓜ de los 4 agujeros respecto a A y B.</li>
+      <li>En 3D: <span class="path">Anotar (pieza) › Tolerancia</span> con el asesor de tolerancias (MBD), que avisa de esquemas incompletos. Esas anotaciones se recuperan en el plano.</li>
+    </ol>
+
+    <h3 id="d-lista">Lista de piezas y globos <span class="tag">probado</span></h3>
+    <ol class="steps">
+      <li>Hoja 2 con vista isométrica del ensamble.</li>
+      <li><span class="path">Anotar › Lista de piezas</span>: selecciona la vista, elige vista de BOM (<b>Estructurado</b> o <b>Solo piezas</b>) y nivel (primer nivel o todos), colócala arriba a la derecha.</li>
+      <li>Doble clic en la tabla: columnas (añade iProperties como Material o Masa), ordenar, agrupar, ocultar filas, dividir tabla.</li>
+      <li><b>Globos</b> uno a uno (clic en la arista del componente, arrastra) o <b>Globo automático</b>: vista, componentes, ubicación alrededor, orden.</li>
+      <li>La numeración sale de la BOM del ensamble: renumera allí para que todos los planos coincidan.</li>
+    </ol>
+    <figure><img src="img/08_07_plano_ensamble_lista_globos.jpg" loading="lazy" alt="Lista de piezas y globos"><figcaption>Hoja 2: isométrica sombreada, lista de piezas (4 filas) y 4 globos.</figcaption></figure>
+    <div class="g2">
+      <figure><img src="img/08_08_dialogo_globos_auto.jpg" loading="lazy" alt="Globos automáticos"><figcaption>Referencia numérica automática (globos).</figcaption></figure>
+      <figure><img src="img/08_09_dialogo_lista_piezas.jpg" loading="lazy" alt="Lista de piezas"><figcaption>Diálogo Lista de piezas.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 DATOS ================= -->
+<section id="datos" class="band">
+  <div class="wrap">
+    <h2>6. Gestión de datos y colaboración</h2>
+    <p class="lead">La configuración del .ipj está en <a href="#p-ipj">Preparación</a>. Aquí, cómo reparar y versionar.</p>
+
+    <h3 id="g-vinculos">Resolución de vínculos rotos y migración de versiones</h3>
+    <ol class="steps">
+      <li>Al abrir un ensamble con archivos movidos aparece <b>Resolver vínculo</b>: navega al archivo correcto; marca <i>Usar la misma ruta para todos</i> y <i>Omitir todos los no resueltos</i> si faltan muchos. Comprueba primero que el proyecto activo es el correcto.</li>
+      <li>Para mover o renombrar sin romper nada usa <b>Design Assistant</b> (Inicio de Windows › Autodesk Inventor › Design Assistant, o clic derecho en el archivo › Design Assistant): abre el ensamble, columna <i>Acción</i> › Cambiar nombre/Copiar y guarda; actualiza todas las referencias.</li>
+      <li><b>Pack and Go</b> (clic derecho sobre el .iam en el Explorador › Pack and Go): copia un ensamble con todas sus referencias a otra carpeta y crea un .ipj nuevo.</li>
+      <li><b>Migración</b>: los archivos de versiones antiguas se abren y se migran al guardar (no se pueden abrir luego en la versión vieja). Migra en lote con <span class="path">Herramientas › Migración de tareas</span> (Task Scheduler): Migrar archivos, Actualizar diseño, Imprimir y Exportar.</li>
+      <li>Para dar archivos a alguien con versión anterior: exporta STEP, o el cliente instala Inventor View / usa Autodesk Viewer.</li>
+    </ol>
+
+    <h3 id="g-vault">Control de revisiones, ciclos de vida y check-in / check-out en Vault <span class="tag no">no instalado</span></h3>
+    <p>En esta instalación no aparece el complemento de Vault; el flujo estándar es:</p>
+    <ol class="steps">
+      <li>Instala Vault Client y el complemento para Inventor. Crea un proyecto tipo <b>Vault</b> (.ipj) apuntando a la carpeta de trabajo y al almacén.</li>
+      <li>Inicia sesión: pestaña <b>Vault</b> en Inventor.</li>
+      <li><b>Check-in</b> (proteger): sube el archivo y sus dependencias; queda una versión nueva. <b>Check-out</b> (desproteger): reservas el archivo para editarlo; nadie más puede guardarlo. <b>Deshacer check-out</b> descarta cambios.</li>
+      <li><b>Obtener revisión</b>: descarga la última versión de lo que otros cambiaron.</li>
+      <li><b>Estados del ciclo de vida</b> (Vault Professional): Trabajo en curso › En revisión › Publicado › Obsoleto. Al publicar sube la <b>revisión</b> (A, B, C) y se bloquea la edición.</li>
+      <li><b>Órdenes de cambio (ECO)</b>, <b>Copiar diseño</b> y búsquedas por iProperties completan la gestión.</li>
+    </ol>
+    <div class="tip"><b>Sin Vault</b>Al menos: un proyecto por producto, el campo <i>Revisión</i> en iProperties y en el cajetín, y una tabla de revisiones en el plano (<span class="path">Anotar › Tabla de revisión</span>).</div>
+  </div>
+</section>
+
+<!-- ================= 7 FEA FUNDAMENTOS ================= -->
+<section id="fea-fund">
+  <div class="wrap">
+    <h2>7. Fundamentos y preparación de la geometría para FEA</h2>
+
+    <h3>Teoría en una página: la matriz de rigidez</h3>
+    <p>El sólido se divide en elementos unidos por nodos. Cada elemento tiene una rigidez; ensambladas forman el sistema <b>[K]{u} = {F}</b>: K es la matriz de rigidez global, u los desplazamientos nodales (incógnitas) y F las cargas. Con u se obtienen deformaciones (ε = B·u) y tensiones (σ = D·ε).</p>
+    <p>Ejemplo de una barra axial de 2 nodos: k = (E·A/L) · [[1, −1], [−1, 1]]. Si E = 210 GPa, A = 100 mm², L = 1000 mm, k = 21 000 N/mm; con 5 000 N el extremo libre se desplaza 0,238 mm. FEA resuelve miles de estas ecuaciones a la vez.</p>
+    <p>Hipótesis del análisis estático lineal de Inventor: pequeñas deformaciones, material elástico lineal, cargas constantes, contactos lineales.</p>
+
+    <h3>Simplificación y defeaturing</h3>
+    <ol class="steps">
+      <li>Crea un <b>estado de modelo</b> "FEA" y suprime ahí empalmes pequeños lejos de zonas críticas, logos, roscas, chaflanes cosméticos y agujeros pequeños sin carga.</li>
+      <li>En ensambles, quita tornillería (sustitúyela por contactos o restricciones) y piezas sin función estructural (suprimirlas o excluirlas del análisis).</li>
+      <li><span class="path">Análisis › Buscar cuerpos finos</span> detecta chapas aptas para elementos lámina.</li>
+      <li>Mantén los empalmes en las zonas de concentración de tensiones (ahí es donde quieres el resultado).</li>
+    </ol>
+
+    <h3>Idealización: superficie media, vigas y masas puntuales</h3>
+    <ul>
+      <li><b>Superficie media</b> (<span class="path">Análisis › Superficie media</span>): convierte una pieza de pared delgada en una lámina con espesor; mucho más rápido y preciso a flexión. <b>Desfase</b> hace lo mismo usando una cara exterior.</li>
+      <li><b>Vigas</b>: los miembros del Generador de estructuras se analizan como vigas en <span class="path">Entornos › Análisis de estructura</span> (diagramas de momento, cortante, deformada).</li>
+      <li><b>Masa concentrada</b>: en Stress Analysis se modela un componente pesado sustituyéndolo por una pieza simple con su masa, o usando una carga remota con su peso; en Inventor Nastran existe <i>Masa concentrada</i> unida con RBE.</li>
+    </ul>
+
+    <h3>Propiedades mecánicas de materiales</h3>
+    <ul>
+      <li><b>Isótropo</b>: mismas propiedades en todas direcciones (acero, aluminio). Necesita E, ν, densidad, límite elástico y resistencia última. Es lo que usa Análisis de tensión.</li>
+      <li><b>Ortótropo</b>: tres direcciones principales (madera, laminados); <b>anisótropo</b>: general (compuestos). Solo en Nastran.</li>
+      <li>Edita y crea materiales en <span class="path">Administrar › Materiales</span> (Navegador de materiales): pestaña <b>Físico</b> con módulo de Young, Poisson, fluencia, tracción y densidad. Comprueba siempre que el material tiene estos valores antes de analizar.</li>
+    </ul>
+
+    <h3>Curvas esfuerzo-deformación</h3>
+    <ul>
+      <li><b>Elástico-lineal</b>: σ = E·ε hasta la fluencia. Válido si el resultado queda por debajo del límite elástico (FS &gt; 1).</li>
+      <li><b>Elastoplástico</b> (bilineal o multilineal): tras la fluencia el material sigue con un módulo tangente menor. Requiere análisis no lineal (Nastran).</li>
+      <li><b>Hiperelástico</b> (Mooney-Rivlin, Neo-Hookean, Ogden): elastómeros y gomas con grandes deformaciones. Solo Nastran no lineal.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 8 TENSION ================= -->
+<section id="tension" class="band">
+  <div class="wrap">
+    <h2>8. Análisis estático estructural (Análisis de tensión)</h2>
+    <p class="lead">Se entra desde la pieza o ensamble: <span class="path">Entornos › Análisis de tensión</span>. El ejemplo es la base MR-001.</p>
+    <ol class="steps">
+      <li><b>Crear estudio</b>: tipo <b>Análisis estático</b> (o Análisis modal), simulación de un punto o paramétrica; pestaña Contacto (tolerancia y tipo por defecto en ensambles); Modelo (excluir cuerpos finos o usar estado de modelo FEA).</li>
+      <li><b>Asignar</b> material si el de la pieza no tiene propiedades de resistencia.</li>
+      <li><b>Restricciones</b>: Fijas, De pasador (rotación libre), Sin fricción (apoyo que permite deslizar en el plano).</li>
+      <li><b>Cargas</b>: Fuerza, Presión, Rodamiento, Momento, Gravedad, Cargas de cuerpo (aceleración lineal y angular = centrífuga), Fuerza remota.</li>
+      <li>En ensambles, <b>Contactos</b> automáticos o manuales.</li>
+      <li><b>Vista de malla</b> y configuración, <b>Simular</b>, revisar resultados e <b>Informe</b>.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/09_01_entorno_analisis_tension.jpg" loading="lazy" alt="Entorno análisis"><figcaption>Entrada al entorno de análisis.</figcaption></figure>
+      <figure><img src="img/09_02_dialogo_crear_estudio.jpg" loading="lazy" alt="Crear estudio"><figcaption>Crear estudio: tipo de análisis, objetivo de diseño, propiedades de contacto.</figcaption></figure>
+    </div>
+    <figure><img src="img/09_03_estudio_creado.jpg" loading="lazy" alt="Estudio creado"><figcaption>Estudio creado: árbol con Material, Restricciones, Cargas, Contactos, Malla y Resultados; cinta Análisis completa.</figcaption></figure>
+    <figure><img src="img/09_19_config_analisis_tension.jpg" loading="lazy" alt="Configuración del análisis de tensión"><figcaption>Configuración de análisis de tensión: unidades, opciones de resolución y gráficos por defecto.</figcaption></figure>
+
+    <h3>Restricciones y apoyos</h3>
+    <ol class="steps">
+      <li><b>Fijas</b>: selecciona la cara trasera de la placa (la que apoya en la estructura). Opción <i>Usar componentes vectoriales</i> para fijar solo X, Y o Z (desplazamiento impuesto).</li>
+      <li><b>De pasador</b>: en caras cilíndricas (los 4 agujeros): fija radial, axial o tangencial por separado. Simula un perno.</li>
+      <li><b>Sin fricción</b>: cara plana que puede deslizar en su plano pero no despegarse. Úsala también como <b>simetría</b>: modela media pieza y pon Sin fricción en el plano de corte.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/09_04_dialogo_restriccion_fija.jpg" loading="lazy" alt="Restricción fija"><figcaption>Restricción fija.</figcaption></figure>
+      <figure><img src="img/09_10_restriccion_pasador.jpg" loading="lazy" alt="Pasador"><figcaption>Restricción de pasador: radial, axial y tangencial.</figcaption></figure>
+      <figure><img src="img/09_11_restriccion_sin_friccion.jpg" loading="lazy" alt="Sin fricción"><figcaption>Restricción sin fricción.</figcaption></figure>
+    </div>
+
+    <h3>Cargas mecánicas</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Carga</th><th>Selección</th><th>Ejemplo en la base</th></tr></thead>
+      <tbody>
+        <tr><td>Fuerza</td><td>Cara, arista o vértice; dirección (normal por defecto, o con vector)</td><td>5 000 N sobre la cara superior del alojamiento</td></tr>
+        <tr><td>Presión</td><td>Cara; siempre normal, uniforme</td><td>2 MPa en la cara anular</td></tr>
+        <tr><td>Rodamiento</td><td>Cara cilíndrica; carga distribuida sinusoidal como la de un eje</td><td>3 000 N radial en el agujero del eje</td></tr>
+        <tr><td>Momento</td><td>Cara; eje y magnitud</td><td>Par de 150 N·m en el agujero</td></tr>
+        <tr><td>Gravedad</td><td>Dirección y valor (9 810 mm/s²)</td><td>Peso propio</td></tr>
+        <tr><td>Cargas de cuerpo</td><td>Aceleración lineal y velocidad/aceleración angular (centrífuga)</td><td>Rotor girando a 1 500 rpm</td></tr>
+        <tr><td>Fuerza remota</td><td>Cara y punto de aplicación fuera del sólido</td><td>Fuerza en el extremo del eje transmitida a la base</td></tr>
+      </tbody>
+    </table></div>
+    <div class="g2">
+      <figure><img src="img/09_05_dialogo_fuerza.jpg" loading="lazy" alt="Fuerza"><figcaption>Fuerza: ubicación, dirección y magnitud (&gt;&gt; para componentes vectoriales).</figcaption></figure>
+      <figure><img src="img/09_12_carga_presion.jpg" loading="lazy" alt="Presión"><figcaption>Presión.</figcaption></figure>
+      <figure><img src="img/09_13_carga_rodamiento.jpg" loading="lazy" alt="Rodamiento"><figcaption>Carga de rodamiento.</figcaption></figure>
+      <figure><img src="img/09_14_carga_momento.jpg" loading="lazy" alt="Momento"><figcaption>Momento.</figcaption></figure>
+      <figure><img src="img/09_15_carga_gravedad.jpg" loading="lazy" alt="Gravedad"><figcaption>Gravedad.</figcaption></figure>
+      <figure><img src="img/09_16_cargas_cuerpo_centrifuga.jpg" loading="lazy" alt="Cargas de cuerpo"><figcaption>Cargas de cuerpo: lineal y angular (centrífuga).</figcaption></figure>
+    </div>
+
+    <h3>Cargas remotas y conectores rígidos (RBE2 / RBE3)</h3>
+    <ol class="steps">
+      <li><b>Fuerza remota</b>: elige la cara que recibe la carga y escribe las coordenadas del punto donde actúa (o selecciona un punto de trabajo). Inventor genera el momento equivalente sobre la cara.</li>
+      <li>En Stress Analysis la conexión es rígida (equivale a un RBE2: la cara no se deforma). En Inventor Nastran eliges <b>RBE2</b> (rígido, añade rigidez) o <b>RBE3</b> (interpolación, distribuye la carga sin rigidizar, más realista para cargas en agujeros).</li>
+    </ol>
+    <figure><img src="img/09_17_fuerza_remota.jpg" loading="lazy" alt="Fuerza remota"><figcaption>Fuerza remota con punto de aplicación.</figcaption></figure>
+
+    <h3>Contactos en ensambles</h3>
+    <ol class="steps">
+      <li><span class="path">Análisis › Contactos › Automático</span> detecta caras a menos de la tolerancia (definida al crear el estudio) y crea contactos <b>Unido</b>.</li>
+      <li><b>Manual</b> para elegir el tipo: <b>Unido</b> (soldado), <b>Separación</b> (pueden separarse, no penetrar; no lineal), <b>Deslizamiento/Sin separación</b>, <b>Separación sin deslizamiento</b>, <b>Ajuste por contracción con o sin deslizamiento</b> (interferencia: eje-buje a presión), <b>Muelle</b> (rigidez normal y tangencial).</li>
+      <li>Ajuste de tolerancia: si dos piezas con holgura de 0,2 mm deben tocar, sube la tolerancia de contacto por encima de 0,2 mm al crear el estudio.</li>
+      <li>Penetración: con contactos no lineales revisa que la deformada no muestre piezas atravesándose; si ocurre, refina la malla local en la zona de contacto.</li>
+      <li><b>Unido con desfase</b> (Offset Bonded) existe en Nastran para unir caras separadas sin modelar el hueco.</li>
+    </ol>
+    <figure><img src="img/09_18_asignar_materiales.jpg" loading="lazy" alt="Asignar materiales"><figcaption>Asignar materiales: material original, material de sustitución y factor de seguridad base (fluencia o resistencia última).</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 9 MALLA ================= -->
+<section id="malla">
+  <div class="wrap">
+    <h2>9. Mallado avanzado y validación numérica</h2>
+    <h3>Control global y local de malla</h3>
+    <ol class="steps">
+      <li><span class="path">Análisis › Configuración de malla</span>: <b>tamaño medio</b> (fracción de la caja envolvente: 0,1 por defecto; baja a 0,05 para más detalle), <b>tamaño mínimo</b> (fracción del medio), <b>factor de modificación</b> (transición entre zonas) y <b>ángulo máximo de giro</b> (elementos en curvas).</li>
+      <li><b>Crear elementos de malla curva</b>: elementos parabólicos que siguen la geometría (déjalo activo).</li>
+      <li><b>Control de malla local</b>: selecciona caras o aristas críticas (el empalme del alojamiento) y un tamaño de elemento menor.</li>
+      <li><b>Vista de malla</b> para verla antes de simular.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/09_07_config_malla.jpg" loading="lazy" alt="Configuración de malla"><figcaption>Configuración de malla.</figcaption></figure>
+      <figure><img src="img/09_08_control_local_malla.jpg" loading="lazy" alt="Control local"><figcaption>Control de malla local.</figcaption></figure>
+    </div>
+
+    <h3>Elementos lineales vs parabólicos; tetraedros, hexaedros y lámina</h3>
+    <ul>
+      <li><b>Tetraedro lineal</b> (4 nodos): rígido en exceso, necesita mallas muy finas. <b>Parabólico</b> (10 nodos): captura flexión con menos elementos; es el que usa Inventor.</li>
+      <li><b>Hexaedros</b>: más eficientes en geometrías extruidas; Inventor Stress Analysis no los genera (Nastran sí con barrido).</li>
+      <li><b>Lámina (Shell)</b>: para piezas delgadas vía superficie media; uno o dos elementos a través del espesor en sólidos sería impreciso.</li>
+    </ul>
+
+    <h3>Métricas de calidad de malla</h3>
+    <ul>
+      <li><b>Relación de aspecto</b>: lado mayor/lado menor; ideal &lt; 5, revisar &gt; 10.</li>
+      <li><b>Oblicuidad (skewness)</b>: desviación del elemento ideal; &lt; 0,75 aceptable.</li>
+      <li><b>Jacobiano</b>: distorsión de elementos curvos; debe ser positivo y cercano a 1. Inventor Stress Analysis no muestra estas métricas; Nastran sí (<i>Calidad de malla</i>).</li>
+    </ul>
+
+    <h3>Convergencia de malla (h-adaptativa)</h3>
+    <ol class="steps">
+      <li><span class="path">Análisis › Configuración de convergencia</span>: número máximo de refinamientos h (por ejemplo 3), criterio de parada (% de cambio, típico 10% o 5%), umbral de refinamiento y resultados a vigilar (von Mises o desplazamiento).</li>
+      <li>Marca geometría a excluir del refinamiento (aristas vivas que nunca convergerán).</li>
+      <li>Simular y abrir <b>Gráfico de convergencia</b>: la curva debe aplanarse. Si sube sin parar, hay una singularidad.</li>
+    </ol>
+    <figure><img src="img/09_09_config_convergencia.jpg" loading="lazy" alt="Convergencia"><figcaption>Configuración de convergencia.</figcaption></figure>
+
+    <h3>Diagnóstico y tratamiento de singularidades</h3>
+    <ul>
+      <li><b>Qué es</b>: punto donde la tensión teórica es infinita (esquina viva interior, carga puntual, borde de una restricción fija). Al refinar la malla, la tensión crece sin límite.</li>
+      <li><b>Cómo detectarla</b>: máximo en una arista viva o en el borde de la restricción, y gráfico de convergencia que no se estabiliza.</li>
+      <li><b>Qué hacer</b>: modela el empalme real; aplica cargas sobre áreas (no puntos); sustituye fijas por restricciones más realistas (pasador, sin fricción, contacto); o lee la tensión a una distancia de la singularidad (sonda) y justifica que es local.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 10 NASTRAN ================= -->
+<section id="nastran" class="band">
+  <div class="wrap">
+    <h2>10. Análisis avanzados con Inventor Nastran <span class="tag no">no instalado</span></h2>
+    <p class="lead">Inventor Nastran es un complemento aparte (incluido en Product Design &amp; Manufacturing Collection). Al instalarlo aparece <span class="path">Entornos › Inventor Nastran</span>. El flujo es siempre: <b>Análisis nuevo</b> (tipo) › idealizaciones y materiales › restricciones › cargas › contactos/conectores › malla › ejecutar › resultados.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Análisis</th><th>Para qué</th><th>Datos clave</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Modal</td><td>Frecuencias naturales y modos (evitar resonancia)</td><td>Número de modos, rango de frecuencia; con o sin restricciones</td><td>Hz de cada modo y animación</td></tr>
+        <tr><td>Pandeo lineal</td><td>Carga crítica de columnas y chapas comprimidas</td><td>Carga de referencia, número de modos</td><td>Factor de carga de pandeo (FS de pandeo)</td></tr>
+        <tr><td>Pandeo no lineal</td><td>Pandeo con imperfecciones y plasticidad</td><td>Incrementos de carga, material no lineal</td><td>Curva carga-desplazamiento</td></tr>
+        <tr><td>Transitorio</td><td>Respuesta en el tiempo (golpe, arranque)</td><td>Paso de tiempo, duración, amortiguamiento, carga f(t)</td><td>Desplazamiento/tensión vs tiempo</td></tr>
+        <tr><td>Respuesta en frecuencia</td><td>Excitación armónica (motor desbalanceado)</td><td>Rango de Hz, amortiguamiento modal</td><td>Amplitudes vs frecuencia</td></tr>
+        <tr><td>Vibración aleatoria</td><td>Espectros PSD (transporte, aeroespacial)</td><td>PSD de entrada, modos</td><td>RMS, 3σ</td></tr>
+        <tr><td>Estático no lineal</td><td>Grandes deformaciones, plasticidad, contacto con fricción</td><td>Material elastoplástico, incrementos, fricción</td><td>Tensión, deformación plástica</td></tr>
+        <tr><td>Impacto/caída (explícito)</td><td>Caída libre y choques</td><td>Altura o velocidad, tiempo, superficie de impacto</td><td>Tensiones en el tiempo</td></tr>
+        <tr><td>Fatiga</td><td>Vida a cargas cíclicas (alto y bajo ciclaje)</td><td>Curva S-N o ε-N, factor de superficie, ciclo de carga</td><td>Vida en ciclos, daño acumulado (Miner)</td></tr>
+        <tr><td>Fractura y compuestos</td><td>Grietas; laminados</td><td>Capas, orientación, material ortótropo, criterio (Tsai-Wu)</td><td>Índices de falla por capa</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Paso a paso de un modal en Nastran</h3>
+    <ol class="steps">
+      <li>Entornos › Inventor Nastran › clic derecho en <i>Análisis</i> › Editar › Tipo <b>Modos normales</b>, número de modos 6.</li>
+      <li>Idealizaciones: sólido (material Acero). Restricción fija en la cara trasera de la base.</li>
+      <li>Malla: tamaño 4 mm, parabólica. Ejecutar.</li>
+      <li>Resultados › Modos: lee cada frecuencia; anima. Compara la primera frecuencia con la velocidad del motor (1 500 rpm = 25 Hz): mantén al menos 20 a 30% de margen.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 11 DINAMICA ================= -->
+<section id="dinamica">
+  <div class="wrap">
+    <h2>11. Simulación dinámica y acoplamiento de cargas <span class="tag">probado</span></h2>
+    <ol class="steps">
+      <li>Activa el complemento si hace falta (<span class="path">Herramientas › Complementos › Simulación: simulación dinámica</span>) y entra en <span class="path">Entornos › Simulación dinámica</span>.</li>
+      <li><b>Convertir restricciones</b> a juntas estándar: Inventor transforma uniones y restricciones (la unión rotacional del eje se vuelve <i>Junta de revolución</i>). Las piezas fijas quedan en el grupo <i>Fijo</i>.</li>
+      <li>Edita cada junta: pestaña de grado de libertad con <b>movimiento impuesto</b> (velocidad o posición constante o por tabla), <b>fricción</b>, <b>amortiguamiento</b> y <b>resorte</b> (rigidez y longitud libre). También juntas de contacto 2D/3D y de resorte/amortiguador/gato.</li>
+      <li><b>Fuerzas y torques externos</b>: Cargar › Fuerza / Par; magnitud constante o en función del tiempo.</li>
+      <li><b>Input Grapher</b> (clic en el lápiz del valor): dibuja el perfil de velocidad (rampa de arranque 0 a 1 500 rpm en 0,5 s, meseta, frenado) con puntos y curvas.</li>
+      <li><b>Simular</b>: tiempo final e imágenes; el reproductor muestra el movimiento.</li>
+      <li><b>Output Grapher</b>: elige variables (fuerza de reacción en la junta, par impulsor, velocidad, aceleración) y represéntalas en el tiempo; exporta a Excel.</li>
+      <li><b>Exportar a FEA</b>: en el Output Grapher selecciona instantes (por ejemplo el pico de reacción), luego <span class="path">Exportar a FEA</span> y elige la pieza: en Análisis de tensión aparecen esas cargas para el estudio de movimiento.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/12_01_entorno_simulacion_dinamica.jpg" loading="lazy" alt="Simulación dinámica"><figcaption>Entorno de Simulación dinámica con el reproductor.</figcaption></figure>
+      <figure><img src="img/12_02_output_grapher.jpg" loading="lazy" alt="Output grapher"><figcaption>Output Grapher.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 OPTIMIZACION ================= -->
+<section id="optimizacion" class="band">
+  <div class="wrap">
+    <h2>12. Optimización paramétrica y de forma <span class="tag">probado</span></h2>
+    <h3>Dimensiones paramétricas y tabla paramétrica</h3>
+    <ol class="steps">
+      <li>Crea el estudio como <b>Dimensiones paramétricas</b> (o cambia en Editar estudio).</li>
+      <li>En el navegador, clic derecho en la pieza › <b>Mostrar parámetros</b>: marca los que variarán (esp, D_boss, r_f).</li>
+      <li><span class="path">Análisis › Tabla paramétrica</span>: para cada parámetro define rango (<code>10-16</code>) o lista (<code>10,12,14</code>); arrastra al panel <b>Restricciones de diseño</b> los resultados con límites (von Mises &lt; 150 MPa, masa mínima, FS &gt; 2).</li>
+      <li>Simular todas las configuraciones; el deslizador muestra cada combinación y <b>Generar la mejor</b> crea la configuración óptima en el modelo.</li>
+    </ol>
+    <figure><img src="img/09_20_tabla_parametrica.jpg" loading="lazy" alt="Tabla paramétrica"><figcaption>Tabla paramétrica abierta en la parte inferior (Restricciones de diseño).</figcaption></figure>
+
+    <h3>Generador de forma (Shape Generator)</h3>
+    <ol class="steps">
+      <li><span class="path">Modelo 3D › Generador de forma</span>. Lee el aviso: genera una forma conceptual que debes remodelar y validar.</li>
+      <li>Material, restricciones y cargas como en Análisis de tensión.</li>
+      <li><b>Conservar región</b>: zonas que no se pueden tocar (alrededor de agujeros, caras de apoyo) con un margen.</li>
+      <li><b>Plano de simetría</b>: fuerza forma simétrica.</li>
+      <li><b>Configuración del generador de forma</b>: objetivo <b>maximizar rigidez</b>, reducción de masa (60%) o masa destino, <b>tamaño mínimo de miembro</b> (espesor mínimo fabricable) y resolución de malla.</li>
+      <li><b>Generar forma</b> y revisar. <b>Subir de nivel la forma</b> envía la malla al entorno de pieza como referencia.</li>
+      <li><b>Malla a BRep</b> (Mesh to BRep): <span class="path">Modelo 3D › Malla › Convertir</span>, o remodelar con bocetos y Forma libre sobre la malla. Valida la pieza final con un nuevo análisis de tensión.</li>
+    </ol>
+    <div class="g2">
+      <figure><img src="img/10_00_bienvenida_generador_forma.jpg" loading="lazy" alt="Generador de forma bienvenida"><figcaption>Aviso inicial del Generador de forma.</figcaption></figure>
+      <figure><img src="img/10_01_generador_forma_entrada.jpg" loading="lazy" alt="Generador de forma"><figcaption>Cinta del Generador de forma.</figcaption></figure>
+      <figure><img src="img/10_02_region_conservada.jpg" loading="lazy" alt="Región conservada"><figcaption>Conservar región.</figcaption></figure>
+      <figure><img src="img/10_03_plano_simetria.jpg" loading="lazy" alt="Plano de simetría"><figcaption>Plano de simetría.</figcaption></figure>
+    </div>
+    <figure><img src="img/10_04_config_generador_forma.jpg" loading="lazy" alt="Configuración"><figcaption>Configuración: maximizar rigidez, reducir masa 60% (3,38 kg a 1,35 kg), tamaño mínimo de miembro y resolución de malla.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 13 GENERATIVO ================= -->
+<section id="generativo">
+  <div class="wrap">
+    <h2>13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)</h2>
+    <p>El diseño generativo vive en Fusion (requiere créditos o suscripción de Simulation Extension). Tu Inventor tiene la pestaña <b>Fusion</b> (Interoperabilidad de Fusion) para enviar el modelo.</p>
+    <ol class="steps">
+      <li>En Inventor, prepara un ensamble o pieza con la geometría que debe conservarse y la que es obstáculo (por ejemplo: alojamiento, caras de apoyo y un cilindro del espacio del eje). <span class="path">Fusion › Enviar a Fusion</span> (o exporta STEP).</li>
+      <li>En Fusion, espacio de trabajo <b>Diseño generativo</b>: <b>Conservar geometría</b> (verde) y <b>Geometría de obstáculo</b> (roja); un <b>espacio inicial</b> opcional.</li>
+      <li><b>Casos de carga</b>: crea varios (carga de trabajo, carga de montaje, peso) con restricciones y cargas propias; el resultado debe resistir todos.</li>
+      <li><b>Objetivos</b>: minimizar masa con factor de seguridad objetivo, o maximizar rigidez con un límite de masa.</li>
+      <li><b>Fabricación</b>: sin restricción, aditiva (ángulo de voladizo), fresado 2,5, 3 y 5 ejes (diámetro de herramienta), fundición, corte 2D (chorro de agua) y materiales a estudiar.</li>
+      <li>Generar. En <b>Explorar</b> filtra por masa, coste, FS, desplazamiento y método; compara resultados lado a lado.</li>
+      <li><b>Crear diseño</b> (T-Spline o malla) y devuélvelo a Inventor (STEP, o desde la pestaña Fusion).</li>
+      <li><b>Lattice</b>: en Fusion/Netfabb o el complemento de fabricación aditiva se rellenan zonas con estructuras reticulares para aligerar piezas impresas; Inventor tiene <span class="path">Entornos › Impresión 3D</span> para preparar la exportación.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 14 POST ================= -->
+<section id="post" class="band">
+  <div class="wrap">
+    <h2>14. Post-procesamiento y validación de resultados</h2>
+    <h3>Criterios de falla</h3>
+    <ul>
+      <li><b>Von Mises</b>: materiales dúctiles (aceros, aluminio). Falla si σ_vm ≥ σ_y.</li>
+      <li><b>Tresca</b> (cortante máximo): más conservador que von Mises (~15%).</li>
+      <li><b>Mohr-Coulomb</b> y <b>tensión principal máxima</b>: materiales frágiles (fundición gris, cerámicas). Usa la <b>1ª principal</b> para tracción y la <b>3ª principal</b> para compresión.</li>
+    </ul>
+    <h3>Lo que hay que mirar, en orden</h3>
+    <ol class="steps">
+      <li><b>Desplazamiento</b> (con escala de deformación real o ajustada): ¿se mueve como esperabas? Si no, las restricciones están mal.</li>
+      <li><b>Fuerzas de reacción</b> (Informe o sonda en restricciones): deben equilibrar las cargas aplicadas.</li>
+      <li><b>Von Mises</b> y principales: localiza el máximo, revisa si es singularidad.</li>
+      <li><b>Factor de seguridad</b> (estático: fluencia / tensión; dinámico: con cargas exportadas de la simulación dinámica; pandeo: factor de carga crítica de Nastran). Objetivo habitual &gt; 2 en máquinas.</li>
+      <li><b>Deformación equivalente</b> (elástica; plástica solo en no lineal) y <b>presión de contacto</b> en ensambles.</li>
+      <li><b>Sonda</b> para leer valores en puntos concretos y <b>Animar</b> para entender la deformada.</li>
+    </ol>
+    <figure><img src="img/09_21_dialogo_simular.jpg" loading="lazy" alt="Simular"><figcaption>Diálogo Simular: muestra advertencias previas (en este caso falta de cargas) antes de lanzar el cálculo.</figcaption></figure>
+    <h3>Informe técnico automático</h3>
+    <ol class="steps">
+      <li><span class="path">Análisis › Informe</span>: elige estudios, formato (HTML, DOCX, MHT), tamaño de imagen y secciones (resumen, materiales, cargas, malla, resultados).</li>
+      <li>Añade logotipo y textos en las propiedades del informe y guarda en la carpeta del proyecto.</li>
+    </ol>
+    <h3>Verificación analítica manual de la base</h3>
+    <p>Antes de confiar en colores, comprueba el orden de magnitud a mano:</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Caso</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión axial del alojamiento, F = 5 000 N</td><td>A = π/4·(70² − 35²) = 2 886 mm²; σ = F/A</td><td>1,7 MPa</td></tr>
+        <tr><td>Flexión lateral del alojamiento, F = 2 000 N a 55 mm</td><td>M = 110 000 N·mm; I = π/64·(70⁴ − 35⁴) = 1,105·10⁶ mm⁴; σ = M·35/I</td><td>3,5 MPa</td></tr>
+        <tr><td>Factor de seguridad con acero S235</td><td>235 / 3,5</td><td>≈ 67 (sobredimensionado: candidato al Generador de forma)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Si el FEA da un orden de magnitud distinto (por ejemplo 35 MPa en lugar de 3,5), revisa unidades, dirección de la carga o una singularidad en la restricción.</p>
+  </div>
+</section>
+
+<!-- ================= ANEXOS ================= -->
+<section id="anexos">
+  <div class="wrap">
+    <h2>Anexos</h2>
+    <h3 id="x-lecciones">Errores reales encontrados al construir el proyecto (y cómo evitarlos)</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead>
+      <tbody>
+        <tr><td>"No se puede crear el parámetro"</td><td>Nombre igual a una unidad: A, dag, Lb, Wb</td><td>Nombres largos o con guion bajo</td></tr>
+        <tr><td>Excel vinculado sin parámetros</td><td>Columna C con texto que no es unidad</td><td>A nombre, B valor, C unidad, D comentario; celda inicial correcta</td></tr>
+        <tr><td>Cotas en cm o pulgadas</td><td>Plantillas por defecto de la instalación</td><td>Unidades del documento y norma ISO; corregir plantillas</td></tr>
+        <tr><td>Aviso de restricciones conflictivas</td><td>Coincidencia y nivelación incompatibles en los mismos planos</td><td>Usar solo nivelaciones con desfase</td></tr>
+        <tr><td>Vaciado en multicuerpo falla</td><td>El vaciado afecta a un cuerpo por operación</td><td>Una operación por cuerpo, o vaciar antes de dividir</td></tr>
+        <tr><td>Exportación PDF/STEP falla por código</td><td>Traductores descargados</td><td>Activar en Herramientas › Complementos</td></tr>
+        <tr><td>Agujero en estado "controlador perdido"</td><td>Dirección hacia fuera del material</td><td>Invertir dirección (flecha)</td></tr>
+        <tr><td>Inventor se cerró al cancelar Barrido/Pestaña con Esc durante automatizaciones</td><td>Paneles de propiedades interrumpidos externamente</td><td>Guardar con frecuencia (Ctrl+S) y cerrar paneles con Cancelar</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="x-atajos">Atajos por defecto y glosario español / inglés</h3>
+    <p>Los atajos se personalizan en <span class="path">Herramientas › Personalizar › Teclado</span>.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Tecla</th><th>Comando</th><th>Tecla</th><th>Comando</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>Iniciar boceto 2D</td><td>F2 / F3 / F4</td><td>Encuadre / Zoom / Órbita</td></tr>
+        <tr><td>E</td><td>Extrusión</td><td>F5</td><td>Vista anterior</td></tr>
+        <tr><td>R</td><td>Revolución</td><td>F6</td><td>Vista inicial (isométrica)</td></tr>
+        <tr><td>H</td><td>Agujero</td><td>F7</td><td>Cortar gráficos (ver dentro en boceto)</td></tr>
+        <tr><td>L / C / D</td><td>Línea / Círculo / Cota</td><td>F8 / F9</td><td>Mostrar / ocultar restricciones</td></tr>
+        <tr><td>P / C (ensamble)</td><td>Insertar / Restringir</td><td>Ctrl+S</td><td>Guardar</td></tr>
+      </tbody>
+    </table></div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Español (tu Inventor)</th><th>Inglés (tutoriales)</th><th>Español</th><th>Inglés</th></tr></thead>
+      <tbody>
+        <tr><td>Extrusión</td><td>Extrude</td><td>Solevación</td><td>Loft</td></tr>
+        <tr><td>Barrido</td><td>Sweep</td><td>Parche de contorno</td><td>Boundary Patch</td></tr>
+        <tr><td>Coser</td><td>Stitch</td><td>Esculpir</td><td>Sculpt</td></tr>
+        <tr><td>Empalme</td><td>Fillet</td><td>Vaciado</td><td>Shell</td></tr>
+        <tr><td>Estados del modelo</td><td>Model States</td><td>Derivar</td><td>Derive</td></tr>
+        <tr><td>Crear componentes</td><td>Make Components</td><td>Forma libre</td><td>Freeform</td></tr>
+        <tr><td>Pestaña / Pestaña solevada</td><td>Flange / Lofted Flange</td><td>Desarrollo</td><td>Flat Pattern</td></tr>
+        <tr><td>Alivio de esquina</td><td>Corner Relief</td><td>Insertar estructura</td><td>Insert Frame</td></tr>
+        <tr><td>Unión</td><td>Joint</td><td>Restringir / Coincidencia / Nivelación</td><td>Constrain / Mate / Flush</td></tr>
+        <tr><td>Conducir</td><td>Drive</td><td>Lista de piezas / Globo</td><td>Parts List / Balloon</td></tr>
+        <tr><td>Identificador de referencia</td><td>Datum Identifier</td><td>Marco de control de operación</td><td>Feature Control Frame</td></tr>
+        <tr><td>Análisis de tensión</td><td>Stress Analysis</td><td>Generador de forma</td><td>Shape Generator</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Manual construido sobre Autodesk Inventor Professional 2024 (español) con un proyecto modelo real; las capturas son de esa sesión. Archivos del proyecto en <code>Manual_Inventor\modelo</code>.</div></footer>
+
+<div id="lb" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
+<script>
+{
+  const lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    if(t.matches('figure img')){li.src=t.src;li.alt=t.alt;lb.classList.add('on')}
+    else if(t.closest('#lb')){lb.classList.remove('on')}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+  document.querySelectorAll('pre').forEach(p=>{
+    const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copiar';
+    b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.querySelector('code').innerText);b.textContent='Copiado'}catch(err){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar',1500)});
+    p.appendChild(b);
+  });
+}
+</script>
+</body>
+</html>
