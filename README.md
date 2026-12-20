@@ -51,66 +51,66 @@ También hay una versión en una sola página: `index.html` (se abre en cualquie
 <details><summary><b>1. Modelado de piezas de nivel avanzado</b></summary>
 
 - [Estrategia paramétrica e intención de diseño](docs/02_piezas.md#m-intencion)
-- [Parámetros de usuario y ecuaciones `probado`](docs/02_piezas.md#m-parametros)
-- [Boceto totalmente restringido `probado`](docs/02_piezas.md#m-boceto)
-- [Extrusión, agujero, patrón, empalme y chaflán `probado`](docs/02_piezas.md#m-operaciones)
-- [Material e iProperties `probado`](docs/02_piezas.md#m-material)
-- [Revolución, chavetero y rosca: el eje `probado`](docs/02_piezas.md#m-revolucion)
-- [Vincular parámetros con Excel `probado`](docs/02_piezas.md#m-excel)
-- [Estados de modelo `probado`](docs/02_piezas.md#m-estados)
-- [Multicuerpo y Crear componentes `probado`](docs/02_piezas.md#m-multicuerpo)
-- [Derivar y esqueletos maestros `probado`](docs/02_piezas.md#m-derivar)
-- [Superficies: solevación, parche y coser `probado`](docs/02_piezas.md#m-superficies)
-- [Continuidad tangente (G1), de curvatura (G2) y barrido `probado`](docs/02_piezas.md#m-continuidad)
-- [Análisis de cebra, curvatura y ángulo de salida `probado`](docs/02_piezas.md#m-analisis)
+- [Parámetros de usuario y ecuaciones](docs/02_piezas.md#m-parametros)
+- [Boceto totalmente restringido](docs/02_piezas.md#m-boceto)
+- [Extrusión, agujero, patrón, empalme y chaflán](docs/02_piezas.md#m-operaciones)
+- [Material e iProperties](docs/02_piezas.md#m-material)
+- [Revolución, chavetero y rosca: el eje](docs/02_piezas.md#m-revolucion)
+- [Vincular parámetros con Excel](docs/02_piezas.md#m-excel)
+- [Estados de modelo](docs/02_piezas.md#m-estados)
+- [Multicuerpo y Crear componentes](docs/02_piezas.md#m-multicuerpo)
+- [Derivar y esqueletos maestros](docs/02_piezas.md#m-derivar)
+- [Superficies: solevación, parche y coser](docs/02_piezas.md#m-superficies)
+- [Continuidad tangente (G1), de curvatura (G2) y barrido](docs/02_piezas.md#m-continuidad)
+- [Análisis de cebra, curvatura y ángulo de salida](docs/02_piezas.md#m-analisis)
 - [Forma libre (T-Splines)](docs/02_piezas.md#m-formalibre)
 
 </details>
 
 <details><summary><b>2. Chapa, estructuras, tuberías y Design Accelerator</b></summary>
 
-- [Chapa metálica: reglas, factor K y alivios `probado`](docs/03_especiales.md#c-reglas)
-- [Cara, pestaña, redondeo de esquina y dobladillo `probado`](docs/03_especiales.md#c-operaciones)
-- [Desarrollo (Flat Pattern) y exportación a DXF `probado`](docs/03_especiales.md#c-desarrollo)
+- [Chapa metálica: reglas, factor K y alivios](docs/03_especiales.md#c-reglas)
+- [Cara, pestaña, redondeo de esquina y dobladillo](docs/03_especiales.md#c-operaciones)
+- [Desarrollo (Flat Pattern) y exportación a DXF](docs/03_especiales.md#c-desarrollo)
 - [Transición por pestaña solevada](docs/03_especiales.md#c-solevada)
-- [Generador de estructuras (Frame Generator) `probado`](docs/03_especiales.md#e-frame)
+- [Generador de estructuras (Frame Generator)](docs/03_especiales.md#e-frame)
 - [Tubos y tuberías, cable y arnés](docs/03_especiales.md#e-tuberias)
-- [Design Accelerator `probado`](docs/03_especiales.md#e-da)
-- [Centro de contenido `probado`](docs/03_especiales.md#e-cc)
+- [Design Accelerator](docs/03_especiales.md#e-da)
+- [Centro de contenido](docs/03_especiales.md#e-cc)
 
 </details>
 
 <details><summary><b>3. Ensambles complejos y rendimiento</b></summary>
 
-- [Colocar y fijar componentes `probado`](docs/04_ensambles.md#a-colocar)
-- [Uniones (Joints) `probado`](docs/04_ensambles.md#a-uniones)
-- [Restricciones: estándar, movimiento, transicional y conducir `probado`](docs/04_ensambles.md#a-restricciones)
-- [Diagnóstico de restricciones en conflicto `probado`](docs/04_ensambles.md#a-conflictos)
+- [Colocar y fijar componentes](docs/04_ensambles.md#a-colocar)
+- [Uniones (Joints)](docs/04_ensambles.md#a-uniones)
+- [Restricciones: estándar, movimiento, transicional y conducir](docs/04_ensambles.md#a-restricciones)
+- [Diagnóstico de restricciones en conflicto](docs/04_ensambles.md#a-conflictos)
 - [Diseño Top-Down con pieza maestra y piezas adaptativas](docs/04_ensambles.md#a-topdown)
-- [Estados de modelo y vistas de diseño `probado`](docs/04_ensambles.md#a-estados)
-- [Interferencias y gestión de grandes ensambles `probado`](docs/04_ensambles.md#a-grandes)
-- [Lista de materiales (BOM) `probado`](docs/04_ensambles.md#a-bom)
+- [Estados de modelo y vistas de diseño](docs/04_ensambles.md#a-estados)
+- [Interferencias y gestión de grandes ensambles](docs/04_ensambles.md#a-grandes)
+- [Lista de materiales (BOM)](docs/04_ensambles.md#a-bom)
 - [Presentaciones (.ipn): despieces y animaciones de montaje](docs/04_ensambles.md#a-presentacion)
 
 </details>
 
 <details><summary><b>4. Automatización y estandarización</b></summary>
 
-- [iLogic: reglas, navegador y activadores `probado`](docs/05_automatizacion.md#i-ilogic)
+- [iLogic: reglas, navegador y activadores](docs/05_automatizacion.md#i-ilogic)
 - [Configuradores de producto y automatización de iProperties](docs/05_automatizacion.md#i-config)
-- [Exportación automática de PDF, DXF y STEP `probado`](docs/05_automatizacion.md#i-export)
+- [Exportación automática de PDF, DXF y STEP](docs/05_automatizacion.md#i-export)
 - [Gestión y personalización del Centro de contenido](docs/05_automatizacion.md#i-cc)
 
 </details>
 
 <details><summary><b>5. Documentación técnica 2D y manufactura</b></summary>
 
-- [Normas de dibujo ISO / ASME `probado`](docs/06_dibujo.md#d-normas)
-- [Vistas base, proyectadas, sección, detalle y rotura `probado`](docs/06_dibujo.md#d-vistas)
-- [Acotado funcional `probado`](docs/06_dibujo.md#d-cotas)
+- [Normas de dibujo ISO / ASME](docs/06_dibujo.md#d-normas)
+- [Vistas base, proyectadas, sección, detalle y rotura](docs/06_dibujo.md#d-vistas)
+- [Acotado funcional](docs/06_dibujo.md#d-cotas)
 - [Ajustes y tolerancias dimensionales (ISO 286)](docs/06_dibujo.md#d-iso286)
 - [Tolerancias geométricas (GD&T) y datums](docs/06_dibujo.md#d-gdt)
-- [Lista de piezas y globos `probado`](docs/06_dibujo.md#d-lista)
+- [Lista de piezas y globos](docs/06_dibujo.md#d-lista)
 
 </details>
 
@@ -210,7 +210,7 @@ Cada comando de Inventor se explica así:
   - **Parámetro**: un campo o casilla del cuadro de diálogo.
     - *Subparámetro*: una opción dentro de ese campo.
 
-Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las etiquetas `probado` marcan lo que se construyó en el proyecto modelo; `no instalado`, módulos que se explican sin capturas.
+Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las secciones marcadas `no instalado` corresponden a módulos que se explican sin capturas.
 
 ## Contenido del repositorio
 
@@ -221,7 +221,7 @@ Los nombres van en español como en Inventor 2024 y, entre paréntesis, en ingl�
 | [`img/`](img/) | Capturas optimizadas que usa el manual |
 | [`modelo/`](modelo/) | Archivos de Inventor del proyecto: piezas, ensambles, plano, Excel de parámetros, PDF, STEP y DXF |
 | [`capturas_originales/`](capturas_originales/) | Capturas en PNG a resolución completa (respaldo) |
-| [`fuente/`](fuente/) | Generadores (`build.py` genera el HTML y `build_md.py` el Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |
+| [`fuente/`](fuente/) | Generadores (`build.py` arma el HTML de trabajo `manual_md.html` y `build_md.py` lo convierte a Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |
 
 ## Abrir el proyecto modelo en Inventor
 
@@ -232,7 +232,7 @@ Los nombres van en español como en Inventor 2024 y, entre paréntesis, en ingl�
 ## Editar el manual
 
 1. Cambia los textos en `fuente/contenido/*.txt` (resúmenes, árboles, secciones) o los pasos en `fuente/index_base.html`.
-2. Regenera las dos versiones:
+2. Regenera el Markdown (la versión web `index.html` se mantiene fija y no se regenera):
 
 ```
 python fuente/build.py

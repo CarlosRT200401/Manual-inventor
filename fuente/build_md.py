@@ -7,7 +7,7 @@ import os, re, html
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-SRC = os.path.join(ROOT, 'index.html')
+SRC = os.path.join(ROOT, 'fuente', 'manual_md.html')
 DOCS = os.path.join(ROOT, 'docs')
 VOID = {'img', 'br', 'hr', 'meta', 'link', 'input'}
 
@@ -88,6 +88,8 @@ def inline(n, here):
     if t == 'span' and 'path' in c:
         return f'**{inner.strip()}**'
     if t == 'span' and 'tag' in c:
+        if inner.strip() == 'probado':
+            return ''
         return f' `{inner.strip()}`'
     return inner
 
@@ -342,7 +344,7 @@ def main():
           '- **Opción (botón de la cinta)**: qué hace el comando y cuándo usarlo.',
           '  - **Parámetro**: un campo o casilla del cuadro de diálogo.',
           '    - *Subparámetro*: una opción dentro de ese campo.', '',
-          'Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las etiquetas `probado` marcan lo que se construyó en el proyecto modelo; `no instalado`, módulos que se explican sin capturas.', '',
+          'Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las secciones marcadas `no instalado` corresponden a módulos que se explican sin capturas.', '',
           '## Contenido del repositorio', '',
           '| Carpeta / archivo | Qué es |', '|---|---|',
           '| [`docs/`](docs/) | El manual en Markdown, un archivo por módulo (lo que ves en GitHub) |',
@@ -350,14 +352,14 @@ def main():
           '| [`img/`](img/) | Capturas optimizadas que usa el manual |',
           '| [`modelo/`](modelo/) | Archivos de Inventor del proyecto: piezas, ensambles, plano, Excel de parámetros, PDF, STEP y DXF |',
           '| [`capturas_originales/`](capturas_originales/) | Capturas en PNG a resolución completa (respaldo) |',
-          '| [`fuente/`](fuente/) | Generadores (`build.py` genera el HTML y `build_md.py` el Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |', '',
+          '| [`fuente/`](fuente/) | Generadores (`build.py` arma el HTML de trabajo `manual_md.html` y `build_md.py` lo convierte a Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |', '',
           '## Abrir el proyecto modelo en Inventor', '',
           '1. Cierra todos los archivos en Inventor.',
           '2. **Archivo › Gestionar › Proyectos › Nuevo › Nuevo proyecto de usuario único**, con la carpeta `modelo/` como espacio de trabajo.',
           '3. Activa el proyecto (doble clic) y abre `MR-100_Reductor.iam`. Si pide resolver un vínculo, apunta a `modelo/`.', '',
           '## Editar el manual', '',
           '1. Cambia los textos en `fuente/contenido/*.txt` (resúmenes, árboles, secciones) o los pasos en `fuente/index_base.html`.',
-          '2. Regenera las dos versiones:', '',
+          '2. Regenera el Markdown (la versión web `index.html` se mantiene fija y no se regenera):', '',
           '```', 'python fuente/build.py', 'python fuente/build_md.py', '```', '',
           'Formato de los bloques de `fuente/contenido/*.txt`:', '',
           '```', '=== intro section=ID_SECCION', 'Párrafo de "qué vas a poder hacer".', '',

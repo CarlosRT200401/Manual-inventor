@@ -11,7 +11,7 @@ import re, glob, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(ROOT, 'index_base.html')
-OUT = os.path.join(ROOT, '..', 'index.html')
+OUT = os.path.join(ROOT, 'manual_md.html')  # fuente del Markdown; index.html (versión web) no se toca
 
 CSS = r"""
 .intro{background:var(--deep);color:#fff;border-radius:12px;padding:18px 22px;margin:18px 0 26px;max-width:900px}

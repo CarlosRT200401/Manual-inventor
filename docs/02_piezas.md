@@ -4,7 +4,7 @@ Anterior: [0. Preparación: antes de dibujar la primera línea](01_preparacion.m
 
 # 1. Modelado de piezas de nivel avanzado
 
-**En este módulo:** [Estrategia paramétrica e intención de diseño](#m-intencion) · [Parámetros de usuario y ecuaciones `probado`](#m-parametros) · [Boceto totalmente restringido `probado`](#m-boceto) · [Extrusión, agujero, patrón, empalme y chaflán `probado`](#m-operaciones) · [Material e iProperties `probado`](#m-material) · [Revolución, chavetero y rosca: el eje `probado`](#m-revolucion) · [Vincular parámetros con Excel `probado`](#m-excel) · [Estados de modelo `probado`](#m-estados) · [Multicuerpo y Crear componentes `probado`](#m-multicuerpo) · [Derivar y esqueletos maestros `probado`](#m-derivar) · [Superficies: solevación, parche y coser `probado`](#m-superficies) · [Continuidad tangente (G1), de curvatura (G2) y barrido `probado`](#m-continuidad) · [Análisis de cebra, curvatura y ángulo de salida `probado`](#m-analisis) · [Forma libre (T-Splines)](#m-formalibre)
+**En este módulo:** [Estrategia paramétrica e intención de diseño](#m-intencion) · [Parámetros de usuario y ecuaciones](#m-parametros) · [Boceto totalmente restringido](#m-boceto) · [Extrusión, agujero, patrón, empalme y chaflán](#m-operaciones) · [Material e iProperties](#m-material) · [Revolución, chavetero y rosca: el eje](#m-revolucion) · [Vincular parámetros con Excel](#m-excel) · [Estados de modelo](#m-estados) · [Multicuerpo y Crear componentes](#m-multicuerpo) · [Derivar y esqueletos maestros](#m-derivar) · [Superficies: solevación, parche y coser](#m-superficies) · [Continuidad tangente (G1), de curvatura (G2) y barrido](#m-continuidad) · [Análisis de cebra, curvatura y ángulo de salida](#m-analisis) · [Forma libre (T-Splines)](#m-formalibre)
 
 Se construye la base **MR-001** completamente parametrizada: cambiando un número (largo, ancho, diámetro del eje) todo el modelo se recalcula sin errores.
 
@@ -32,7 +32,7 @@ Se construye la base **MR-001** completamente parametrizada: cambiando un númer
 
 <a id="m-parametros"></a>
 
-## Parámetros de usuario y ecuaciones `probado`
+## Parámetros de usuario y ecuaciones
 
 #### Cuadro Parámetros (fx): qué es cada columna
 
@@ -75,7 +75,7 @@ Funciones útiles en ecuaciones: `ceil()`, `floor()`, `round()`, `max()`, `min()
 
 <a id="m-boceto"></a>
 
-## Boceto totalmente restringido `probado`
+## Boceto totalmente restringido
 
 #### Pestaña Boceto: herramientas de dibujo (panel Crear)
 
@@ -161,7 +161,7 @@ Funciones útiles en ecuaciones: `ceil()`, `floor()`, `round()`, `max()`, `min()
 
 <a id="m-operaciones"></a>
 
-## Extrusión, agujero, patrón, empalme y chaflán `probado`
+## Extrusión, agujero, patrón, empalme y chaflán
 
 #### Extrusión (Extrude, E): todas las opciones
 
@@ -318,7 +318,7 @@ Con la misma lógica se agregó el **alojamiento** (círculo `D_boss` extruido `
 
 <a id="m-material"></a>
 
-## Material e iProperties `probado`
+## Material e iProperties
 
 #### iProperties: pestaña por pestaña
 
@@ -348,7 +348,7 @@ Con la misma lógica se agregó el **alojamiento** (círculo `D_boss` extruido `
 
 <a id="m-revolucion"></a>
 
-## Revolución, chavetero y rosca: el eje `probado`
+## Revolución, chavetero y rosca: el eje
 
 1. Boceto en XY con el medio perfil del eje (contorno cerrado) y una línea sobre el eje X que servirá de eje de giro. Cotas: `d_pta/2`, `d_eje/2`, `d_cola/2`, `L_pta`, `L_asiento`, `L_eje`.
 2. **Modelo 3D › Revolución** (tecla **R**): perfil, eje = la línea inferior, extensión **Completa** (360°) o ángulo.
@@ -374,7 +374,7 @@ Con la misma lógica se agregó el **alojamiento** (círculo `D_boss` extruido `
 
 <a id="m-excel"></a>
 
-## Vincular parámetros con Excel `probado`
+## Vincular parámetros con Excel
 
 Útil cuando varios archivos comparten medidas (diámetro de eje en la base, el eje y el rodamiento) o cuando ventas entrega una hoja con las variantes.
 
@@ -394,7 +394,7 @@ Con la misma lógica se agregó el **alojamiento** (círculo `D_boss` extruido `
 
 <a id="m-estados"></a>
 
-## Estados de modelo `probado`
+## Estados de modelo
 
 #### Estados de modelo (Model States)
 
@@ -429,7 +429,7 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 <a id="m-multicuerpo"></a>
 
-## Multicuerpo y Crear componentes `probado`
+## Multicuerpo y Crear componentes
 
 #### Crear componentes (Make Components)
 
@@ -464,7 +464,7 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 <a id="m-derivar"></a>
 
-## Derivar y esqueletos maestros `probado`
+## Derivar y esqueletos maestros
 
 #### Derivar componente (Derive)
 
@@ -503,7 +503,7 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 <a id="m-superficies"></a>
 
-## Superficies: solevación, parche y coser `probado`
+## Superficies: solevación, parche y coser
 
 #### Superficies: panel Superficie
 
@@ -554,7 +554,7 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 <a id="m-continuidad"></a>
 
-## Continuidad tangente (G1), de curvatura (G2) y barrido `probado`
+## Continuidad tangente (G1), de curvatura (G2) y barrido
 
 **G0**: las curvas se tocan. **G1**: además comparten tangente (no hay quiebre, pero el reflejo salta). **G2**: además comparten curvatura (el reflejo fluye; exigido en piezas visibles, moldes y fluidos).
 
@@ -574,7 +574,7 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 <a id="m-analisis"></a>
 
-## Análisis de cebra, curvatura y ángulo de salida `probado`
+## Análisis de cebra, curvatura y ángulo de salida
 
 #### Pestaña Inspeccionar: análisis de calidad
 

@@ -4,7 +4,7 @@ Anterior: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.
 
 # 3. Ensambles complejos y rendimiento
 
-**En este módulo:** [Colocar y fijar componentes `probado`](#a-colocar) · [Uniones (Joints) `probado`](#a-uniones) · [Restricciones: estándar, movimiento, transicional y conducir `probado`](#a-restricciones) · [Diagnóstico de restricciones en conflicto `probado`](#a-conflictos) · [Diseño Top-Down con pieza maestra y piezas adaptativas](#a-topdown) · [Estados de modelo y vistas de diseño `probado`](#a-estados) · [Interferencias y gestión de grandes ensambles `probado`](#a-grandes) · [Lista de materiales (BOM) `probado`](#a-bom) · [Presentaciones (.ipn): despieces y animaciones de montaje](#a-presentacion)
+**En este módulo:** [Colocar y fijar componentes](#a-colocar) · [Uniones (Joints)](#a-uniones) · [Restricciones: estándar, movimiento, transicional y conducir](#a-restricciones) · [Diagnóstico de restricciones en conflicto](#a-conflictos) · [Diseño Top-Down con pieza maestra y piezas adaptativas](#a-topdown) · [Estados de modelo y vistas de diseño](#a-estados) · [Interferencias y gestión de grandes ensambles](#a-grandes) · [Lista de materiales (BOM)](#a-bom) · [Presentaciones (.ipn): despieces y animaciones de montaje](#a-presentacion)
 
 > [!NOTE]
 > **Resumen del módulo**
@@ -15,7 +15,7 @@ Anterior: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.
 
 <a id="a-colocar"></a>
 
-## Colocar y fijar componentes `probado`
+## Colocar y fijar componentes
 
 #### Pestaña Ensamblar: panel Componente
 
@@ -46,7 +46,7 @@ Anterior: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.
 
 <a id="a-uniones"></a>
 
-## Uniones (Joints) `probado`
+## Uniones (Joints)
 
 #### Unión (Joint, J): cada tipo
 
@@ -78,7 +78,7 @@ Una unión posiciona y define el movimiento en un solo paso usando **orígenes**
 
 <a id="a-restricciones"></a>
 
-## Restricciones: estándar, movimiento, transicional y conducir `probado`
+## Restricciones: estándar, movimiento, transicional y conducir
 
 #### Restringir (Constrain, C): cada tipo
 
@@ -112,7 +112,7 @@ Una unión posiciona y define el movimiento en un solo paso usando **orígenes**
 
 <a id="a-conflictos"></a>
 
-## Diagnóstico de restricciones en conflicto `probado`
+## Diagnóstico de restricciones en conflicto
 
 En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junto a *Nivelaciones* en los otros planos: la coincidencia exige normales opuestas y la nivelación normales iguales, imposible a la vez. Inventor lo avisa al abrir comandos:
 
@@ -136,7 +136,7 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 <a id="a-estados"></a>
 
-## Estados de modelo y vistas de diseño `probado`
+## Estados de modelo y vistas de diseño
 
 #### Vistas de diseño y otras representaciones
 
@@ -161,7 +161,7 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 <a id="a-grandes"></a>
 
-## Interferencias y gestión de grandes ensambles `probado`
+## Interferencias y gestión de grandes ensambles
 
 #### Inspeccionar y rendimiento en ensambles
 
@@ -190,7 +190,7 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 <a id="a-bom"></a>
 
-## Lista de materiales (BOM) `probado`
+## Lista de materiales (BOM)
 
 #### Lista de materiales (BOM)
 

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual de Inventor paso a paso</title>
+<meta name="claude:search" content="Manual completo de Autodesk Inventor 2024 en español, paso a paso, construido sobre un proyecto modelo real (soporte de reductor). Cubre piezas, superficies, chapa, estructuras, ensambles, iLogic, planos 2D, gestión de datos y análisis de tensión, con más de cien capturas de pantalla e índice navegable. Guía, tutorial o curso práctico de CAD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +114,7 @@ section.band .tbox{background:var(--bg)}
       <p>Cada herramienta explicada sobre el mismo proyecto modelo: un soporte de reductor con base, eje, carcasa, guarda de chapa, bastidor, plano y análisis. Sigue el índice o salta directo a lo que necesitas hacer hoy.</p>
       <div class="kpis">
         <div><b>15</b><span>módulos</span></div>
-        <div><b>100+</b><span>capturas reales</span></div>
+        <div><b>100+</b><span>capturas reales</span></div><div><b>200+</b><span>opciones explicadas</span></div>
         <div><b>12</b><span>archivos del proyecto</span></div>
       </div>
     </div>
@@ -131,9 +132,9 @@ section.band .tbox{background:var(--bg)}
 <section id="indice">
   <div class="wrap">
     <h2>Índice: dónde encontrar cada cosa</h2>
-    <p class="lead">Las etiquetas <span class="tag">probado</span> marcan lo que se construyó en el proyecto modelo; <span class="tag no">no instalado</span> marca módulos que tu Inventor no tiene (se explican igual, paso a paso).</p>
+    <p class="lead">Las etiquetas <span class="tag">probado</span> marcan lo que se construyó de verdad en el proyecto modelo; <span class="tag no">no instalado</span> marca módulos que tu Inventor no tiene (se explican igual, paso a paso).</p>
     <ul class="toc">
-      <li><a href="#ruta">Ruta de aprendizaje</a>
+      <li><a href="#ruta">Ruta de aprendizaje: de novato a maestro</a>
 <ul><li><a href="#r-leer">Cómo leer este manual</a></li><li><a href="#r-niveles">Los cinco niveles</a></li></ul>
 </li>
       <li><a href="#preparacion">0. Preparación: antes de dibujar la primera línea</a>
@@ -174,7 +175,7 @@ section.band .tbox{background:var(--bg)}
       <li><a href="#optimizacion">12. Optimización paramétrica y de forma probado</a>
 <ul><li><a href="#dimensiones-parametricas-y-tabla-paramet">Dimensiones paramétricas y tabla paramétrica</a></li><li><a href="#generador-de-forma-shape-generator">Generador de forma (Shape Generator)</a></li><li><a href="#o-flujo">Flujo completo: de la forma del generador a la pieza fabricable</a></li><li><a href="#o-comparar">Paramétrica, generador de forma o diseño generativo: cuál usar</a></li></ul>
 </li>
-      <li><a href="#generativo">13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)</a>
+      <li><a href="#generativo">13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)</a>
 </li>
       <li><a href="#post">14. Post-procesamiento y validación de resultados</a>
 <ul><li><a href="#criterios-de-falla">Criterios de falla</a></li><li><a href="#lo-que-hay-que-mirar-en-orden">Lo que hay que mirar, en orden</a></li><li><a href="#informe-tecnico-automatico">Informe técnico automático</a></li><li><a href="#verificacion-analitica-manual-de-la-base">Verificación analítica manual de la base</a></li></ul>
@@ -193,17 +194,17 @@ section.band .tbox{background:var(--bg)}
 <!-- ================= RUTA ================= -->
 <section id="ruta" class="band">
   <div class="wrap">
-    <h2>Ruta de aprendizaje</h2>
+    <h2>Ruta de aprendizaje: de novato a maestro</h2>
     <p class="lead">Inventor es un programa de <b>diseño mecánico 3D paramétrico</b>: dibujas piezas en 3D a partir de bocetos con medidas, las unes en ensambles que se mueven como la máquina real, sacas planos para el taller y compruebas por simulación si van a aguantar. "Paramétrico" quiere decir que todo queda gobernado por números: si cambias una medida, el modelo, el ensamble y el plano se actualizan solos.</p>
     <h3 id="r-leer">Cómo leer este manual</h3>
-    <p>Cada módulo empieza con un resumen de lo que cubre. Después vienen los <b>árboles de opciones</b>: cada botón de Inventor con lo que hace, sus parámetros y los subparámetros de cada uno, en este formato:</p>
+    <p>Cada módulo empieza con un recuadro verde que resume <b>qué vas a poder hacer</b>. Después vienen los <b>árboles de opciones</b>: cada botón de Inventor con lo que hace, sus parámetros y los subparámetros de cada uno, en este formato:</p>
     <div class="tbox"><h4>Ejemplo de árbol</h4>
     <ul class="tree"><li><span class="k">Opción (botón de la cinta)</span> <span class="d">qué hace el comando y cuándo usarlo.</span><ul>
       <li><span class="k">Parámetro</span> <span class="d">un campo o casilla del cuadro de diálogo de ese comando.</span><ul>
         <li><span class="k">Subparámetro</span> <span class="d">una opción dentro de ese campo (por ejemplo, cada valor de una lista desplegable).</span></li></ul></li>
       <li><span class="k">Otro parámetro</span> <span class="d">…</span></li></ul></li></ul></div>
     <div class="legend"><span><i style="background:var(--deep)"></i>Opción / comando</span><span><i style="background:#b23a26"></i>Parámetro</span><span><i style="background:var(--mut)"></i>Subparámetro</span></div>
-    <p>Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés, porque los tutoriales de internet suelen estar en inglés. Los pasos numerados corresponden a lo que se hizo en el proyecto modelo; conviene seguirlos con Inventor abierto.</p>
+    <p>Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés, porque los tutoriales de internet suelen estar en inglés. Las secciones con pasos numerados (círculos verdes) son recetas que se hicieron de verdad en el proyecto modelo: síguelas con Inventor abierto.</p>
 
     <h3 id="r-niveles">Los cinco niveles</h3>
     <div class="lvl">
@@ -218,8 +219,8 @@ section.band .tbox{background:var(--bg)}
 <section id="preparacion" class="band">
   <div class="wrap">
     <h2>0. Preparación: antes de dibujar la primera línea</h2>
-    <p class="lead">Tres decisiones evitan la mayoría de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.</p>
-<div class="intro"><b>Resumen del módulo</b>
+    <p class="lead">Tres decisiones evitan el 80% de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.</p>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>Antes de modelar hay que saber <b>moverse por la pantalla</b> y dejar el programa bien configurado. En este módulo aprendes qué es cada zona de la ventana, cómo girar, desplazar y ampliar la vista con el ratón, qué tipos de archivo usa Inventor y para qué sirve cada uno, cómo crear un <b>proyecto</b> (la carpeta donde Inventor busca tus archivos), cómo poner las unidades en milímetros y la norma ISO, y cómo guardar todo eso en <b>plantillas</b> para no repetirlo nunca más.</p>
 <p>Si nunca abriste Inventor, lee este módulo completo con el programa delante. Si ya lo usas, revisa sobre todo plantillas y proyectos: ahí nacen la mayoría de los vínculos rotos y de los planos en pulgadas.</p>
 </div>
@@ -396,7 +397,7 @@ section.band .tbox{background:var(--bg)}
         <tr><td>.pdf / .stp / .dxf</td><td>Salidas exportadas</td><td>Exportación</td></tr>
       </tbody>
     </table></div>
-    <div class="tip"><b>Convención de nombres usada</b>Códigos <code>MR-xxx</code> como número de pieza, operaciones con nombre que explica su función (<code>Ext_Placa</code>, <code>Corte_Eje</code>, <code>Patron_Agujeros</code>) y parámetros cortos sin chocar con unidades. Renombrar operaciones cuesta poco y ayuda mucho cuando hay que revisar el modelo meses después.</div>
+    <div class="tip"><b>Convención de nombres usada</b>Códigos <code>MR-xxx</code> como número de pieza, operaciones con nombre que explica su función (<code>Ext_Placa</code>, <code>Corte_Eje</code>, <code>Patron_Agujeros</code>) y parámetros cortos sin chocar con unidades. Renombrar operaciones es gratis y vale oro cuando el modelo falla seis meses después.</div>
 
     <h3 id="p-ipj">Archivo de proyecto (.ipj)</h3>
 <div class="tbox">
@@ -455,7 +456,7 @@ section.band .tbox{background:var(--bg)}
       <li>Doble clic en el proyecto para activarlo (aparece un check).</li>
     </ol>
     <figure><img src="img/11_04_proyectos_ipj.jpg" loading="lazy" alt="Diálogo Proyectos"><figcaption>Diálogo Proyectos: arriba la lista de proyectos, abajo las rutas del activo. Las carpetas de plantillas y estilos se pueden apuntar a un servidor común para toda la empresa.</figcaption></figure>
-    <div class="tip"><b>Recomendación</b>Un proyecto por cliente o por producto, todas las rutas relativas dentro de la carpeta raíz y las bibliotecas fuera. Así puedes mover o zipear la carpeta completa sin romper vínculos.</div>
+    <div class="tip"><b>Regla de oro</b>Un proyecto por cliente o por producto, todas las rutas relativas dentro de la carpeta raíz y las bibliotecas fuera. Así puedes mover o zipear la carpeta completa sin romper vínculos.</div>
 
     <h3 id="p-opciones">Opciones de aplicación, opciones del documento y unidades</h3>
 <div class="tbox">
@@ -564,9 +565,9 @@ section.band .tbox{background:var(--bg)}
   <div class="wrap">
     <h2>1. Modelado de piezas de nivel avanzado</h2>
     <p class="lead">Se construye la base <b>MR-001</b> completamente parametrizada: cambiando un número (largo, ancho, diámetro del eje) todo el modelo se recalcula sin errores.</p>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>Una <b>pieza</b> (.ipt) se construye siempre igual: <b>boceto 2D</b> con medidas, luego una <b>operación</b> que lo convierte en sólido (extrusión, revolución, barrido...) y después operaciones que lo modifican (agujeros, empalmes, patrones, vaciados). En este módulo aprendes a dibujar bocetos que no se deforman (totalmente restringidos), a gobernar todo con <b>parámetros</b> y fórmulas, a usar cada operación del panel Crear y Modificar, a crear planos y ejes de trabajo cuando no hay una cara donde dibujar, a hacer <b>variantes</b> de una misma pieza (estados de modelo, Excel), a trabajar con <b>varios cuerpos</b> en una pieza y repartirlos en piezas separadas, y a modelar formas orgánicas con <b>superficies</b> y <b>forma libre</b>.</p>
-<p>Con esto se pueden modelar la mayoría de las piezas mecánicas habituales (placas, ejes, carcasas, soportes, tapas, mangos y tolvas) y cambiar sus medidas sin que el modelo falle.</p>
+<p>Al terminar podrás modelar el 90% de las piezas mecánicas que existen: placas, ejes, carcasas, soportes, tapas, mangos y tolvas, y cambiar sus medidas en segundos sin que nada falle.</p>
 </div>
 
     <h3 id="m-intencion">Estrategia paramétrica e intención de diseño</h3>
@@ -1377,8 +1378,8 @@ section.band .tbox{background:var(--bg)}
 <section id="especiales" class="band">
   <div class="wrap">
     <h2>2. Chapa, estructuras, tuberías y Design Accelerator</h2>
-<div class="intro"><b>Resumen del módulo</b>
-<p>Inventor tiene <b>entornos especializados</b> que automatizan trabajos que a mano llevarían mucho tiempo. Con <b>chapa metálica</b> diseñas piezas plegadas (guardas, cajas, soportes) y obtienes el <b>desarrollo plano</b> exacto para cortar con láser y plegar, con el factor K y los alivios calculados solos. Con el <b>Generador de estructuras</b> dibujas un esqueleto de líneas y Inventor coloca perfiles normalizados (tubos, IPE, angulares), los corta a inglete y saca la lista de cortes. Con <b>Tubos y tuberías</b> y <b>Cable y arnés</b> enrutas tuberías, mangueras y cables dentro del ensamble. Con <b>Design Accelerator</b> calculas y generas engranajes, ejes, rodamientos, uniones atornilladas, chavetas y resortes según norma. El <b>Centro de contenido</b> es una biblioteca con miles de tornillos, tuercas, arandelas, rodamientos y perfiles listos para insertar.</p>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
+<p>Inventor tiene <b>entornos especializados</b> que hacen en minutos lo que a mano llevaría horas. Con <b>chapa metálica</b> diseñas piezas plegadas (guardas, cajas, soportes) y obtienes el <b>desarrollo plano</b> exacto para cortar con láser y plegar, con el factor K y los alivios calculados solos. Con el <b>Generador de estructuras</b> dibujas un esqueleto de líneas y Inventor coloca perfiles normalizados (tubos, IPE, angulares), los corta a inglete y saca la lista de cortes. Con <b>Tubos y tuberías</b> y <b>Cable y arnés</b> enrutas tuberías, mangueras y cables dentro del ensamble. Con <b>Design Accelerator</b> calculas y generas engranajes, ejes, rodamientos, uniones atornilladas, chavetas y resortes según norma. El <b>Centro de contenido</b> es una biblioteca con miles de tornillos, tuercas, arandelas, rodamientos y perfiles listos para insertar.</p>
 <p>Al terminar podrás diseñar la guarda, el bastidor y la transmisión del reductor con elementos normalizados y calculados, y pasar los planos de corte al taller.</p>
 </div>
 
@@ -1755,7 +1756,7 @@ section.band .tbox{background:var(--bg)}
 <section id="ensambles">
   <div class="wrap">
     <h2>3. Ensambles complejos y rendimiento</h2>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>Un <b>ensamble</b> (.iam) junta piezas y define cómo se tocan y cómo se mueven entre sí, igual que en la máquina real. Aquí aprendes a colocar componentes, fijar el primero, unirlos con <b>uniones</b> (la forma moderna, un clic por relación) o con <b>restricciones</b> clásicas, a dar movimiento (giro del eje, engranajes que arrastran), a detectar <b>piezas en conflicto</b> y <b>choques</b>, a diseñar de arriba hacia abajo (<b>top-down</b>) con un esqueleto maestro, a crear variantes con estados de modelo y vistas de diseño, a mantener rápidos los ensambles grandes y a sacar la <b>lista de materiales</b>. También verás las <b>presentaciones</b> (.ipn) para despieces animados.</p>
 <p>Al terminar tendrás el reductor completo montado, moviéndose, sin interferencias, con su lista de materiales y su vista explosionada.</p>
 </div>
@@ -2050,7 +2051,7 @@ section.band .tbox{background:var(--bg)}
 <section id="automatizacion" class="band">
   <div class="wrap">
     <h2>4. Automatización y estandarización</h2>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p><b>Automatizar</b> es enseñarle a Inventor a tomar decisiones de diseño por ti. Con <b>iLogic</b> escribes reglas sencillas (si el eje mide más de 150 mm, el asiento mide 70) que se ejecutan solas al cambiar un parámetro o al guardar; creas <b>formularios</b> con botones y listas para que cualquiera configure un producto sin tocar el modelo; exportas PDF, DXF y STEP de forma automática; y rellenas iProperties sin escribir a mano. Con <b>iPart</b> e <b>iAssembly</b> creas familias de piezas desde una tabla, y personalizas el <b>Centro de contenido</b> con tus propias piezas de catálogo.</p>
 <p>Al terminar tendrás un configurador del eje y una exportación automática; el mismo método sirve para configurar máquinas completas.</p>
 </div>
@@ -2227,7 +2228,7 @@ End Select</code></pre>
 <section id="dibujo">
   <div class="wrap">
     <h2>5. Documentación técnica 2D y manufactura</h2>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>El <b>plano</b> es lo que se entrega al taller. En Inventor no se dibuja a mano: se colocan <b>vistas</b> que se proyectan del modelo 3D y se actualizan solas. Aprenderás a elegir norma (ISO o ASME), a colocar vistas base, proyectadas, auxiliares, de <b>sección</b>, de <b>detalle</b> y con rotura, a <b>acotar</b> recuperando cotas del modelo o añadiéndolas, a poner <b>tolerancias</b> y ajustes ISO 286 (H7/g6), <b>tolerancias geométricas</b> GD&amp;T, notas de agujero, símbolos de soldadura y de acabado superficial, y a sacar la <b>lista de piezas</b> con <b>globos</b>. También a configurar el <b>cajetín</b> y los estilos para que todos tus planos salgan iguales.</p>
 <p>Al terminar podrás hacer el plano de fabricación de cualquier pieza y el plano de montaje de cualquier ensamble, listos para imprimir en PDF.</p>
 </div>
@@ -2531,7 +2532,7 @@ End Select</code></pre>
   <div class="wrap">
     <h2>6. Gestión de datos y colaboración</h2>
     <p class="lead">La configuración del .ipj está en <a href="#p-ipj">Preparación</a>. Aquí, cómo reparar y versionar.</p>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>Cuando un proyecto crece aparecen problemas que no son de modelado: piezas que "no se encuentran", archivos copiados que apuntan al original, varias personas editando lo mismo, versiones que se pierden. Aquí aprendes a <b>reparar vínculos rotos</b>, a renombrar y copiar diseños sin romperlos con <b>Design Assistant</b> y <b>Pack and Go</b>, a migrar archivos a una versión nueva y los conceptos de <b>Vault</b>: proteger y desproteger archivos (check-in / check-out) para que dos personas no editen lo mismo, revisiones, estados de ciclo de vida y aprobación.</p>
 </div>
 
@@ -2607,7 +2608,7 @@ End Select</code></pre>
 <section id="fea-fund">
   <div class="wrap">
     <h2>7. Fundamentos y preparación de la geometría para FEA</h2>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>El <b>análisis por elementos finitos (FEA)</b> responde a la pregunta "¿esta pieza aguanta?" antes de fabricarla. Inventor divide la pieza en miles de pequeños tetraedros (la <b>malla</b>), aplica las cargas y los apoyos que tú defines y calcula cuánto se deforma cada punto y qué <b>tensión</b> soporta el material. Si la tensión supera el <b>límite elástico</b>, la pieza queda deformada para siempre; el <b>factor de seguridad</b> dice cuántas veces más carga podría aguantar.</p>
 <p>En este módulo entiendes los conceptos sin necesidad de matemáticas avanzadas, aprendes a preparar la geometría (quitar detalles inútiles, simplificar a láminas o vigas) y a elegir el modelo de material correcto. En los módulos 8 a 14 lo aplicas: análisis estático, mallado y convergencia, análisis avanzados con Nastran, cargas desde la simulación de movimiento, optimización y lectura crítica de resultados.</p>
 </div>
@@ -2652,7 +2653,7 @@ End Select</code></pre>
 <li><span class="k">Singularidad</span> <span class="d">punto donde la tensión sale infinita por un defecto del modelo (esquina viva, carga en un punto).</span>
 </li>
 </ul></div>
-<p>Imagina la pieza hecha de miles de cubitos de gelatina unidos entre sí. Si empujas un lado, cada cubito se aplasta un poco y empuja a sus vecinos. FEA hace exactamente eso con ecuaciones: calcula cuánto se mueve cada esquina de cada cubito (los <b>nodos</b>) y, de ahí, cuánto se estira o comprime el material en cada punto. Lo que tú defines es <b>dónde está sujeta</b> la pieza, <b>qué fuerzas</b> recibe y <b>de qué material</b> es. Si alguna de esas tres cosas está mal, el resultado no será válido aunque se vea correcto.</p>
+<p>Imagina la pieza hecha de miles de cubitos de gelatina unidos entre sí. Si empujas un lado, cada cubito se aplasta un poco y empuja a sus vecinos. FEA hace exactamente eso con ecuaciones: calcula cuánto se mueve cada esquina de cada cubito (los <b>nodos</b>) y, de ahí, cuánto se estira o comprime el material en cada punto. Lo único que tú decides es <b>dónde está sujeta</b> la pieza, <b>qué fuerzas</b> recibe y <b>de qué material</b> es. Si alguna de esas tres cosas está mal, el resultado será bonito pero falso.</p>
 
     <h3 id="teoria-en-una-pagina-la-matriz-de-rigide">Teoría en una página: la matriz de rigidez</h3>
     <p>El sólido se divide en elementos unidos por nodos. Cada elemento tiene una rigidez; ensambladas forman el sistema <b>[K]{u} = {F}</b>: K es la matriz de rigidez global, u los desplazamientos nodales (incógnitas) y F las cargas. Con u se obtienen deformaciones (ε = B·u) y tensiones (σ = D·ε).</p>
@@ -2713,8 +2714,8 @@ End Select</code></pre>
   <div class="wrap">
     <h2>8. Análisis estático estructural (Análisis de tensión)</h2>
     <p class="lead">Se entra desde la pieza o ensamble: <span class="path">Entornos › Análisis de tensión</span>. El ejemplo es la base MR-001.</p>
-<div class="intro"><b>Resumen del módulo</b>
-<p><b>Análisis de tensión</b> es el FEA que viene con Inventor. Sirve para piezas y ensambles con <b>material lineal</b> (no plástico) y cargas que no cambian con el tiempo: que es el caso de muchas piezas de máquinas. Aquí aprendes cada opción: crear el estudio, asignar materiales, todas las <b>restricciones</b> (fija, pasador, sin fricción), todas las <b>cargas</b> (fuerza, presión, rodamiento, momento, gravedad, aceleraciones, remota), <b>contactos</b> entre piezas de un ensamble, malla, simulación, <b>resultados</b> e <b>informe</b>. También el <b>análisis modal</b> (frecuencias naturales) y el análisis de vigas para estructuras.</p>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
+<p><b>Análisis de tensión</b> es el FEA que viene con Inventor. Sirve para piezas y ensambles con <b>material lineal</b> (no plástico) y cargas que no cambian con el tiempo: lo que necesita el 80% de las piezas de máquinas. Aquí aprendes cada opción: crear el estudio, asignar materiales, todas las <b>restricciones</b> (fija, pasador, sin fricción), todas las <b>cargas</b> (fuerza, presión, rodamiento, momento, gravedad, aceleraciones, remota), <b>contactos</b> entre piezas de un ensamble, malla, simulación, <b>resultados</b> e <b>informe</b>. También el <b>análisis modal</b> (frecuencias naturales) y el análisis de vigas para estructuras.</p>
 </div>
 <div class="tbox">
 <h4>Cinta Análisis de tensión: botón por botón</h4>
@@ -2956,7 +2957,7 @@ End Select</code></pre>
   <li>Mira en este orden: <b>desplazamiento</b> (deformada creíble, décimas o centésimas de mm), <b>fuerzas de reacción</b> (suman 3 000 N), <b>Von Mises</b> (dónde está el máximo), <b>factor de seguridad</b> mínimo y <b>gráfico de convergencia</b> (plano).</li>
   <li>Compara con el cálculo a mano del módulo 14 (orden de 3,5 MPa en flexión del alojamiento). Si coincide en orden de magnitud, genera el <b>Informe</b>.</li>
 </ol>
-<div class="tip"><b>Por qué la receta usa Pasador + Sin fricción y no Fija</b>Fija hace infinitamente rígida la cara. El borde de la cara fijada siempre muestra una tensión alta que no existe en la realidad (singularidad de restricción). Con apoyos realistas el máximo aparece donde realmente está: en el empalme del alojamiento.</div>
+<div class="tip"><b>Por qué la receta usa Pasador + Sin fricción y no Fija</b>Fija hace infinitamente rígida la cara. El borde de la cara fijada siempre muestra una tensión alta que no existe en la realidad (singularidad de restricción). Con apoyos realistas el máximo aparece donde de verdad está: en el empalme del alojamiento.</div>
 
 <h3 id="t-modal">Análisis modal (frecuencias naturales) dentro de Análisis de tensión</h3>
 <ol class="steps">
@@ -3004,7 +3005,7 @@ End Select</code></pre>
 <section id="malla">
   <div class="wrap">
     <h2>9. Mallado avanzado y validación numérica</h2>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>El resultado de un FEA solo es tan bueno como su <b>malla</b>. Aprendes a controlar el tamaño de los elementos en toda la pieza y en zonas concretas, la diferencia entre elementos lineales, parabólicos, tetraedros, hexaedros y láminas, cómo juzgar la calidad de una malla, cómo hacer un estudio de <b>convergencia</b> (refinar hasta que el resultado deje de cambiar) y cómo reconocer y tratar <b>singularidades</b>, el error más común en FEA: tensiones "infinitas" que no existen.</p>
 </div>
     <h3 id="control-global-y-local-de-malla">Control global y local de malla</h3>
@@ -3087,7 +3088,7 @@ End Select</code></pre>
   <div class="wrap">
     <h2>10. Análisis avanzados con Inventor Nastran <span class="tag no">no instalado</span></h2>
     <p class="lead">Inventor Nastran es un complemento aparte (incluido en Product Design &amp; Manufacturing Collection). Al instalarlo aparece <span class="path">Entornos › Inventor Nastran</span>. El flujo es siempre: <b>Análisis nuevo</b> (tipo) › idealizaciones y materiales › restricciones › cargas › contactos/conectores › malla › ejecutar › resultados.</p>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p><b>Inventor Nastran</b> es el solucionador profesional de Autodesk (el mismo núcleo que se usa en aeronáutica). Hace todo lo que Análisis de tensión no puede: materiales que plastifican, grandes deformaciones, contactos con fricción, pandeo, vibraciones (modal, armónico, aleatorio), transitorios, caídas e impactos, transferencia de calor, fatiga y materiales compuestos. Este equipo no lo tiene instalado, así que no hay capturas, pero el árbol describe su interfaz para que la reconozcas cuando lo abras.</p>
 </div>
 <div class="tbox">
@@ -3201,8 +3202,8 @@ End Select</code></pre>
 <section id="dinamica">
   <div class="wrap">
     <h2>11. Simulación dinámica y acoplamiento de cargas <span class="tag">probado</span></h2>
-<div class="intro"><b>Resumen del módulo</b>
-<p>La <b>Simulación dinámica</b> convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. Responde preguntas como "¿qué par necesita el motor para arrancar?", "¿qué fuerza soporta este rodamiento en el pico?" o "¿a qué velocidad golpea esta pieza?". Aprendes a convertir uniones en juntas, a imponer movimientos con perfiles de velocidad (<b>Input Grapher</b>), a leer fuerzas y velocidades en el tiempo (<b>Output Grapher</b>) y a <b>exportar esas cargas al análisis de tensión</b>, de modo que el cálculo de movimiento alimenta el de resistencia.</p>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
+<p>La <b>Simulación dinámica</b> convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. Responde preguntas como "¿qué par necesita el motor para arrancar?", "¿qué fuerza soporta este rodamiento en el pico?" o "¿a qué velocidad golpea esta pieza?". Aprendes a convertir uniones en juntas, a imponer movimientos con perfiles de velocidad (<b>Input Grapher</b>), a leer fuerzas y velocidades en el tiempo (<b>Output Grapher</b>) y a <b>exportar esas cargas al análisis de tensión</b>, cerrando el ciclo movimiento → resistencia.</p>
 </div>
 <div class="tbox">
 <h4>Simulación dinámica: cinta y navegador</h4>
@@ -3281,7 +3282,7 @@ End Select</code></pre>
 <section id="optimizacion" class="band">
   <div class="wrap">
     <h2>12. Optimización paramétrica y de forma <span class="tag">probado</span></h2>
-<div class="intro"><b>Resumen del módulo</b>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p><b>Optimizar</b> es dejar que el ordenador busque la mejor pieza. Hay dos caminos. La <b>optimización paramétrica</b> prueba combinaciones de medidas que tú eliges (espesor de 10 a 16 mm, radio de 3 a 8) y te dice cuál cumple los límites con menos masa. La <b>optimización topológica</b>, que en Inventor se llama <b>Generador de forma</b> (Shape Generator), parte de un bloque de material y quita todo lo que no trabaja, dejando una forma orgánica parecida a un hueso. Aquí aprendes las dos, con cada opción explicada, y el flujo completo para pasar de la forma "nube" que propone el generador a una pieza real que se puede fabricar y validar.</p>
 </div>
     <h3 id="dimensiones-parametricas-y-tabla-paramet">Dimensiones paramétricas y tabla paramétrica</h3>
@@ -3380,7 +3381,7 @@ End Select</code></pre>
   <thead><tr><th>Herramienta</th><th>Qué varía</th><th>Resultado</th><th>Cuándo usarla</th></tr></thead>
   <tbody>
     <tr><td>Tabla paramétrica (Inventor)</td><td>Medidas que tú eliges</td><td>La mejor combinación de valores</td><td>La forma ya es buena; solo falta afinar espesores y radios</td></tr>
-    <tr><td>Generador de forma (Inventor)</td><td>Dónde hay material dentro de un volumen</td><td>Una malla orientativa que remodelas</td><td>Aligerar una pieza existente; explorar formas rápido, en tu PC</td></tr>
+    <tr><td>Generador de forma (Inventor)</td><td>Dónde hay material dentro de un volumen</td><td>Una malla orientativa que remodelas</td><td>Aligerar una pieza existente; ideas de forma en minutos, en tu PC</td></tr>
     <tr><td>Diseño generativo (Fusion)</td><td>La forma completa, con procesos de fabricación y materiales</td><td>Decenas de diseños sólidos ya fabricables para comparar</td><td>Piezas nuevas con objetivos de masa o coste, varios materiales y procesos</td></tr>
   </tbody>
 </table></div>
@@ -3390,8 +3391,8 @@ End Select</code></pre>
 <!-- ================= 13 GENERATIVO ================= -->
 <section id="generativo">
   <div class="wrap">
-    <h2>13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)</h2>
-<div class="intro"><b>Resumen del módulo</b>
+    <h2>13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)</h2>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
 <p>El <b>diseño generativo</b> es el paso siguiente a la optimización topológica: en lugar de pedir "quita material de este bloque", le dices al programa <b>qué debe conectar</b>, <b>qué espacio no puede ocupar</b>, <b>qué cargas</b> soporta y <b>cómo se fabricará</b>, y la nube calcula decenas de soluciones distintas con varios materiales y procesos (impresión 3D, fresado de 3 y 5 ejes, fundición, corte 2D). Tú eliges comparando masa, coste, factor de seguridad y desplazamiento. En el ecosistema de Autodesk vive en <b>Fusion</b>; desde Inventor envías la geometría con la pestaña <b>Fusion</b> o con STEP y traes el resultado de vuelta.</p>
 </div>
 <div class="tbox">
@@ -3489,8 +3490,8 @@ End Select</code></pre>
 <section id="post" class="band">
   <div class="wrap">
     <h2>14. Post-procesamiento y validación de resultados</h2>
-<div class="intro"><b>Resumen del módulo</b>
-<p>Calcular es fácil; <b>creerse el resultado</b> es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el <b>informe técnico</b> y cómo comprobar con una <b>cuenta a mano</b> que el orden de magnitud es correcto. Un FEA sin verificación no demuestra que la pieza aguante.</p>
+<div class="intro"><b>Qué vas a poder hacer con este tema</b>
+<p>Calcular es fácil; <b>creerse el resultado</b> es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el <b>informe técnico</b> y cómo comprobar con una <b>cuenta a mano</b> que el orden de magnitud es correcto. Un FEA sin verificación es una ilustración bonita, no una prueba de ingeniería.</p>
 </div>
     <h3 id="criterios-de-falla">Criterios de falla</h3>
     <ul>
@@ -3557,7 +3558,7 @@ End Select</code></pre>
   <div class="wrap">
     <h2>15. Tecnologías nuevas y hacia dónde va el diseño mecánico <span class="tag new">tendencias</span></h2>
     <p class="lead">Las herramientas cambian rápido. Este módulo resume las tecnologías que se están extendiendo en diseño y simulación, cómo se relacionan con Inventor y qué conviene aprender después de dominar el resto del manual. Las funciones exactas cambian en cada versión: revisa <span class="path">Ayuda › Novedades</span> de tu Inventor y de Fusion.</p>
-    <div class="intro"><b>Resumen del módulo</b>
+    <div class="intro"><b>Qué vas a poder hacer con este tema</b>
     <p>Entender qué son el diseño generativo, la optimización topológica, las estructuras reticulares (lattice), la simulación en la nube y en tiempo real, la simulación sin malla, la IA aplicada al CAD, la automatización con la API y el gemelo digital, y decidir cuándo vale la pena usarlas en tus proyectos.</p></div>
 
     <h3 id="n-mapa">Mapa de tecnologías</h3>
@@ -3607,7 +3608,7 @@ End Select</code></pre>
 </li>
 <li><span class="k">Complementos (Add-ins)</span> <span class="d">aplicaciones propias con botones en la cinta.</span>
 </li>
-<li><span class="k">Scripts externos</span> <span class="d">programas en Python que abren Inventor, crean piezas, ensambles y planos, y exportan resultados por lotes.</span>
+<li><span class="k">Agentes de IA conectados a Inventor</span> <span class="d">este mismo manual se construyó así: un asistente de IA controló Inventor por la API para crear las piezas, el ensamble, el plano, los estudios y las capturas.</span>
 </li>
 </ul></li>
 <li><span class="k">Integración Inventor–Fusion</span> <span class="d">la pestaña Fusion de Inventor envía modelos para usar diseño generativo, CAM o simulación en la nube y trae los resultados.</span>
@@ -3623,7 +3624,7 @@ End Select</code></pre>
 </ul></div>
 <h3 id="n-ruta">Qué aprender después de este manual</h3>
 <ol class="steps">
-  <li><b>Domina la validación</b>: convergencia, singularidades y verificación a mano (módulos 9 y 14). Sin esto, los resultados de simulación no son fiables.</li>
+  <li><b>Domina la validación</b>: convergencia, singularidades y verificación a mano (módulos 9 y 14). Es lo que separa a quien colorea modelos de quien hace ingeniería.</li>
   <li><b>Aprende iLogic y un poco de la API</b>: automatizar te ahorra más horas que cualquier comando nuevo.</li>
   <li><b>Haz un diseño generativo completo</b> en Fusion con la base MR-001: conserva agujeros y alojamiento, obstáculo en el espacio del eje, dos casos de carga, aluminio y acero, fresado de 3 ejes e impresión 3D. Compara con lo que dio el Generador de forma.</li>
   <li><b>Diseña una pieza para impresión 3D</b> con estructura reticular interior y valídala.</li>

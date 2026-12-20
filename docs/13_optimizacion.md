@@ -2,7 +2,7 @@ Anterior: [11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md) |
 
 <a id="optimizacion"></a>
 
-# 12. Optimización paramétrica y de forma `probado`
+# 12. Optimización paramétrica y de forma
 
 **En este módulo:** [Dimensiones paramétricas y tabla paramétrica](#dimensiones-parametricas-y-tabla-paramet) · [Generador de forma (Shape Generator)](#generador-de-forma-shape-generator) · [Flujo completo: de la forma del generador a la pieza fabricable](#o-flujo) · [Paramétrica, generador de forma o diseño generativo: cuál usar](#o-comparar)
 

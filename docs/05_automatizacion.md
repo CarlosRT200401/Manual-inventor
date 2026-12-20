@@ -4,7 +4,7 @@ Anterior: [3. Ensambles complejos y rendimiento](04_ensambles.md) | [Índice](..
 
 # 4. Automatización y estandarización
 
-**En este módulo:** [iLogic: reglas, navegador y activadores `probado`](#i-ilogic) · [Configuradores de producto y automatización de iProperties](#i-config) · [Exportación automática de PDF, DXF y STEP `probado`](#i-export) · [Gestión y personalización del Centro de contenido](#i-cc)
+**En este módulo:** [iLogic: reglas, navegador y activadores](#i-ilogic) · [Configuradores de producto y automatización de iProperties](#i-config) · [Exportación automática de PDF, DXF y STEP](#i-export) · [Gestión y personalización del Centro de contenido](#i-cc)
 
 > [!NOTE]
 > **Resumen del módulo**
@@ -15,7 +15,7 @@ Anterior: [3. Ensambles complejos y rendimiento](04_ensambles.md) | [Índice](..
 
 <a id="i-ilogic"></a>
 
-## iLogic: reglas, navegador y activadores `probado`
+## iLogic: reglas, navegador y activadores
 
 #### iLogic: todas las herramientas (pestaña Administrar > iLogic)
 
@@ -127,7 +127,7 @@ iProperties.Value("Custom", "Configuracion") = IIf(ConGuarda, "Con guarda", "Sin
 
 <a id="i-export"></a>
 
-## Exportación automática de PDF, DXF y STEP `probado`
+## Exportación automática de PDF, DXF y STEP
 
 Así se generaron `MR-001_Base.pdf`, `MR-001_Base.stp` y `MR-100_Reductor.stp`. Ponlo como regla con activador *Después de guardar*:
 

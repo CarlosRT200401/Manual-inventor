@@ -4,7 +4,7 @@ Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índi
 
 # 5. Documentación técnica 2D y manufactura
 
-**En este módulo:** [Normas de dibujo ISO / ASME `probado`](#d-normas) · [Vistas base, proyectadas, sección, detalle y rotura `probado`](#d-vistas) · [Acotado funcional `probado`](#d-cotas) · [Ajustes y tolerancias dimensionales (ISO 286)](#d-iso286) · [Tolerancias geométricas (GD&T) y datums](#d-gdt) · [Lista de piezas y globos `probado`](#d-lista)
+**En este módulo:** [Normas de dibujo ISO / ASME](#d-normas) · [Vistas base, proyectadas, sección, detalle y rotura](#d-vistas) · [Acotado funcional](#d-cotas) · [Ajustes y tolerancias dimensionales (ISO 286)](#d-iso286) · [Tolerancias geométricas (GD&T) y datums](#d-gdt) · [Lista de piezas y globos](#d-lista)
 
 > [!NOTE]
 > **Resumen del módulo**
@@ -19,7 +19,7 @@ Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índi
 
 <a id="d-normas"></a>
 
-## Normas de dibujo ISO / ASME `probado`
+## Normas de dibujo ISO / ASME
 
 #### Editor de estilos (Administrar > Editor de estilos)
 
@@ -44,7 +44,7 @@ Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índi
 
 <a id="d-vistas"></a>
 
-## Vistas base, proyectadas, sección, detalle y rotura `probado`
+## Vistas base, proyectadas, sección, detalle y rotura
 
 #### Pestaña Colocar vistas
 
@@ -91,7 +91,7 @@ Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índi
 
 <a id="d-cotas"></a>
 
-## Acotado funcional `probado`
+## Acotado funcional
 
 #### Pestaña Anotar: cotas, notas y símbolos
 
@@ -196,7 +196,7 @@ Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índi
 
 <a id="d-lista"></a>
 
-## Lista de piezas y globos `probado`
+## Lista de piezas y globos
 
 1. Hoja 2 con vista isométrica del ensamble.
 2. **Anotar › Lista de piezas**: selecciona la vista, elige vista de BOM (**Estructurado** o **Solo piezas**) y nivel (primer nivel o todos), colócala arriba a la derecha.

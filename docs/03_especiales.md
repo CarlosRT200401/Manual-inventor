@@ -4,7 +4,7 @@ Anterior: [1. Modelado de piezas de nivel avanzado](02_piezas.md) | [Índice](..
 
 # 2. Chapa, estructuras, tuberías y Design Accelerator
 
-**En este módulo:** [Chapa metálica: reglas, factor K y alivios `probado`](#c-reglas) · [Cara, pestaña, redondeo de esquina y dobladillo `probado`](#c-operaciones) · [Desarrollo (Flat Pattern) y exportación a DXF `probado`](#c-desarrollo) · [Transición por pestaña solevada](#c-solevada) · [Generador de estructuras (Frame Generator) `probado`](#e-frame) · [Tubos y tuberías, cable y arnés](#e-tuberias) · [Design Accelerator `probado`](#e-da) · [Centro de contenido `probado`](#e-cc)
+**En este módulo:** [Chapa metálica: reglas, factor K y alivios](#c-reglas) · [Cara, pestaña, redondeo de esquina y dobladillo](#c-operaciones) · [Desarrollo (Flat Pattern) y exportación a DXF](#c-desarrollo) · [Transición por pestaña solevada](#c-solevada) · [Generador de estructuras (Frame Generator)](#e-frame) · [Tubos y tuberías, cable y arnés](#e-tuberias) · [Design Accelerator](#e-da) · [Centro de contenido](#e-cc)
 
 > [!NOTE]
 > **Resumen del módulo**
@@ -15,7 +15,7 @@ Anterior: [1. Modelado de piezas de nivel avanzado](02_piezas.md) | [Índice](..
 
 <a id="c-reglas"></a>
 
-## Chapa metálica: reglas, factor K y alivios `probado`
+## Chapa metálica: reglas, factor K y alivios
 
 #### Valores por defecto de chapa (Sheet Metal Defaults)
 
@@ -60,7 +60,7 @@ Anterior: [1. Modelado de piezas de nivel avanzado](02_piezas.md) | [Índice](..
 
 <a id="c-operaciones"></a>
 
-## Cara, pestaña, redondeo de esquina y dobladillo `probado`
+## Cara, pestaña, redondeo de esquina y dobladillo
 
 #### Pestaña Chapa: todas las operaciones
 
@@ -118,7 +118,7 @@ Anterior: [1. Modelado de piezas de nivel avanzado](02_piezas.md) | [Índice](..
 
 <a id="c-desarrollo"></a>
 
-## Desarrollo (Flat Pattern) y exportación a DXF `probado`
+## Desarrollo (Flat Pattern) y exportación a DXF
 
 #### Desarrollo: lo que puedes hacer sobre la chapa plana
 
@@ -168,7 +168,7 @@ FLAT PATTERN DXF?AcadVersion=2010&OuterProfileLayer=CONTORNO&InteriorProfilesLay
 
 <a id="e-frame"></a>
 
-## Generador de estructuras (Frame Generator) `probado`
+## Generador de estructuras (Frame Generator)
 
 #### Pestaña Diseño > Estructura: Generador de estructuras
 
@@ -254,7 +254,7 @@ Ambos están instalados (complementos "Sistemas enrutados"). Se activan desde un
 
 <a id="e-da"></a>
 
-## Design Accelerator `probado`
+## Design Accelerator
 
 #### Design Accelerator: qué calcula cada generador
 
@@ -313,7 +313,7 @@ Generadores con cálculo según norma que crean las piezas por ti. Requieren un 
 
 <a id="e-cc"></a>
 
-## Centro de contenido `probado`
+## Centro de contenido
 
 #### Centro de contenido (Content Center)
 

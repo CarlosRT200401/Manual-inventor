@@ -2,7 +2,7 @@ Anterior: [10. Análisis avanzados con Inventor Nastran](11_nastran.md) | [Índi
 
 <a id="dinamica"></a>
 
-# 11. Simulación dinámica y acoplamiento de cargas `probado`
+# 11. Simulación dinámica y acoplamiento de cargas
 
 > [!NOTE]
 > **Resumen del módulo**
