@@ -1,4 +1,4 @@
-[← 1. Modelado de piezas de nivel avanzado](02_piezas.md) · [🏠 Índice](../README.md) · [3. Ensambles complejos y rendimiento →](04_ensambles.md)
+Anterior: [1. Modelado de piezas de nivel avanzado](02_piezas.md) | [Índice](../README.md) | Siguiente: [3. Ensambles complejos y rendimiento](04_ensambles.md)
 
 <a id="especiales"></a>
 
@@ -7,9 +7,9 @@
 **En este módulo:** [Chapa metálica: reglas, factor K y alivios `probado`](#c-reglas) · [Cara, pestaña, redondeo de esquina y dobladillo `probado`](#c-operaciones) · [Desarrollo (Flat Pattern) y exportación a DXF `probado`](#c-desarrollo) · [Transición por pestaña solevada](#c-solevada) · [Generador de estructuras (Frame Generator) `probado`](#e-frame) · [Tubos y tuberías, cable y arnés](#e-tuberias) · [Design Accelerator `probado`](#e-da) · [Centro de contenido `probado`](#e-cc)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
-> Inventor tiene **entornos especializados** que hacen en minutos lo que a mano llevaría horas. Con **chapa metálica** diseñas piezas plegadas (guardas, cajas, soportes) y obtienes el **desarrollo plano** exacto para cortar con láser y plegar, con el factor K y los alivios calculados solos. Con el **Generador de estructuras** dibujas un esqueleto de líneas y Inventor coloca perfiles normalizados (tubos, IPE, angulares), los corta a inglete y saca la lista de cortes. Con **Tubos y tuberías** y **Cable y arnés** enrutas tuberías, mangueras y cables dentro del ensamble. Con **Design Accelerator** calculas y generas engranajes, ejes, rodamientos, uniones atornilladas, chavetas y resortes según norma. El **Centro de contenido** es una biblioteca con miles de tornillos, tuercas, arandelas, rodamientos y perfiles listos para insertar.
+> Inventor tiene **entornos especializados** que automatizan trabajos que a mano llevarían mucho tiempo. Con **chapa metálica** diseñas piezas plegadas (guardas, cajas, soportes) y obtienes el **desarrollo plano** exacto para cortar con láser y plegar, con el factor K y los alivios calculados solos. Con el **Generador de estructuras** dibujas un esqueleto de líneas y Inventor coloca perfiles normalizados (tubos, IPE, angulares), los corta a inglete y saca la lista de cortes. Con **Tubos y tuberías** y **Cable y arnés** enrutas tuberías, mangueras y cables dentro del ensamble. Con **Design Accelerator** calculas y generas engranajes, ejes, rodamientos, uniones atornilladas, chavetas y resortes según norma. El **Centro de contenido** es una biblioteca con miles de tornillos, tuercas, arandelas, rodamientos y perfiles listos para insertar.
 >
 > Al terminar podrás diseñar la guarda, el bastidor y la transmisión del reductor con elementos normalizados y calculados, y pasar los planos de corte al taller.
 
@@ -17,24 +17,24 @@
 
 ## Chapa metálica: reglas, factor K y alivios `probado`
 
-#### 🌳 Valores por defecto de chapa (Sheet Metal Defaults)
+#### Valores por defecto de chapa (Sheet Metal Defaults)
 
 - **Usar regla de espesor**: si está marcado manda el espesor de la regla; si no, escribes el espesor de esta pieza.
 - **Regla de chapa (Sheet Metal Rule)**: conjunto de valores guardado con nombre (por ejemplo "Acero 2 mm"). Botón lápiz para editarla.
-  - ↳ **Pestaña Chapa**: material y espesor.
-    - ↳ *Material*: el de la chapa.
-    - ↳ *Espesor*: el de la plancha.
-    - ↳ *Distancia de separación (Gap)*: holgura entre caras en esquinas.
-    - ↳ *Estilo de desarrollo*: método de cálculo del desarrollo.
-      - ↳ *Factor K lineal*: posición de la fibra neutra (0,3 a 0,5 típico; 0,44 por defecto). Más bajo = más estiramiento.
-      - ↳ *Tabla de plegado*: valores medidos en tu plegadora para cada espesor y radio. El método más exacto.
-      - ↳ *Ecuación personalizada*: fórmula propia.
-  - ↳ **Pestaña Plegado**: cómo se doblan las esquinas.
-    - ↳ *Radio*: radio interior del plegado (normalmente igual al espesor).
-    - ↳ *Forma de alivio*: corte en la esquina para que la chapa no se rasgue: rectangular, redondo o ninguno.
-    - ↳ *Anchura / profundidad de alivio*: tamaño del corte.
-    - ↳ *Transición de plegado*: ninguna, intersección, línea recta, arco, recorte.
-  - ↳ **Pestaña Esquina**: esquinas donde se juntan tres caras: forma del alivio, tamaño.
+  - **Pestaña Chapa**: material y espesor.
+    - *Material*: el de la chapa.
+    - *Espesor*: el de la plancha.
+    - *Distancia de separación (Gap)*: holgura entre caras en esquinas.
+    - *Estilo de desarrollo*: método de cálculo del desarrollo.
+      - *Factor K lineal*: posición de la fibra neutra (0,3 a 0,5 típico; 0,44 por defecto). Más bajo = más estiramiento.
+      - *Tabla de plegado*: valores medidos en tu plegadora para cada espesor y radio. El método más exacto.
+      - *Ecuación personalizada*: fórmula propia.
+  - **Pestaña Plegado**: cómo se doblan las esquinas.
+    - *Radio*: radio interior del plegado (normalmente igual al espesor).
+    - *Forma de alivio*: corte en la esquina para que la chapa no se rasgue: rectangular, redondo o ninguno.
+    - *Anchura / profundidad de alivio*: tamaño del corte.
+    - *Transición de plegado*: ninguna, intersección, línea recta, arco, recorte.
+  - **Pestaña Esquina**: esquinas donde se juntan tres caras: forma del alivio, tamaño.
 - **Estilo de desarrollo**: puede diferir de la regla para esta pieza.
 
 1. **Archivo › Nuevo › Sheet Metal (mm).ipt**, o en una pieza normal **Modelo 3D › Convertir en chapa**.
@@ -62,19 +62,19 @@
 
 ## Cara, pestaña, redondeo de esquina y dobladillo `probado`
 
-#### 🌳 Pestaña Chapa: todas las operaciones
+#### Pestaña Chapa: todas las operaciones
 
 - **Cara (Face)**: crea la primera pared desde un perfil cerrado (como una extrusión de espesor fijo).
 - **Pestaña de contorno (Contour Flange)**: desde un perfil abierto (una "U", una "L") crea la chapa ya doblada con radios automáticos. La forma más rápida de hacer canales y perfiles.
-  - ↳ **Perfil**: línea abierta.
-  - ↳ **Arista**: opcional, para extender a lo largo de una arista.
-  - ↳ **Extensión**: distancia, desde-hasta, ancho.
+  - **Perfil**: línea abierta.
+  - **Arista**: opcional, para extender a lo largo de una arista.
+  - **Extensión**: distancia, desde-hasta, ancho.
 - **Pestaña (Flange)**: dobla una pared desde una arista.
-  - ↳ **Aristas**: una o varias; modo bucle para todo el contorno.
-  - ↳ **Altura**: distancia y desde dónde medirla (exterior, interior, tangente).
-  - ↳ **Ángulo**: 90° por defecto.
-  - ↳ **Posición del plegado**: dentro de la cara, desde la cara, fuera de la cara, tangente.
-  - ↳ **Ancho**: arista completa, ancho, desfase, desde-hasta.
+  - **Aristas**: una o varias; modo bucle para todo el contorno.
+  - **Altura**: distancia y desde dónde medirla (exterior, interior, tangente).
+  - **Ángulo**: 90° por defecto.
+  - **Posición del plegado**: dentro de la cara, desde la cara, fuera de la cara, tangente.
+  - **Ancho**: arista completa, ancho, desfase, desde-hasta.
 - **Dobladillo (Hem)**: pliega el borde sobre sí mismo para eliminar filos: simple, gota, enrollado, doble.
 - **Pliegue (Bend)**: une dos caras separadas con un plegado.
 - **Plegado (Fold)**: dobla una cara existente a lo largo de una línea de boceto.
@@ -120,14 +120,14 @@
 
 ## Desarrollo (Flat Pattern) y exportación a DXF `probado`
 
-#### 🌳 Desarrollo: lo que puedes hacer sobre la chapa plana
+#### Desarrollo: lo que puedes hacer sobre la chapa plana
 
 - **Editar orientación del desarrollo**: qué cara queda arriba y alineación horizontal o vertical.
 - **Extensión del desarrollo**: tamaño del rectángulo envolvente (para comprar plancha).
 - **Guardar copia como (DXF/DWG)**: exporta el contorno para láser.
-  - ↳ **Capas**: contorno exterior, interior, líneas de plegado arriba/abajo, punzonados. Puedes apagar o renombrar capas según tu máquina.
-  - ↳ **Versión de archivo**: versión de AutoCAD.
-  - ↳ **Convertir splines a polilíneas**: para máquinas que no leen splines.
+  - **Capas**: contorno exterior, interior, líneas de plegado arriba/abajo, punzonados. Puedes apagar o renombrar capas según tu máquina.
+  - **Versión de archivo**: versión de AutoCAD.
+  - **Convertir splines a polilíneas**: para máquinas que no leen splines.
 - **Notas de plegado en el plano**: dirección, ángulo y radio de cada plegado en el dibujo del desarrollo.
 - **Tabla de plegados**: en el plano, lista de plegados con su orden.
 
@@ -170,17 +170,17 @@ FLAT PATTERN DXF?AcadVersion=2010&OuterProfileLayer=CONTORNO&InteriorProfilesLay
 
 ## Generador de estructuras (Frame Generator) `probado`
 
-#### 🌳 Pestaña Diseño > Estructura: Generador de estructuras
+#### Pestaña Diseño > Estructura: Generador de estructuras
 
 - **Insertar (Insert Frame)**: coloca perfiles sobre líneas de un esqueleto.
-  - ↳ **Selección de miembro**: familia del perfil.
-    - ↳ *Norma*: ISO, DIN, ANSI...
-    - ↳ *Familia*: tubo cuadrado, IPE, UPN, angular, redondo...
-    - ↳ *Tamaño*: por ejemplo 40x40x3.
-    - ↳ *Material y aspecto*: del perfil.
-  - ↳ **Orientación**: giro del perfil y desfase horizontal/vertical respecto a la línea, punto de anclaje (centro, esquinas).
-  - ↳ **Ubicación**: aristas o dos puntos donde se coloca cada miembro.
-  - ↳ **Nombre de archivos**: dónde guardar cada perfil.
+  - **Selección de miembro**: familia del perfil.
+    - *Norma*: ISO, DIN, ANSI...
+    - *Familia*: tubo cuadrado, IPE, UPN, angular, redondo...
+    - *Tamaño*: por ejemplo 40x40x3.
+    - *Material y aspecto*: del perfil.
+  - **Orientación**: giro del perfil y desfase horizontal/vertical respecto a la línea, punto de anclaje (centro, esquinas).
+  - **Ubicación**: aristas o dos puntos donde se coloca cada miembro.
+  - **Nombre de archivos**: dónde guardar cada perfil.
 - **Cambiar (Change)**: sustituye tamaño o familia de miembros ya colocados.
 - **Inglete (Miter)**: corta dos miembros a 45° en la unión; separación de corte y bisectriz.
 - **Muesca (Notch)**: corta un perfil con la forma del otro (uniones en "T" de tubos).
@@ -217,14 +217,14 @@ FLAT PATTERN DXF?AcadVersion=2010&OuterProfileLayer=CONTORNO&InteriorProfilesLay
 
 ## Tubos y tuberías, cable y arnés
 
-#### 🌳 Tubos y tuberías (Tube & Pipe)
+#### Tubos y tuberías (Tube & Pipe)
 
 - **Ejecuciones (Runs)**: contenedor de las tuberías dentro del ensamble.
 - **Estilos de tubos y tuberías**: material, norma, diámetro, tipo de unión (soldada, roscada, con brida) y accesorios por defecto.
 - **Nueva ruta (Route)**: dibuja el recorrido.
-  - ↳ **Modo automático**: Inventor propone codos a 90° o 45° entre dos puntos.
-  - ↳ **Modo manual**: vas punto a punto con la brújula 3D.
-  - ↳ **Ruta flexible**: para mangueras (curva suave con longitud).
+  - **Modo automático**: Inventor propone codos a 90° o 45° entre dos puntos.
+  - **Modo manual**: vas punto a punto con la brújula 3D.
+  - **Ruta flexible**: para mangueras (curva suave con longitud).
 - **Poblar ruta**: coloca tubos y codos según el estilo.
 - **Insertar accesorio**: válvulas, bridas, tes desde el Centro de contenido.
 - **Conectar accesorios**: une extremos.
@@ -256,7 +256,7 @@ Ambos están instalados (complementos "Sistemas enrutados"). Se activan desde un
 
 ## Design Accelerator `probado`
 
-#### 🌳 Design Accelerator: qué calcula cada generador
+#### Design Accelerator: qué calcula cada generador
 
 - **Uniones atornilladas (Bolted Connection)**: coloca tornillo, arandelas y tuerca en agujeros, con la longitud correcta. Pestaña cálculo: precarga, cizalla, presión en rosca.
 - **Pasadores / chavetas / estrías**: dimensiona por norma y calcula presión admisible.
@@ -315,14 +315,14 @@ Generadores con cálculo según norma que crean las piezas por ti. Requieren un 
 
 ## Centro de contenido `probado`
 
-#### 🌳 Centro de contenido (Content Center)
+#### Centro de contenido (Content Center)
 
 - **Colocar desde el Centro de contenido**: en ensamble, Colocar > Colocar desde el Centro de contenido.
-  - ↳ **Árbol de categorías**: Fijaciones (pernos, tuercas, arandelas, pasadores), Perfiles estructurales, Ejes, Rodamientos, Tubos y tuberías, Piezas de molde...
-  - ↳ **Filtros**: norma (ISO, DIN, ANSI, JIS), por ejemplo solo ISO.
-  - ↳ **Vista de tabla**: elegir tamaño y longitud en una tabla.
-  - ↳ **AutoDrop**: arrastras el tornillo a un agujero y él solo detecta el diámetro y la longitud.
-  - ↳ **Como personalizado / como estándar**: estándar = archivo de solo lectura compartido; personalizado = copia editable.
+  - **Árbol de categorías**: Fijaciones (pernos, tuercas, arandelas, pasadores), Perfiles estructurales, Ejes, Rodamientos, Tubos y tuberías, Piezas de molde...
+  - **Filtros**: norma (ISO, DIN, ANSI, JIS), por ejemplo solo ISO.
+  - **Vista de tabla**: elegir tamaño y longitud en una tabla.
+  - **AutoDrop**: arrastras el tornillo a un agujero y él solo detecta el diámetro y la longitud.
+  - **Como personalizado / como estándar**: estándar = archivo de solo lectura compartido; personalizado = copia editable.
 - **Editor del Centro de contenido**: crear bibliotecas propias de solo lectura o lectura-escritura con tus piezas de catálogo.
 - **Publicar pieza**: convierte una iPart o pieza paramétrica tuya en familia del Centro de contenido.
 - **Actualizar**: refresca piezas cuando la biblioteca cambia de versión.
@@ -338,4 +338,4 @@ Generadores con cálculo según norma que crean las piezas por ti. Requieren un 
 
 ---
 
-[← 1. Modelado de piezas de nivel avanzado](02_piezas.md) · [🏠 Índice](../README.md) · [3. Ensambles complejos y rendimiento →](04_ensambles.md)
+Anterior: [1. Modelado de piezas de nivel avanzado](02_piezas.md) | [Índice](../README.md) | Siguiente: [3. Ensambles complejos y rendimiento](04_ensambles.md)

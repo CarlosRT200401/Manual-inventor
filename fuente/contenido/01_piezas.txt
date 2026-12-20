@@ -1,7 +1,7 @@
 === intro section=piezas
 Una <b>pieza</b> (.ipt) se construye siempre igual: <b>boceto 2D</b> con medidas, luego una <b>operación</b> que lo convierte en sólido (extrusión, revolución, barrido...) y después operaciones que lo modifican (agujeros, empalmes, patrones, vaciados). En este módulo aprendes a dibujar bocetos que no se deforman (totalmente restringidos), a gobernar todo con <b>parámetros</b> y fórmulas, a usar cada operación del panel Crear y Modificar, a crear planos y ejes de trabajo cuando no hay una cara donde dibujar, a hacer <b>variantes</b> de una misma pieza (estados de modelo, Excel), a trabajar con <b>varios cuerpos</b> en una pieza y repartirlos en piezas separadas, y a modelar formas orgánicas con <b>superficies</b> y <b>forma libre</b>.
 
-Al terminar podrás modelar el 90% de las piezas mecánicas que existen: placas, ejes, carcasas, soportes, tapas, mangos y tolvas, y cambiar sus medidas en segundos sin que nada falle.
+Con esto se pueden modelar la mayoría de las piezas mecánicas habituales (placas, ejes, carcasas, soportes, tapas, mangos y tolvas) y cambiar sus medidas sin que el modelo falle.
 
 === tree after=m-boceto title="Pestaña Boceto: herramientas de dibujo (panel Crear)"
 Línea (Line, L) :: dibuja segmentos encadenados. Arrastrando desde el final de una línea sale un arco tangente sin cambiar de comando.

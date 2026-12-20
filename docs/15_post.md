@@ -1,4 +1,4 @@
-[← 13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)](14_generativo.md) · [🏠 Índice](../README.md) · [15. Tecnologías nuevas y hacia dónde va el diseño mecánico →](16_nuevas.md)
+Anterior: [13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)](14_generativo.md) | [Índice](../README.md) | Siguiente: [15. Tecnologías nuevas y hacia dónde va el diseño mecánico](16_nuevas.md)
 
 <a id="post"></a>
 
@@ -7,9 +7,9 @@
 **En este módulo:** [Criterios de falla](#criterios-de-falla) · [Lo que hay que mirar, en orden](#lo-que-hay-que-mirar-en-orden) · [Informe técnico automático](#informe-tecnico-automatico) · [Verificación analítica manual de la base](#verificacion-analitica-manual-de-la-base)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
-> Calcular es fácil; **creerse el resultado** es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el **informe técnico** y cómo comprobar con una **cuenta a mano** que el orden de magnitud es correcto. Un FEA sin verificación es una ilustración bonita, no una prueba de ingeniería.
+> Calcular es fácil; **creerse el resultado** es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el **informe técnico** y cómo comprobar con una **cuenta a mano** que el orden de magnitud es correcto. Un FEA sin verificación no demuestra que la pieza aguante.
 
 <a id="criterios-de-falla"></a>
 
@@ -23,7 +23,7 @@
 
 ## Lo que hay que mirar, en orden
 
-#### 🌳 Lista de comprobación antes de dar por bueno un FEA
+#### Lista de comprobación antes de dar por bueno un FEA
 
 - **Unidades**: ¿N y mm?, ¿MPa?, ¿la carga es 3 000 N y no 3 000 kN?
 - **Material**: ¿tiene E, Poisson, densidad y límite elástico reales? ¿Es el del estado de fabricación?
@@ -70,4 +70,4 @@ Si el FEA da un orden de magnitud distinto (por ejemplo 35 MPa en lugar de 3,5),
 
 ---
 
-[← 13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)](14_generativo.md) · [🏠 Índice](../README.md) · [15. Tecnologías nuevas y hacia dónde va el diseño mecánico →](16_nuevas.md)
+Anterior: [13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)](14_generativo.md) | [Índice](../README.md) | Siguiente: [15. Tecnologías nuevas y hacia dónde va el diseño mecánico](16_nuevas.md)

@@ -1,4 +1,4 @@
-[← 4. Automatización y estandarización](05_automatizacion.md) · [🏠 Índice](../README.md) · [6. Gestión de datos y colaboración →](07_datos.md)
+Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índice](../README.md) | Siguiente: [6. Gestión de datos y colaboración](07_datos.md)
 
 <a id="dibujo"></a>
 
@@ -7,7 +7,7 @@
 **En este módulo:** [Normas de dibujo ISO / ASME `probado`](#d-normas) · [Vistas base, proyectadas, sección, detalle y rotura `probado`](#d-vistas) · [Acotado funcional `probado`](#d-cotas) · [Ajustes y tolerancias dimensionales (ISO 286)](#d-iso286) · [Tolerancias geométricas (GD&T) y datums](#d-gdt) · [Lista de piezas y globos `probado`](#d-lista)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > El **plano** es lo que se entrega al taller. En Inventor no se dibuja a mano: se colocan **vistas** que se proyectan del modelo 3D y se actualizan solas. Aprenderás a elegir norma (ISO o ASME), a colocar vistas base, proyectadas, auxiliares, de **sección**, de **detalle** y con rotura, a **acotar** recuperando cotas del modelo o añadiéndolas, a poner **tolerancias** y ajustes ISO 286 (H7/g6), **tolerancias geométricas** GD&T, notas de agujero, símbolos de soldadura y de acabado superficial, y a sacar la **lista de piezas** con **globos**. También a configurar el **cajetín** y los estilos para que todos tus planos salgan iguales.
 >
@@ -21,12 +21,12 @@
 
 ## Normas de dibujo ISO / ASME `probado`
 
-#### 🌳 Editor de estilos (Administrar > Editor de estilos)
+#### Editor de estilos (Administrar > Editor de estilos)
 
 - **Norma (Standard)**: ISO, ASME, DIN, JIS, GB, BSI; define el estilo por defecto de todo.
-  - ↳ **General**: unidades, decimal coma o punto, primer o tercer diedro.
-  - ↳ **Estilos de vista**: etiquetas y escala por defecto.
-  - ↳ **Estilos de objeto por defecto**: qué estilo de cota, texto, capa usa cada objeto.
+  - **General**: unidades, decimal coma o punto, primer o tercer diedro.
+  - **Estilos de vista**: etiquetas y escala por defecto.
+  - **Estilos de objeto por defecto**: qué estilo de cota, texto, capa usa cada objeto.
 - **Estilos de cota**: unidades, precisión, tolerancias, texto, flechas.
 - **Estilos de texto**: fuente, altura, ancho.
 - **Capas**: líneas visibles, ocultas, de centro, de sección: color, grosor, tipo.
@@ -46,32 +46,32 @@
 
 ## Vistas base, proyectadas, sección, detalle y rotura `probado`
 
-#### 🌳 Pestaña Colocar vistas
+#### Pestaña Colocar vistas
 
 - **Base (Base View)**: primera vista del modelo.
-  - ↳ **Archivo**: pieza o ensamble; estado de modelo, vista de diseño y posicional.
-  - ↳ **Orientación**: frontal, superior, isométrica... o personalizada con el ViewCube.
-  - ↳ **Escala**: 1:1, 1:2, 2:1... Desde la base, las proyectadas la heredan.
-  - ↳ **Estilo**: con líneas ocultas, sin ocultas, sombreada.
-  - ↳ **Etiqueta de vista**: nombre y escala visibles.
-  - ↳ **Pestaña Opciones de visualización**: roscas, tangentes, marcas de centro, soldaduras, piezas de referencia.
-  - ↳ **Pestaña Recuperar cotas**: trae las cotas del modelo al colocar la vista.
+  - **Archivo**: pieza o ensamble; estado de modelo, vista de diseño y posicional.
+  - **Orientación**: frontal, superior, isométrica... o personalizada con el ViewCube.
+  - **Escala**: 1:1, 1:2, 2:1... Desde la base, las proyectadas la heredan.
+  - **Estilo**: con líneas ocultas, sin ocultas, sombreada.
+  - **Etiqueta de vista**: nombre y escala visibles.
+  - **Pestaña Opciones de visualización**: roscas, tangentes, marcas de centro, soldaduras, piezas de referencia.
+  - **Pestaña Recuperar cotas**: trae las cotas del modelo al colocar la vista.
 - **Proyectada (Projected)**: arrastra desde la base hacia arriba, abajo, los lados o en diagonal (isométrica). Primer diedro (ISO, Europa) o tercer diedro (ASME).
 - **Auxiliar**: vista perpendicular a una arista inclinada (ver una cara en verdadera magnitud).
 - **Sección (Section)**: dibujas la línea de corte y arrastras la vista.
-  - ↳ **Profundidad**: completa o una distancia.
-  - ↳ **Método**: proyección o alineada (cortes quebrados que se desarrollan).
-  - ↳ **Incluir cortes de cara / rayado**: patrón de rayado por material (estilo de rayado).
-  - ↳ **Componentes que no se seccionan**: ejes, tornillos y pasadores (clic derecho en el navegador > Participación en la sección).
+  - **Profundidad**: completa o una distancia.
+  - **Método**: proyección o alineada (cortes quebrados que se desarrollan).
+  - **Incluir cortes de cara / rayado**: patrón de rayado por material (estilo de rayado).
+  - **Componentes que no se seccionan**: ejes, tornillos y pasadores (clic derecho en el navegador > Participación en la sección).
 - **Detalle (Detail)**: círculo o rectángulo ampliado a otra escala; contorno suave o dentado.
 - **Superposición (Overlay)**: muestra dos posiciones de un mecanismo en la misma vista.
 - **Borrador (Draft)**: vista vacía para dibujar 2D a mano.
 - **Modificar vistas**: actúan sobre vistas existentes.
-  - ↳ **Rotura (Break)**: acorta piezas largas quitando la parte central (ejes, perfiles).
-  - ↳ **Corte parcial (Break Out)**: quita material dentro de un contorno de boceto para ver el interior.
-  - ↳ **Recorte (Crop)**: muestra solo una zona de la vista.
-  - ↳ **Cortar (Slice)**: sección de grosor cero.
-  - ↳ **Alinear y girar vista**: alineación horizontal/vertical o ángulo.
+  - **Rotura (Break)**: acorta piezas largas quitando la parte central (ejes, perfiles).
+  - **Corte parcial (Break Out)**: quita material dentro de un contorno de boceto para ver el interior.
+  - **Recorte (Crop)**: muestra solo una zona de la vista.
+  - **Cortar (Slice)**: sección de grosor cero.
+  - **Alinear y girar vista**: alineación horizontal/vertical o ángulo.
 - **Hojas**: nueva hoja, formato de hoja (A4, A3...), borde y cajetín desde la biblioteca de recursos de dibujo.
 
 1. **Insertar vistas › Base**: archivo, estado de modelo, vista de diseño, orientación (ViewCube), estilo (líneas ocultas, sin ocultas, sombreado), escala (1:2) y etiqueta. Al colocarla, arrastra hacia los lados para crear **proyectadas** en el mismo comando.
@@ -93,11 +93,11 @@
 
 ## Acotado funcional `probado`
 
-#### 🌳 Pestaña Anotar: cotas, notas y símbolos
+#### Pestaña Anotar: cotas, notas y símbolos
 
 - **Cota (Dimension)**: igual que en boceto: longitud, distancia, ángulo, radio, diámetro.
-  - ↳ **Precisión y tolerancia**: al editar: decimales, tipo (simétrica, desviación, límites, ajuste ISO).
-  - ↳ **Texto**: prefijos como 4x, Ø o (REF).
+  - **Precisión y tolerancia**: al editar: decimales, tipo (simétrica, desviación, límites, ajuste ISO).
+  - **Texto**: prefijos como 4x, Ø o (REF).
 - **Línea base (Baseline)**: varias cotas desde una misma referencia.
 - **Ordenada (Ordinate)**: cotas desde un cero, sin líneas de cota (piezas de CNC).
 - **Cadena (Chain)**: cotas consecutivas.
@@ -107,19 +107,19 @@
 - **Chaflán**: nota de chaflán (8 x 45°).
 - **Marcas y líneas de centro**: marcas de centro, línea de centro, bisectriz, patrón de centros.
 - **Símbolos**: notación normalizada.
-  - ↳ **Acabado superficial**: rugosidad Ra y proceso.
-  - ↳ **Soldadura**: tipo de cordón, garganta, longitud, todo alrededor, en campo.
-  - ↳ **Control de operación (GD&T)**: marco de tolerancia geométrica.
-  - ↳ **Identificador de referencia (Datum)**: letra A, B, C sobre una cara.
-  - ↳ **Objetivo de referencia**: puntos o zonas de referencia.
+  - **Acabado superficial**: rugosidad Ra y proceso.
+  - **Soldadura**: tipo de cordón, garganta, longitud, todo alrededor, en campo.
+  - **Control de operación (GD&T)**: marco de tolerancia geométrica.
+  - **Identificador de referencia (Datum)**: letra A, B, C sobre una cara.
+  - **Objetivo de referencia**: puntos o zonas de referencia.
 - **Texto y directriz**: notas libres; pueden incluir iProperties y parámetros que se actualizan.
 - **Tablas**: información tabulada.
-  - ↳ **Lista de piezas**: desde la BOM del ensamble.
-  - ↳ **Globos**: números de elemento (uno a uno o Automático).
-  - ↳ **Tabla de agujeros**: coordenadas de todos los agujeros desde un origen.
-  - ↳ **Tabla de revisiones**: historial de cambios con nube de revisión.
-  - ↳ **Tabla general**: de un Excel o vacía.
-  - ↳ **Tabla de plegado (chapa)**: lista de pliegues.
+  - **Lista de piezas**: desde la BOM del ensamble.
+  - **Globos**: números de elemento (uno a uno o Automático).
+  - **Tabla de agujeros**: coordenadas de todos los agujeros desde un origen.
+  - **Tabla de revisiones**: historial de cambios con nube de revisión.
+  - **Tabla general**: de un Excel o vacía.
+  - **Tabla de plegado (chapa)**: lista de pliegues.
 - **Lista de cortes de soldadura y estructuras**: longitudes de perfiles.
 
 1. **Anotar › Recuperar anotaciones de modelo**: trae las cotas del boceto (13 en la vista frontal). Elimina las que no son funcionales.
@@ -136,20 +136,20 @@
 
 ## Ajustes y tolerancias dimensionales (ISO 286)
 
-#### 🌳 Ajustes ISO 286 para novatos
+#### Ajustes ISO 286 para novatos
 
 - **Tolerancia**: cuánto puede variar una medida respecto a la nominal (Ø35 +0,025/0).
 - **Letra**: posición de la zona de tolerancia. Mayúscula = agujero, minúscula = eje.
-  - ↳ **H (agujero)**: empieza justo en la medida nominal hacia arriba; es la base del sistema agujero-base, el más usado.
-  - ↳ **h (eje)**: termina justo en la nominal hacia abajo.
-  - ↳ **Letras antes de H/h (a…g)**: ejes más pequeños: dejan holgura.
-  - ↳ **Letras después (k…z)**: ejes más grandes: dan apriete.
+  - **H (agujero)**: empieza justo en la medida nominal hacia arriba; es la base del sistema agujero-base, el más usado.
+  - **h (eje)**: termina justo en la nominal hacia abajo.
+  - **Letras antes de H/h (a…g)**: ejes más pequeños: dejan holgura.
+  - **Letras después (k…z)**: ejes más grandes: dan apriete.
 - **Número (grado IT)**: tamaño de la tolerancia: 6 y 7 en mecanizado de precisión, 9 a 11 en piezas normales.
 - **Ajustes típicos**: combinación agujero/eje.
-  - ↳ **H7/g6**: deslizante con poco juego (piezas que se mueven guiadas).
-  - ↳ **H7/h6**: deslizante justo (centrado, se monta a mano).
-  - ↳ **H7/k6**: de transición (rodamientos en ejes, montaje con mazo).
-  - ↳ **H7/p6**: con apriete (montaje a prensa, transmite par sin chaveta).
+  - **H7/g6**: deslizante con poco juego (piezas que se mueven guiadas).
+  - **H7/h6**: deslizante justo (centrado, se monta a mano).
+  - **H7/k6**: de transición (rodamientos en ejes, montaje con mazo).
+  - **H7/p6**: con apriete (montaje a prensa, transmite par sin chaveta).
 - **En Inventor**: al editar una cota > Precisión y tolerancia > Ajuste: elige agujero y eje; muestra los valores o solo las letras.
 
 1. Doble clic en la cota del alojamiento Ø35 › pestaña **Precisión y tolerancia**.
@@ -170,20 +170,20 @@
 
 ## Tolerancias geométricas (GD&T) y datums
 
-#### 🌳 Símbolos de tolerancia geométrica (GD&T)
+#### Símbolos de tolerancia geométrica (GD&T)
 
 - **Forma**: la cara respecto a sí misma, sin referencia.
-  - ↳ **Planitud ⏥**: la cara cabe entre dos planos separados el valor de tolerancia.
-  - ↳ **Rectitud ⏤**: de una línea o eje.
-  - ↳ **Redondez ○**: de una sección circular.
-  - ↳ **Cilindricidad ⌭**: de todo un cilindro.
+  - **Planitud ⏥**: la cara cabe entre dos planos separados el valor de tolerancia.
+  - **Rectitud ⏤**: de una línea o eje.
+  - **Redondez ○**: de una sección circular.
+  - **Cilindricidad ⌭**: de todo un cilindro.
 - **Orientación**: respecto a una referencia (datum).
-  - ↳ **Perpendicularidad ⟂**: cara o eje a 90° de la referencia.
-  - ↳ **Paralelismo ∥**: paralela a la referencia.
-  - ↳ **Inclinación ∠**: a un ángulo dado.
+  - **Perpendicularidad ⟂**: cara o eje a 90° de la referencia.
+  - **Paralelismo ∥**: paralela a la referencia.
+  - **Inclinación ∠**: a un ángulo dado.
 - **Posición**: dónde está.
-  - ↳ **Posición ⌖**: centro de un agujero dentro de una zona cilíndrica; lo más usado en patrones de agujeros.
-  - ↳ **Concentricidad / Simetría**: centros que coinciden.
+  - **Posición ⌖**: centro de un agujero dentro de una zona cilíndrica; lo más usado en patrones de agujeros.
+  - **Concentricidad / Simetría**: centros que coinciden.
 - **Perfil**: forma de una línea o de una superficie respecto a su forma teórica.
 - **Alabeo (Runout) ↗**: oscilación al girar la pieza sobre su eje (simple o total); típico de ejes.
 - **Marco de control**: símbolo | tolerancia (con Ø si la zona es cilíndrica y modificadores Ⓜ, Ⓛ) | referencias A, B, C.
@@ -218,4 +218,4 @@
 
 ---
 
-[← 4. Automatización y estandarización](05_automatizacion.md) · [🏠 Índice](../README.md) · [6. Gestión de datos y colaboración →](07_datos.md)
+Anterior: [4. Automatización y estandarización](05_automatizacion.md) | [Índice](../README.md) | Siguiente: [6. Gestión de datos y colaboración](07_datos.md)

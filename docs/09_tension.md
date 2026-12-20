@@ -1,4 +1,4 @@
-[← 7. Fundamentos y preparación de la geometría para FEA](08_fea-fund.md) · [🏠 Índice](../README.md) · [9. Mallado avanzado y validación numérica →](10_malla.md)
+Anterior: [7. Fundamentos y preparación de la geometría para FEA](08_fea-fund.md) | [Índice](../README.md) | Siguiente: [9. Mallado avanzado y validación numérica](10_malla.md)
 
 <a id="tension"></a>
 
@@ -9,65 +9,65 @@
 Se entra desde la pieza o ensamble: **Entornos › Análisis de tensión**. El ejemplo es la base MR-001.
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
-> **Análisis de tensión** es el FEA que viene con Inventor. Sirve para piezas y ensambles con **material lineal** (no plástico) y cargas que no cambian con el tiempo: lo que necesita el 80% de las piezas de máquinas. Aquí aprendes cada opción: crear el estudio, asignar materiales, todas las **restricciones** (fija, pasador, sin fricción), todas las **cargas** (fuerza, presión, rodamiento, momento, gravedad, aceleraciones, remota), **contactos** entre piezas de un ensamble, malla, simulación, **resultados** e **informe**. También el **análisis modal** (frecuencias naturales) y el análisis de vigas para estructuras.
+> **Análisis de tensión** es el FEA que viene con Inventor. Sirve para piezas y ensambles con **material lineal** (no plástico) y cargas que no cambian con el tiempo: que es el caso de muchas piezas de máquinas. Aquí aprendes cada opción: crear el estudio, asignar materiales, todas las **restricciones** (fija, pasador, sin fricción), todas las **cargas** (fuerza, presión, rodamiento, momento, gravedad, aceleraciones, remota), **contactos** entre piezas de un ensamble, malla, simulación, **resultados** e **informe**. También el **análisis modal** (frecuencias naturales) y el análisis de vigas para estructuras.
 
-#### 🌳 Cinta Análisis de tensión: botón por botón
+#### Cinta Análisis de tensión: botón por botón
 
 - **Crear estudio (Create Study)**: define un análisis nuevo. Puede haber varios por pieza.
-  - ↳ **Pestaña Tipo de estudio**: qué se calcula.
-    - ↳ *Análisis estático*: tensiones y deformaciones bajo carga constante.
-    - ↳ *Análisis modal*: frecuencias naturales y formas de vibrar.
-    - ↳ *Simulación de punto único*: un caso con los valores actuales.
-    - ↳ *Dimensiones paramétricas*: varias combinaciones de parámetros (tabla paramétrica).
-    - ↳ *Objetivo de diseño*: mismo análisis con estados distintos.
-    - ↳ *Detectar y eliminar modos de cuerpo rígido*: resuelve aunque falte alguna sujeción (útil para piezas con cargas equilibradas, pero revisa el resultado).
-    - ↳ *Separar tensiones en superficies de contacto*: resultados distintos a cada lado de un contacto.
-    - ↳ *Análisis de movimiento*: usa cargas exportadas de Simulación dinámica.
-  - ↳ **Pestaña Modelo**: excluir cuerpos finos o componentes; estado de modelo a analizar.
-  - ↳ **Pestaña Contacto**: valores para contactos automáticos.
-    - ↳ *Tolerancia*: distancia máxima entre caras para considerarlas en contacto.
-    - ↳ *Tipo*: unido, separación, deslizamiento...
-    - ↳ *Rigidez normal y tangencial*: para contactos de muelle.
+  - **Pestaña Tipo de estudio**: qué se calcula.
+    - *Análisis estático*: tensiones y deformaciones bajo carga constante.
+    - *Análisis modal*: frecuencias naturales y formas de vibrar.
+    - *Simulación de punto único*: un caso con los valores actuales.
+    - *Dimensiones paramétricas*: varias combinaciones de parámetros (tabla paramétrica).
+    - *Objetivo de diseño*: mismo análisis con estados distintos.
+    - *Detectar y eliminar modos de cuerpo rígido*: resuelve aunque falte alguna sujeción (útil para piezas con cargas equilibradas, pero revisa el resultado).
+    - *Separar tensiones en superficies de contacto*: resultados distintos a cada lado de un contacto.
+    - *Análisis de movimiento*: usa cargas exportadas de Simulación dinámica.
+  - **Pestaña Modelo**: excluir cuerpos finos o componentes; estado de modelo a analizar.
+  - **Pestaña Contacto**: valores para contactos automáticos.
+    - *Tolerancia*: distancia máxima entre caras para considerarlas en contacto.
+    - *Tipo*: unido, separación, deslizamiento...
+    - *Rigidez normal y tangencial*: para contactos de muelle.
 - **Materiales (Assign)**: material de análisis de cada componente.
-  - ↳ **Material original**: el de la pieza.
-  - ↳ **Material de sustitución**: otro solo para el análisis (probar aluminio sin cambiar la pieza).
-  - ↳ **Factor de seguridad**: basado en límite elástico o en resistencia última.
+  - **Material original**: el de la pieza.
+  - **Material de sustitución**: otro solo para el análisis (probar aluminio sin cambiar la pieza).
+  - **Factor de seguridad**: basado en límite elástico o en resistencia última.
 - **Restricciones**: sujeciones.
-  - ↳ **Fija (Fixed)**: la cara, arista o vértice no se mueve en ninguna dirección. Opción de usar componentes vectoriales: fijar solo X, Y o Z o imponer un desplazamiento.
-  - ↳ **De pasador (Pin)**: en caras cilíndricas: fija o libera la dirección radial, axial y tangencial (un perno que deja girar).
-  - ↳ **Sin fricción (Frictionless)**: la cara no puede atravesar ni despegar del plano, pero sí deslizar. También sirve como plano de simetría.
+  - **Fija (Fixed)**: la cara, arista o vértice no se mueve en ninguna dirección. Opción de usar componentes vectoriales: fijar solo X, Y o Z o imponer un desplazamiento.
+  - **De pasador (Pin)**: en caras cilíndricas: fija o libera la dirección radial, axial y tangencial (un perno que deja girar).
+  - **Sin fricción (Frictionless)**: la cara no puede atravesar ni despegar del plano, pero sí deslizar. También sirve como plano de simetría.
 - **Cargas**: fuerzas aplicadas.
-  - ↳ **Fuerza**: total en newtons repartida en la cara. Dirección normal, por una arista o por componentes Fx, Fy, Fz.
-  - ↳ **Presión**: MPa perpendicular a la cara (fluidos, apoyo uniforme).
-  - ↳ **Carga de rodamiento**: en caras cilíndricas, reparte la fuerza como la apoya un eje (más en el centro, nada en el lado opuesto).
-  - ↳ **Momento**: par en N·m alrededor de un eje.
-  - ↳ **Gravedad**: peso propio, con dirección.
-  - ↳ **Cargas de cuerpo**: aceleración lineal y velocidad o aceleración angular (piezas girando: fuerza centrífuga).
-  - ↳ **Fuerza remota / momento remoto**: aplicada en un punto fuera de la pieza y transmitida a una cara (el extremo de una palanca que no modelas).
+  - **Fuerza**: total en newtons repartida en la cara. Dirección normal, por una arista o por componentes Fx, Fy, Fz.
+  - **Presión**: MPa perpendicular a la cara (fluidos, apoyo uniforme).
+  - **Carga de rodamiento**: en caras cilíndricas, reparte la fuerza como la apoya un eje (más en el centro, nada en el lado opuesto).
+  - **Momento**: par en N·m alrededor de un eje.
+  - **Gravedad**: peso propio, con dirección.
+  - **Cargas de cuerpo**: aceleración lineal y velocidad o aceleración angular (piezas girando: fuerza centrífuga).
+  - **Fuerza remota / momento remoto**: aplicada en un punto fuera de la pieza y transmitida a una cara (el extremo de una palanca que no modelas).
 - **Contactos**: en ensambles, cómo se tocan las piezas.
-  - ↳ **Automático**: crea contactos unidos entre caras próximas.
-  - ↳ **Manual**: eliges dos caras y el tipo.
-    - ↳ *Unido (Bonded)*: como soldado; no se separan ni deslizan.
-    - ↳ *Separación (Separation)*: pueden separarse pero no atravesarse (análisis no lineal, más lento).
-    - ↳ *Deslizamiento sin separación (Sliding/No Separation)*: deslizan pero no se separan.
-    - ↳ *Separación sin deslizamiento*: se separan pero no deslizan.
-    - ↳ *Ajuste por contracción con o sin deslizamiento (Shrink Fit)*: interferencia entre eje y buje a presión.
-    - ↳ *Muelle (Spring)*: unión elástica con rigidez normal y tangencial.
+  - **Automático**: crea contactos unidos entre caras próximas.
+  - **Manual**: eliges dos caras y el tipo.
+    - *Unido (Bonded)*: como soldado; no se separan ni deslizan.
+    - *Separación (Separation)*: pueden separarse pero no atravesarse (análisis no lineal, más lento).
+    - *Deslizamiento sin separación (Sliding/No Separation)*: deslizan pero no se separan.
+    - *Separación sin deslizamiento*: se separan pero no deslizan.
+    - *Ajuste por contracción con o sin deslizamiento (Shrink Fit)*: interferencia entre eje y buje a presión.
+    - *Muelle (Spring)*: unión elástica con rigidez normal y tangencial.
 - **Preparar**: Simplificar, Buscar cuerpos finos, Superficie media, Desfase.
 - **Malla**: ver módulo 9.
-  - ↳ **Vista de malla**: genera y muestra la malla.
-  - ↳ **Configuración de malla**: tamaño medio, mínimo, factor de modificación, ángulo de giro, malla curva.
-  - ↳ **Control de malla local**: tamaño menor en caras críticas.
-  - ↳ **Configuración de convergencia**: refinamiento automático.
+  - **Vista de malla**: genera y muestra la malla.
+  - **Configuración de malla**: tamaño medio, mínimo, factor de modificación, ángulo de giro, malla curva.
+  - **Control de malla local**: tamaño menor en caras críticas.
+  - **Configuración de convergencia**: refinamiento automático.
 - **Simular (Simulate)**: lanza el cálculo. "Más" muestra advertencias previas (falta material, falta carga).
 - **Resultados**: el árbol se llena tras simular (ver siguiente árbol).
 - **Informe (Report)**: documento HTML, DOCX o MHT.
 - **Animar**: reproduce la deformación.
 - **Configuración de análisis de tensión**: unidades por defecto, solucionador, opciones de gráficos.
 
-#### 🌳 Resultados y herramientas de visualización
+#### Resultados y herramientas de visualización
 
 - **Tensión de Von Mises**: mapa de colores de la tensión equivalente. Rojo = máximo.
 - **Primera tensión principal**: tracción máxima (grietas, materiales frágiles).
@@ -80,15 +80,15 @@ Se entra desde la pieza o ensamble: **Entornos › Análisis de tensión**. El e
 - **Fuerza de reacción y momento**: en cada restricción; deben sumar lo mismo que las cargas.
 - **Frecuencias (modal)**: lista de modos con su frecuencia en Hz.
 - **Herramientas de visualización**: cómo mirar los resultados.
-  - ↳ **Escala de deformación**: real (1:1), ajustada (exagerada para verla) o personalizada.
-  - ↳ **Barra de colores**: mínimo y máximo manuales para comparar estudios o resaltar zonas sobre un umbral.
-  - ↳ **Suavizado / contorno**: degradado o bandas.
-  - ↳ **Mostrar máximo / mínimo**: marca el punto exacto.
-  - ↳ **Sonda (Probe)**: lee el valor en puntos que eliges (para medir lejos de una singularidad).
-  - ↳ **Sección / Cortar**: ver el interior.
-  - ↳ **Mostrar malla, cargas, restricciones**: superponer.
-  - ↳ **Comparar**: dos resultados lado a lado.
-  - ↳ **Convergencia**: gráfico del resultado frente a los refinamientos de malla.
+  - **Escala de deformación**: real (1:1), ajustada (exagerada para verla) o personalizada.
+  - **Barra de colores**: mínimo y máximo manuales para comparar estudios o resaltar zonas sobre un umbral.
+  - **Suavizado / contorno**: degradado o bandas.
+  - **Mostrar máximo / mínimo**: marca el punto exacto.
+  - **Sonda (Probe)**: lee el valor en puntos que eliges (para medir lejos de una singularidad).
+  - **Sección / Cortar**: ver el interior.
+  - **Mostrar malla, cargas, restricciones**: superponer.
+  - **Comparar**: dos resultados lado a lado.
+  - **Convergencia**: gráfico del resultado frente a los refinamientos de malla.
 
 1. **Crear estudio**: tipo **Análisis estático** (o Análisis modal), simulación de un punto o paramétrica; pestaña Contacto (tolerancia y tipo por defecto en ensambles); Modelo (excluir cuerpos finos o usar estado de modelo FEA).
 2. **Asignar** material si el de la pieza no tiene propiedades de resistencia.
@@ -216,7 +216,7 @@ Se entra desde la pieza o ensamble: **Entornos › Análisis de tensión**. El e
 > [!TIP]
 > **Por qué la receta usa Pasador + Sin fricción y no Fija**
 >
-> Fija hace infinitamente rígida la cara. El borde de la cara fijada siempre muestra una tensión alta que no existe en la realidad (singularidad de restricción). Con apoyos realistas el máximo aparece donde de verdad está: en el empalme del alojamiento.
+> Fija hace infinitamente rígida la cara. El borde de la cara fijada siempre muestra una tensión alta que no existe en la realidad (singularidad de restricción). Con apoyos realistas el máximo aparece donde realmente está: en el empalme del alojamiento.
 
 <a id="t-modal"></a>
 
@@ -231,7 +231,7 @@ Se entra desde la pieza o ensamble: **Entornos › Análisis de tensión**. El e
 
 ## Análisis de estructura (vigas) para el bastidor
 
-#### 🌳 Análisis de estructura: opciones
+#### Análisis de estructura: opciones
 
 - **Crear simulación**: estático o modal.
 - **Restricciones**: fija, pasador, flotante (deslizante) en nudos o a lo largo de vigas.
@@ -239,10 +239,10 @@ Se entra desde la pieza o ensamble: **Entornos › Análisis de tensión**. El e
 - **Conexiones**: rígidas por defecto; liberaciones para simular uniones articuladas.
 - **Propiedades de vigas**: sección y material desde el Centro de contenido; se pueden editar.
 - **Resultados**: diagramas por viga.
-  - ↳ **Desplazamiento**: deformada.
-  - ↳ **Fuerzas internas**: axil Fx, cortantes Fy/Fz.
-  - ↳ **Momentos**: flector My/Mz y torsor Mx.
-  - ↳ **Tensiones normales, de corte y de torsión**: por viga.
+  - **Desplazamiento**: deformada.
+  - **Fuerzas internas**: axil Fx, cortantes Fy/Fz.
+  - **Momentos**: flector My/Mz y torsor Mx.
+  - **Tensiones normales, de corte y de torsión**: por viga.
 - **Diagrama de viga**: gráfico a lo largo de cada miembro.
 - **Informe**: igual que en tensión.
 
@@ -250,4 +250,4 @@ Se entra desde la pieza o ensamble: **Entornos › Análisis de tensión**. El e
 
 ---
 
-[← 7. Fundamentos y preparación de la geometría para FEA](08_fea-fund.md) · [🏠 Índice](../README.md) · [9. Mallado avanzado y validación numérica →](10_malla.md)
+Anterior: [7. Fundamentos y preparación de la geometría para FEA](08_fea-fund.md) | [Índice](../README.md) | Siguiente: [9. Mallado avanzado y validación numérica](10_malla.md)

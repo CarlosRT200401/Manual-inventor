@@ -1,4 +1,4 @@
-[← Ruta de aprendizaje: de novato a maestro](00_ruta.md) · [🏠 Índice](../README.md) · [1. Modelado de piezas de nivel avanzado →](02_piezas.md)
+Anterior: [Ruta de aprendizaje](00_ruta.md) | [Índice](../README.md) | Siguiente: [1. Modelado de piezas de nivel avanzado](02_piezas.md)
 
 <a id="preparacion"></a>
 
@@ -6,10 +6,10 @@
 
 **En este módulo:** [La ventana de Inventor, zona por zona](#p-interfaz) · [Proyecto modelo y lista de archivos](#p-proyecto) · [Archivo de proyecto (.ipj)](#p-ipj) · [Opciones de aplicación, opciones del documento y unidades](#p-opciones) · [Plantillas y estilos corporativos (.ipt, .iam, .idw/.dwg)](#p-plantillas)
 
-Tres decisiones evitan el 80% de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.
+Tres decisiones evitan la mayoría de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > Antes de modelar hay que saber **moverse por la pantalla** y dejar el programa bien configurado. En este módulo aprendes qué es cada zona de la ventana, cómo girar, desplazar y ampliar la vista con el ratón, qué tipos de archivo usa Inventor y para qué sirve cada uno, cómo crear un **proyecto** (la carpeta donde Inventor busca tus archivos), cómo poner las unidades en milímetros y la norma ISO, y cómo guardar todo eso en **plantillas** para no repetirlo nunca más.
 >
@@ -19,56 +19,56 @@ Tres decisiones evitan el 80% de los problemas posteriores: dónde viven los arc
 
 ## La ventana de Inventor, zona por zona
 
-#### 🌳 Zonas de la pantalla
+#### Zonas de la pantalla
 
 - **Pantalla Inicio (Home)**: aparece al abrir Inventor o al cerrar todos los archivos. Desde aquí empiezas cualquier trabajo.
-  - ↳ **Nuevo**: crea un archivo eligiendo una plantilla: Pieza, Ensamble, Dibujo o Presentación.
-  - ↳ **Abrir**: abre un archivo existente del disco o del proyecto.
-  - ↳ **Proyectos**: muestra y cambia el proyecto activo (la carpeta de trabajo, ver más abajo).
-  - ↳ **Recientes**: miniaturas de los últimos archivos; con la chincheta los dejas fijos.
+  - **Nuevo**: crea un archivo eligiendo una plantilla: Pieza, Ensamble, Dibujo o Presentación.
+  - **Abrir**: abre un archivo existente del disco o del proyecto.
+  - **Proyectos**: muestra y cambia el proyecto activo (la carpeta de trabajo, ver más abajo).
+  - **Recientes**: miniaturas de los últimos archivos; con la chincheta los dejas fijos.
 - **Barra de acceso rápido (Quick Access)**: fila de iconos pequeños arriba a la izquierda, siempre visible.
-  - ↳ **Nuevo, Abrir, Guardar**: atajos de archivo. Guardar es Ctrl+S.
-  - ↳ **Deshacer / Rehacer**: Ctrl+Z / Ctrl+Y. El número de pasos se fija en Opciones de la aplicación.
-  - ↳ **Material**: lista desplegable para asignar el material de la pieza (cambia la masa).
-  - ↳ **Aspecto**: color o textura visual. No cambia la masa.
-  - ↳ **Parámetros (fx)**: abre la tabla de parámetros del archivo.
-  - ↳ **Actualizar**: recalcula el modelo tras un cambio (el rayo se pone amarillo cuando hace falta).
+  - **Nuevo, Abrir, Guardar**: atajos de archivo. Guardar es Ctrl+S.
+  - **Deshacer / Rehacer**: Ctrl+Z / Ctrl+Y. El número de pasos se fija en Opciones de la aplicación.
+  - **Material**: lista desplegable para asignar el material de la pieza (cambia la masa).
+  - **Aspecto**: color o textura visual. No cambia la masa.
+  - **Parámetros (fx)**: abre la tabla de parámetros del archivo.
+  - **Actualizar**: recalcula el modelo tras un cambio (el rayo se pone amarillo cuando hace falta).
 - **Cinta de opciones (Ribbon)**: la franja grande de botones arriba. Cambia según lo que estés haciendo.
-  - ↳ **Pestañas**: cada pestaña agrupa un tipo de trabajo.
-    - ↳ *Modelo 3D*: crear y modificar sólidos (extrusión, revolución, agujero, empalme...).
-    - ↳ *Boceto*: aparece al editar un boceto: líneas, círculos, cotas, restricciones.
-    - ↳ *Inspeccionar*: medir, analizar curvatura, cebra, ángulo de salida, interferencias.
-    - ↳ *Herramientas*: opciones de la aplicación, del documento, materiales, complementos.
-    - ↳ *Administrar*: parámetros, estilos, iLogic, derivar, crear componentes, insertar objetos.
-    - ↳ *Vista*: estilo visual (sombreado, alámbrico), sombras, ventanas, visibilidad de objetos.
-    - ↳ *Entornos*: entra en módulos especiales: análisis de tensión, simulación dinámica, estructuras, impresión 3D.
-    - ↳ *Primeros pasos*: tutoriales y novedades de la versión.
-  - ↳ **Paneles**: grupos de botones dentro de cada pestaña (Crear, Modificar, Patrón, Trabajo...).
-    - ↳ *Flecha del panel*: despliega comandos ocultos del panel.
-    - ↳ *Botón con flecha*: un comando con variantes (por ejemplo Patrón > Rectangular / Circular).
+  - **Pestañas**: cada pestaña agrupa un tipo de trabajo.
+    - *Modelo 3D*: crear y modificar sólidos (extrusión, revolución, agujero, empalme...).
+    - *Boceto*: aparece al editar un boceto: líneas, círculos, cotas, restricciones.
+    - *Inspeccionar*: medir, analizar curvatura, cebra, ángulo de salida, interferencias.
+    - *Herramientas*: opciones de la aplicación, del documento, materiales, complementos.
+    - *Administrar*: parámetros, estilos, iLogic, derivar, crear componentes, insertar objetos.
+    - *Vista*: estilo visual (sombreado, alámbrico), sombras, ventanas, visibilidad de objetos.
+    - *Entornos*: entra en módulos especiales: análisis de tensión, simulación dinámica, estructuras, impresión 3D.
+    - *Primeros pasos*: tutoriales y novedades de la versión.
+  - **Paneles**: grupos de botones dentro de cada pestaña (Crear, Modificar, Patrón, Trabajo...).
+    - *Flecha del panel*: despliega comandos ocultos del panel.
+    - *Botón con flecha*: un comando con variantes (por ejemplo Patrón > Rectangular / Circular).
 - **Navegador (Browser)**: el árbol a la izquierda. Es la historia del modelo: cada operación en el orden en que se creó.
-  - ↳ **Estados del modelo**: variantes de la misma pieza (ver módulo 1).
-  - ↳ **Vista**: vistas guardadas de cámara y visibilidad.
-  - ↳ **Origen**: planos XY, XZ, YZ, ejes X, Y, Z y punto central. Base de todo el modelo.
-  - ↳ **Operaciones**: cada extrusión, agujero, etc. Doble clic para editarla; clic derecho para más opciones.
-  - ↳ **Marca de fin de pieza (End of Part)**: arrástrala hacia arriba para "retroceder en el tiempo" y añadir algo antes.
-  - ↳ **Buscar**: la lupa arriba del navegador filtra por nombre en modelos grandes.
+  - **Estados del modelo**: variantes de la misma pieza (ver módulo 1).
+  - **Vista**: vistas guardadas de cámara y visibilidad.
+  - **Origen**: planos XY, XZ, YZ, ejes X, Y, Z y punto central. Base de todo el modelo.
+  - **Operaciones**: cada extrusión, agujero, etc. Doble clic para editarla; clic derecho para más opciones.
+  - **Marca de fin de pieza (End of Part)**: arrástrala hacia arriba para "retroceder en el tiempo" y añadir algo antes.
+  - **Buscar**: la lupa arriba del navegador filtra por nombre en modelos grandes.
 - **Área gráfica**: donde ves y seleccionas el modelo. Clic selecciona, Ctrl+clic suma o quita de la selección, arrastrar de izquierda a derecha selecciona lo que queda dentro.
 - **ViewCube**: el cubo arriba a la derecha.
-  - ↳ **Clic en una cara**: vista frontal, superior, etc.
-  - ↳ **Clic en arista o esquina**: vistas inclinadas e isométrica.
-  - ↳ **Casa**: vuelve a la vista inicial (F6).
-  - ↳ **Clic derecho**: fijar la vista actual como frontal o como inicial.
+  - **Clic en una cara**: vista frontal, superior, etc.
+  - **Clic en arista o esquina**: vistas inclinadas e isométrica.
+  - **Casa**: vuelve a la vista inicial (F6).
+  - **Clic derecho**: fijar la vista actual como frontal o como inicial.
 - **Barra de navegación**: la columna de iconos al lado derecho.
-  - ↳ **Desplazar (Pan)**: mueve la vista (F2).
-  - ↳ **Zoom**: amplía (F3); Zoom todo ajusta el modelo a la pantalla.
-  - ↳ **Órbita libre**: gira la vista (F4).
-  - ↳ **Mirar a (Look At)**: pone la cara o boceto seleccionado de frente a ti. Muy usado al bocetar.
+  - **Desplazar (Pan)**: mueve la vista (F2).
+  - **Zoom**: amplía (F3); Zoom todo ajusta el modelo a la pantalla.
+  - **Órbita libre**: gira la vista (F4).
+  - **Mirar a (Look At)**: pone la cara o boceto seleccionado de frente a ti. Muy usado al bocetar.
 - **Barra de estado**: abajo. Muestra instrucciones del comando activo ("Seleccione una cara") y en bocetos cuántas cotas faltan.
 - **Menú marcador (Marking Menu)**: clic derecho en el área gráfica: un círculo de comandos frecuentes alrededor del cursor y una lista debajo. Aceptar, Cancelar y Repetir último comando están ahí.
 - **Mini barra y manipuladores**: al usar un comando aparecen flechas para arrastrar y un cuadrito con el valor: puedes escribir la medida sin ir al panel.
 
-#### 🌳 Ratón y teclas para moverte
+#### Ratón y teclas para moverte
 
 - **Rueda del ratón**: girarla amplía o reduce (zoom) hacia el cursor.
 - **Pulsar la rueda y arrastrar**: desplaza la vista (pan).
@@ -81,7 +81,7 @@ Tres decisiones evitan el 80% de los problemas posteriores: dónde viven los arc
 - **Intro / Enter**: acepta. Barra espaciadora: repite el último comando en muchos casos.
 - **Atajos de comandos**: tecla de una letra en el área gráfica: S boceto 2D, D cota, E extrusión, R revolución, H agujero, L línea, P colocar (ensamble), C restringir (ensamble), J unión (ensamble). Se cambian en Herramientas > Personalizar > Teclado.
 
-#### 🌳 Tipos de archivo
+#### Tipos de archivo
 
 - **.ipt (pieza)**: un solo componente: la base, el eje, una chapa. Puede tener varios cuerpos sólidos dentro.
 - **.iam (ensamble)**: une piezas y subensambles con uniones o restricciones. No contiene geometría propia: apunta a los .ipt (por eso, si mueves los .ipt fuera del proyecto, el ensamble no los encuentra).
@@ -123,33 +123,33 @@ Todo el manual se apoya en un único producto: un **soporte de reductor**. Los a
 > [!TIP]
 > **Convención de nombres usada**
 >
-> Códigos `MR-xxx` como número de pieza, operaciones con nombre que explica su función (`Ext_Placa`, `Corte_Eje`, `Patron_Agujeros`) y parámetros cortos sin chocar con unidades. Renombrar operaciones es gratis y vale oro cuando el modelo falla seis meses después.
+> Códigos `MR-xxx` como número de pieza, operaciones con nombre que explica su función (`Ext_Placa`, `Corte_Eje`, `Patron_Agujeros`) y parámetros cortos sin chocar con unidades. Renombrar operaciones cuesta poco y ayuda mucho cuando hay que revisar el modelo meses después.
 
 <a id="p-ipj"></a>
 
 ## Archivo de proyecto (.ipj)
 
-#### 🌳 Cuadro Proyectos: qué hace cada campo
+#### Cuadro Proyectos: qué hace cada campo
 
 - **Lista de proyectos (arriba)**: todos los .ipj que Inventor conoce. El activo lleva un check. Doble clic para activar (con todo cerrado).
 - **Nuevo**: asistente para crear un proyecto.
-  - ↳ **Nuevo proyecto de usuario único**: para trabajar solo y sin servidor. El caso más común.
-  - ↳ **Nuevo proyecto de Vault**: si tu empresa usa Autodesk Vault (control de versiones).
+  - **Nuevo proyecto de usuario único**: para trabajar solo y sin servidor. El caso más común.
+  - **Nuevo proyecto de Vault**: si tu empresa usa Autodesk Vault (control de versiones).
 - **Examinar**: añade a la lista un .ipj que ya existe.
 - **Detalles del proyecto (abajo)**: lo que contiene el proyecto activo.
-  - ↳ **Tipo de proyecto**: usuario único o Vault.
-  - ↳ **Ubicación**: carpeta donde vive el .ipj.
-  - ↳ **Espacio de trabajo (Workspace)**: carpeta raíz donde guardas tus archivos. Todo lo que esté aquí dentro se encuentra solo.
-  - ↳ **Rutas de búsqueda locales**: carpetas extra donde buscar (evítalas si puedes; mejor todo bajo el espacio de trabajo).
-  - ↳ **Bibliotecas**: carpetas de solo lectura con piezas que no se modifican (normalizados, proveedores).
-  - ↳ **Carpetas**: ubicaciones especiales.
-    - ↳ *Plantillas*: dónde están los archivos de Archivo > Nuevo. Apúntala a una carpeta común para toda la empresa.
-    - ↳ *Estilos de diseño*: biblioteca de estilos de dibujo, materiales y aspectos.
-    - ↳ *Archivos del Centro de contenido*: dónde se guardan los tornillos, tuercas y perfiles que insertes.
-  - ↳ **Opciones**: comportamiento.
-    - ↳ *Usar nombres de archivo únicos*: Sí recomendado: Inventor avisa si dos archivos se llaman igual en carpetas distintas.
-    - ↳ *Versiones antiguas para conservar*: cuántas copias guarda en la carpeta OldVersions al guardar.
-    - ↳ *Nombre / Nombre abreviado*: cómo aparece en las listas.
+  - **Tipo de proyecto**: usuario único o Vault.
+  - **Ubicación**: carpeta donde vive el .ipj.
+  - **Espacio de trabajo (Workspace)**: carpeta raíz donde guardas tus archivos. Todo lo que esté aquí dentro se encuentra solo.
+  - **Rutas de búsqueda locales**: carpetas extra donde buscar (evítalas si puedes; mejor todo bajo el espacio de trabajo).
+  - **Bibliotecas**: carpetas de solo lectura con piezas que no se modifican (normalizados, proveedores).
+  - **Carpetas**: ubicaciones especiales.
+    - *Plantillas*: dónde están los archivos de Archivo > Nuevo. Apúntala a una carpeta común para toda la empresa.
+    - *Estilos de diseño*: biblioteca de estilos de dibujo, materiales y aspectos.
+    - *Archivos del Centro de contenido*: dónde se guardan los tornillos, tuercas y perfiles que insertes.
+  - **Opciones**: comportamiento.
+    - *Usar nombres de archivo únicos*: Sí recomendado: Inventor avisa si dos archivos se llaman igual en carpetas distintas.
+    - *Versiones antiguas para conservar*: cuántas copias guarda en la carpeta OldVersions al guardar.
+    - *Nombre / Nombre abreviado*: cómo aparece en las listas.
 
 El proyecto le dice a Inventor **dónde buscar** archivos, bibliotecas y el Centro de contenido. Si un ensamble abre con piezas "no encontradas", casi siempre es el proyecto.
 
@@ -165,7 +165,7 @@ El proyecto le dice a Inventor **dónde buscar** archivos, bibliotecas y el Cent
 *Diálogo Proyectos: arriba la lista de proyectos, abajo las rutas del activo. Las carpetas de plantillas y estilos se pueden apuntar a un servidor común para toda la empresa.*
 
 > [!TIP]
-> **Regla de oro**
+> **Recomendación**
 >
 > Un proyecto por cliente o por producto, todas las rutas relativas dentro de la carpeta raíz y las bibliotecas fuera. Así puedes mover o zipear la carpeta completa sin romper vínculos.
 
@@ -173,40 +173,40 @@ El proyecto le dice a Inventor **dónde buscar** archivos, bibliotecas y el Cent
 
 ## Opciones de aplicación, opciones del documento y unidades
 
-#### 🌳 Opciones de la aplicación (Herramientas > Opciones de la aplicación)
+#### Opciones de la aplicación (Herramientas > Opciones de la aplicación)
 
 - **General**: comportamiento global.
-  - ↳ **Mostrar comandos de la cinta**: texto o solo iconos.
-  - ↳ **Deshacer**: tamaño del archivo temporal de deshacer (súbelo si trabajas con ensambles grandes).
-  - ↳ **Selección**: prioridad de selección y sensibilidad de la ventana de selección.
+  - **Mostrar comandos de la cinta**: texto o solo iconos.
+  - **Deshacer**: tamaño del archivo temporal de deshacer (súbelo si trabajas con ensambles grandes).
+  - **Selección**: prioridad de selección y sensibilidad de la ventana de selección.
 - **Archivos**: rutas por defecto.
-  - ↳ **Plantillas por defecto**: unidad (mm o pulgadas) y norma de dibujo para Archivo > Nuevo.
-  - ↳ **Ubicación del Centro de contenido**: carpeta local o de escritorio.
+  - **Plantillas por defecto**: unidad (mm o pulgadas) y norma de dibujo para Archivo > Nuevo.
+  - **Ubicación del Centro de contenido**: carpeta local o de escritorio.
 - **Colores**: tema claro u oscuro y fondo del área gráfica.
 - **Visualización**: calidad de gráficos, sombreado, transparencia de componentes inactivos.
 - **Hardware**: modo gráfico (Calidad, Rendimiento, Conservador). Cambia a Conservador si ves fallos de pantalla.
 - **Pieza**: qué pasa al crear una pieza nueva.
-  - ↳ **Boceto en pieza nueva**: crear boceto automático en el plano XY, XZ, YZ o ninguno.
+  - **Boceto en pieza nueva**: crear boceto automático en el plano XY, XZ, YZ o ninguno.
 - **Ensamble**: rendimiento.
-  - ↳ **Modo Express**: abre ensambles grandes cargando solo los gráficos.
-  - ↳ **Actualización diferida**: no recalcula hasta que pulses Actualizar.
+  - **Modo Express**: abre ensambles grandes cargando solo los gráficos.
+  - **Actualización diferida**: no recalcula hasta que pulses Actualizar.
 - **Boceto**: comportamiento del boceto.
-  - ↳ **Restricciones automáticas**: Inventor añade coincidencias, horizontales, etc. mientras dibujas.
-  - ↳ **Ver plano de boceto (Mirar a)**: gira la cámara de frente al empezar un boceto.
-  - ↳ **Proyectar aristas de objetos**: proyecta automáticamente el contorno de la cara elegida.
-  - ↳ **Cotas automáticas**: pone cotas al dibujar. Útil para no olvidar ninguna.
+  - **Restricciones automáticas**: Inventor añade coincidencias, horizontales, etc. mientras dibujas.
+  - **Ver plano de boceto (Mirar a)**: gira la cámara de frente al empezar un boceto.
+  - **Proyectar aristas de objetos**: proyecta automáticamente el contorno de la cara elegida.
+  - **Cotas automáticas**: pone cotas al dibujar. Útil para no olvidar ninguna.
 - **Dibujo**: comportamiento en planos (recuperar cotas al colocar vistas, estilo de líneas).
 - **Centro de contenido, iFeature, Notebook, Prompts**: avisos y rutas de módulos específicos.
 - **Exportar / Importar**: guardar todas estas opciones a un archivo XML para copiarlas a otro PC.
 
-#### 🌳 Configuración del documento (Herramientas > Configuración del documento)
+#### Configuración del documento (Herramientas > Configuración del documento)
 
 - **Unidades**: se guardan en cada archivo.
-  - ↳ **Longitud**: milímetro para trabajo en sistema internacional.
-  - ↳ **Ángulo**: grados.
-  - ↳ **Masa**: kilogramo.
-  - ↳ **Precisión lineal / angular**: decimales mostrados (no cambia la geometría, solo cómo se ve).
-  - ↳ **Visualización de cotas de modelo**: valor, nombre, expresión o tolerancia.
+  - **Longitud**: milímetro para trabajo en sistema internacional.
+  - **Ángulo**: grados.
+  - **Masa**: kilogramo.
+  - **Precisión lineal / angular**: decimales mostrados (no cambia la geometría, solo cómo se ve).
+  - **Visualización de cotas de modelo**: valor, nombre, expresión o tolerancia.
 - **Boceto**: rejilla, separación, grosor de línea.
 - **Modelado**: tolerancia 3D, iMates compactos, nombres de operación.
 - **Lista de materiales**: estructura por defecto del componente.
@@ -244,4 +244,4 @@ El proyecto le dice a Inventor **dónde buscar** archivos, bibliotecas y el Cent
 
 ---
 
-[← Ruta de aprendizaje: de novato a maestro](00_ruta.md) · [🏠 Índice](../README.md) · [1. Modelado de piezas de nivel avanzado →](02_piezas.md)
+Anterior: [Ruta de aprendizaje](00_ruta.md) | [Índice](../README.md) | Siguiente: [1. Modelado de piezas de nivel avanzado](02_piezas.md)

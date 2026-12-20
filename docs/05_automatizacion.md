@@ -1,4 +1,4 @@
-[← 3. Ensambles complejos y rendimiento](04_ensambles.md) · [🏠 Índice](../README.md) · [5. Documentación técnica 2D y manufactura →](06_dibujo.md)
+Anterior: [3. Ensambles complejos y rendimiento](04_ensambles.md) | [Índice](../README.md) | Siguiente: [5. Documentación técnica 2D y manufactura](06_dibujo.md)
 
 <a id="automatizacion"></a>
 
@@ -7,7 +7,7 @@
 **En este módulo:** [iLogic: reglas, navegador y activadores `probado`](#i-ilogic) · [Configuradores de producto y automatización de iProperties](#i-config) · [Exportación automática de PDF, DXF y STEP `probado`](#i-export) · [Gestión y personalización del Centro de contenido](#i-cc)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > **Automatizar** es enseñarle a Inventor a tomar decisiones de diseño por ti. Con **iLogic** escribes reglas sencillas (si el eje mide más de 150 mm, el asiento mide 70) que se ejecutan solas al cambiar un parámetro o al guardar; creas **formularios** con botones y listas para que cualquiera configure un producto sin tocar el modelo; exportas PDF, DXF y STEP de forma automática; y rellenas iProperties sin escribir a mano. Con **iPart** e **iAssembly** creas familias de piezas desde una tabla, y personalizas el **Centro de contenido** con tus propias piezas de catálogo.
 >
@@ -17,36 +17,36 @@
 
 ## iLogic: reglas, navegador y activadores `probado`
 
-#### 🌳 iLogic: todas las herramientas (pestaña Administrar > iLogic)
+#### iLogic: todas las herramientas (pestaña Administrar > iLogic)
 
 - **Añadir regla**: crea una regla dentro del archivo actual y abre el editor.
 - **Editor de reglas**: donde se escribe el código (lenguaje VB.NET simplificado).
-  - ↳ **Árbol de parámetros (Modelo)**: doble clic en un parámetro y se escribe su nombre en el código.
-  - ↳ **Fragmentos de código (Snippets)**: ejemplos listos por categoría.
-    - ↳ *Parámetros*: leer y cambiar valores.
-    - ↳ *Operaciones*: `Feature.IsActive("Agujero1") = False` suprime una operación.
-    - ↳ *Componentes*: activar, sustituir o suprimir piezas de un ensamble.
-    - ↳ *iProperties*: `iProperties.Value("Project", "Part Number")`.
-    - ↳ *Mensajes*: `MessageBox.Show`, `InputBox`, `InputListBox`.
-    - ↳ *Documento / Exportar*: guardar como PDF, DXF, STEP.
-    - ↳ *Excel*: leer y escribir celdas de libros externos (GoExcel).
-    - ↳ *Matemáticas y medición*: distancias, áreas, masa.
-  - ↳ **Opciones**: suprimir la regla, no ejecutar automáticamente, regla rápida.
-  - ↳ **Guardar y ejecutar**: prueba la regla.
+  - **Árbol de parámetros (Modelo)**: doble clic en un parámetro y se escribe su nombre en el código.
+  - **Fragmentos de código (Snippets)**: ejemplos listos por categoría.
+    - *Parámetros*: leer y cambiar valores.
+    - *Operaciones*: `Feature.IsActive("Agujero1") = False` suprime una operación.
+    - *Componentes*: activar, sustituir o suprimir piezas de un ensamble.
+    - *iProperties*: `iProperties.Value("Project", "Part Number")`.
+    - *Mensajes*: `MessageBox.Show`, `InputBox`, `InputListBox`.
+    - *Documento / Exportar*: guardar como PDF, DXF, STEP.
+    - *Excel*: leer y escribir celdas de libros externos (GoExcel).
+    - *Matemáticas y medición*: distancias, áreas, masa.
+  - **Opciones**: suprimir la regla, no ejecutar automáticamente, regla rápida.
+  - **Guardar y ejecutar**: prueba la regla.
 - **Navegador de iLogic**: panel con pestañas.
-  - ↳ **Reglas**: reglas internas del archivo.
-  - ↳ **Formularios**: formularios del archivo.
-  - ↳ **Reglas externas**: reglas guardadas como .iLogicVb en una carpeta común; sirven para todos los archivos (exportadores de empresa).
-  - ↳ **Formularios globales**: formularios no ligados a un archivo.
+  - **Reglas**: reglas internas del archivo.
+  - **Formularios**: formularios del archivo.
+  - **Reglas externas**: reglas guardadas como .iLogicVb en una carpeta común; sirven para todos los archivos (exportadores de empresa).
+  - **Formularios globales**: formularios no ligados a un archivo.
 - **Activadores de eventos (Event Triggers)**: qué evento ejecuta cada regla.
-  - ↳ **Al abrir / antes de guardar / después de guardar / al cerrar documento.**
-  - ↳ **Cambio de parámetro de usuario**: la más usada para configuradores.
-  - ↳ **Cambio de iProperty, de geometría, de material.**
-  - ↳ **Nuevo documento**: útil en plantillas.
+  - **Al abrir / antes de guardar / después de guardar / al cerrar documento.**
+  - **Cambio de parámetro de usuario**: la más usada para configuradores.
+  - **Cambio de iProperty, de geometría, de material.**
+  - **Nuevo documento**: útil en plantillas.
 - **Diseñador de formularios**: arrastra parámetros, reglas e iProperties a una ventana.
-  - ↳ **Controles**: cuadro de texto, lista desplegable (parámetros multivalor), casilla, botón de regla, imagen, deslizador.
-  - ↳ **Grupos y pestañas**: organización visual.
-  - ↳ **Comportamiento**: ventana modal o no, ejecutar reglas al cambiar.
+  - **Controles**: cuadro de texto, lista desplegable (parámetros multivalor), casilla, botón de regla, imagen, deslizador.
+  - **Grupos y pestañas**: organización visual.
+  - **Comportamiento**: ventana modal o no, ejecutar reglas al cambiar.
 - **iTrigger**: botón que ejecuta todas las reglas del archivo.
 - **Opciones de iLogic**: carpetas de reglas externas, nivel de seguridad, DLL adicionales.
 - **Programador de tareas (Task Scheduler)**: aplicación aparte para ejecutar tareas por lotes: migrar archivos, imprimir, exportar, actualizar cientos de archivos de noche.
@@ -93,16 +93,16 @@ Resultado comprobado: Descripción = `EJE Ø35 x 180 mm`, L_asiento = 70 mm.
 
 ## Configuradores de producto y automatización de iProperties
 
-#### 🌳 iPart e iAssembly (familias desde tabla)
+#### iPart e iAssembly (familias desde tabla)
 
 - **Crear iPart**: Administrar > Crear iPart: la pieza se convierte en una familia con tabla.
-  - ↳ **Pestañas**: qué varía.
-    - ↳ *Parámetros*: cada columna una medida.
-    - ↳ *Propiedades*: número de pieza y descripción por fila.
-    - ↳ *Suprimir*: operaciones presentes o no.
-    - ↳ *iMates, operaciones de trabajo, roscas*: también variables.
-  - ↳ **Clave**: columnas que se eligen al colocar (por ejemplo diámetro y largo).
-  - ↳ **Filas**: cada fila es un miembro de la familia y genera su propio archivo al usarse.
+  - **Pestañas**: qué varía.
+    - *Parámetros*: cada columna una medida.
+    - *Propiedades*: número de pieza y descripción por fila.
+    - *Suprimir*: operaciones presentes o no.
+    - *iMates, operaciones de trabajo, roscas*: también variables.
+  - **Clave**: columnas que se eligen al colocar (por ejemplo diámetro y largo).
+  - **Filas**: cada fila es un miembro de la familia y genera su propio archivo al usarse.
 - **iAssembly**: lo mismo para ensambles: qué componentes, qué tamaños y qué miembros de iPart usa cada fila.
 - **Colocar iPart**: al colocar en ensamble, eliges la fila por sus claves.
 - **Diferencia con estados de modelo**: los estados viven en un solo archivo y se eligen como variante; la iPart genera un archivo por miembro (mejor para publicar en el Centro de contenido).
@@ -166,4 +166,4 @@ Para opciones finas (color, resolución, protocolo STEP AP242) usa el traductor 
 
 ---
 
-[← 3. Ensambles complejos y rendimiento](04_ensambles.md) · [🏠 Índice](../README.md) · [5. Documentación técnica 2D y manufactura →](06_dibujo.md)
+Anterior: [3. Ensambles complejos y rendimiento](04_ensambles.md) | [Índice](../README.md) | Siguiente: [5. Documentación técnica 2D y manufactura](06_dibujo.md)

@@ -114,9 +114,9 @@ def tree_md(ul, here, depth=0):
         mark = ['**', '**', '*'][min(depth, 2)]
         line = f'{"  " * depth}- {mark}{name}{mark}' + (f': {desc}' if desc else '')
         if depth == 1:
-            line = f'{"  " * depth}- ↳ {mark}{name}{mark}' + (f': {desc}' if desc else '')
+            line = f'{"  " * depth}- {mark}{name}{mark}' + (f': {desc}' if desc else '')
         elif depth >= 2:
-            line = f'{"  " * depth}- ↳ {mark}{name}{mark}' + (f': {desc}' if desc else '')
+            line = f'{"  " * depth}- {mark}{name}{mark}' + (f': {desc}' if desc else '')
         out.append(line)
         sub = next((x for x in li.kids if isinstance(x, Node) and x.tag == 'ul'), None)
         if sub:
@@ -220,12 +220,12 @@ def block(n, here):
         if 'tbox' in c:
             h = next(n.find_all('h4'), None)
             ul = next(n.find_all('ul', 'tree'), None)
-            out = ['', f'#### 🌳 {clean(inline(h, here))}' if h else '', '']
+            out = ['', f'#### {clean(inline(h, here))}' if h else '', '']
             if ul:
                 out += tree_md(ul, here)
             return out + ['']
         if 'legend' in c:
-            return ['', '**Opción / comando** → ↳ **parámetro** → ↳ *subparámetro*', '']
+            return ['', 'Niveles: **opción o comando**, **parámetro** (primera sangría) y *subparámetro* (segunda sangría).', '']
         if 'lvl' in c:
             out = ['', '| Nivel | Qué logras | Temas | Ejercicio |', '|---|---|---|---|']
             for d in [k for k in n.kids if isinstance(k, Node) and k.tag == 'div']:
@@ -284,12 +284,12 @@ def main():
     for i, (sid, fname, title, s) in enumerate(files):
         prev = files[i - 1] if i > 0 else None
         nxt = files[i + 1] if i + 1 < len(files) else None
-        navl = ['[🏠 Índice](../README.md)']
+        navl = ['[Índice](../README.md)']
         if prev:
-            navl.insert(0, f'[← {prev[2]}]({prev[1]})')
+            navl.insert(0, f'Anterior: [{prev[2]}]({prev[1]})')
         if nxt:
-            navl.append(f'[{nxt[2]} →]({nxt[1]})')
-        nav = ' · '.join(navl)
+            navl.append(f'Siguiente: [{nxt[2]}]({nxt[1]})')
+        nav = ' | '.join(navl)
         body = squeeze(block(s, fname))
         # índice del módulo
         h3 = [(n.attrs['id'], clean(inline(n, fname))) for n in s.find_all('h3') if 'id' in n.attrs]
@@ -310,9 +310,9 @@ def main():
     kp = [(clean(k.find_all('b').__next__().text()), clean(k.find_all('span').__next__().text()))
           for k in next(hero.find_all('div', 'kpis')).kids if isinstance(k, Node)]
     R = [f'# {h1}', '', f'<p align="center"><img src="img/06_02_ensamble_restringido.jpg" width="820" alt="Ensamble del proyecto modelo"></p>', '',
-         desc, '', ' · '.join(f'**{a}** {b}' for a, b in kp), '',
-         '> [!TIP]', '> **¿Prefieres la versión web?** Descarga el repositorio y abre `index.html`, o actívala con GitHub Pages (Settings › Pages › Deploy from a branch › main / root). Tiene barra de navegación fija, imágenes que se amplían al hacer clic y botón para copiar el código.', '',
-         '## 📚 Índice', '',
+         desc, '',
+         'También hay una versión en una sola página: `index.html` (se abre en cualquier navegador o con GitHub Pages).', '',
+         '## Índice', '',
          '| # | Módulo | Qué aprendes |', '|---|---|---|']
     for sid, fname, title, s in files:
         intro = next(s.find_all('div', 'intro'), None)
@@ -330,32 +330,32 @@ def main():
         n = num.group(1) if num else '–'
         name = re.sub(r'^\d+\.\s*', '', title)
         R.append(f'| {n} | [{name}](docs/{fname}) | {first} |')
-    R += ['', '## 🔎 Índice detallado', '']
+    R += ['', '## Índice detallado', '']
     for sid, fname, title, s in files:
         R.append(f'<details><summary><b>{html.escape(title)}</b></summary>\n')
         for n in s.find_all('h3'):
             if 'id' in n.attrs:
                 R.append(f'- [{clean(inline(n, "README.md"))}](docs/{fname}#{n.attrs["id"]})')
         R.append('\n</details>\n')
-    R += ['## 🧩 Cómo leer los árboles de opciones', '',
+    R += ['## Cómo leer los árboles de opciones', '',
           'Cada comando de Inventor se explica así:', '',
           '- **Opción (botón de la cinta)**: qué hace el comando y cuándo usarlo.',
-          '  - ↳ **Parámetro**: un campo o casilla del cuadro de diálogo.',
-          '    - ↳ *Subparámetro*: una opción dentro de ese campo.', '',
-          'Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las etiquetas `probado` marcan lo que se construyó de verdad en el proyecto modelo; `no instalado`, módulos que se explican sin capturas.', '',
-          '## 📁 Contenido del repositorio', '',
+          '  - **Parámetro**: un campo o casilla del cuadro de diálogo.',
+          '    - *Subparámetro*: una opción dentro de ese campo.', '',
+          'Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las etiquetas `probado` marcan lo que se construyó en el proyecto modelo; `no instalado`, módulos que se explican sin capturas.', '',
+          '## Contenido del repositorio', '',
           '| Carpeta / archivo | Qué es |', '|---|---|',
           '| [`docs/`](docs/) | El manual en Markdown, un archivo por módulo (lo que ves en GitHub) |',
           '| [`index.html`](index.html) | El mismo manual como página web única |',
           '| [`img/`](img/) | Capturas optimizadas que usa el manual |',
           '| [`modelo/`](modelo/) | Archivos de Inventor del proyecto: piezas, ensambles, plano, Excel de parámetros, PDF, STEP y DXF |',
           '| [`capturas_originales/`](capturas_originales/) | Capturas en PNG a resolución completa (respaldo) |',
-          '| [`fuente/`](fuente/) | Generadores (`build.py` → HTML, `build_md.py` → Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |', '',
-          '## 🛠️ Abrir el proyecto modelo en Inventor', '',
+          '| [`fuente/`](fuente/) | Generadores (`build.py` genera el HTML y `build_md.py` el Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |', '',
+          '## Abrir el proyecto modelo en Inventor', '',
           '1. Cierra todos los archivos en Inventor.',
           '2. **Archivo › Gestionar › Proyectos › Nuevo › Nuevo proyecto de usuario único**, con la carpeta `modelo/` como espacio de trabajo.',
           '3. Activa el proyecto (doble clic) y abre `MR-100_Reductor.iam`. Si pide resolver un vínculo, apunta a `modelo/`.', '',
-          '## ✏️ Editar el manual', '',
+          '## Editar el manual', '',
           '1. Cambia los textos en `fuente/contenido/*.txt` (resúmenes, árboles, secciones) o los pasos en `fuente/index_base.html`.',
           '2. Regenera las dos versiones:', '',
           '```', 'python fuente/build.py', 'python fuente/build_md.py', '```', '',

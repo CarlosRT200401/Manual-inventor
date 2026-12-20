@@ -1,4 +1,4 @@
-[← 2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.md) · [🏠 Índice](../README.md) · [4. Automatización y estandarización →](05_automatizacion.md)
+Anterior: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.md) | [Índice](../README.md) | Siguiente: [4. Automatización y estandarización](05_automatizacion.md)
 
 <a id="ensambles"></a>
 
@@ -7,7 +7,7 @@
 **En este módulo:** [Colocar y fijar componentes `probado`](#a-colocar) · [Uniones (Joints) `probado`](#a-uniones) · [Restricciones: estándar, movimiento, transicional y conducir `probado`](#a-restricciones) · [Diagnóstico de restricciones en conflicto `probado`](#a-conflictos) · [Diseño Top-Down con pieza maestra y piezas adaptativas](#a-topdown) · [Estados de modelo y vistas de diseño `probado`](#a-estados) · [Interferencias y gestión de grandes ensambles `probado`](#a-grandes) · [Lista de materiales (BOM) `probado`](#a-bom) · [Presentaciones (.ipn): despieces y animaciones de montaje](#a-presentacion)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > Un **ensamble** (.iam) junta piezas y define cómo se tocan y cómo se mueven entre sí, igual que en la máquina real. Aquí aprendes a colocar componentes, fijar el primero, unirlos con **uniones** (la forma moderna, un clic por relación) o con **restricciones** clásicas, a dar movimiento (giro del eje, engranajes que arrastran), a detectar **piezas en conflicto** y **choques**, a diseñar de arriba hacia abajo (**top-down**) con un esqueleto maestro, a crear variantes con estados de modelo y vistas de diseño, a mantener rápidos los ensambles grandes y a sacar la **lista de materiales**. También verás las **presentaciones** (.ipn) para despieces animados.
 >
@@ -17,16 +17,16 @@
 
 ## Colocar y fijar componentes `probado`
 
-#### 🌳 Pestaña Ensamblar: panel Componente
+#### Pestaña Ensamblar: panel Componente
 
 - **Colocar (Place, P)**: inserta una pieza o subensamble existente. Clic derecho > Colocar fijo en el origen para el primero.
-  - ↳ **Colocar desde el Centro de contenido**: tornillería y perfiles normalizados.
-  - ↳ **Colocar componentes importados**: STEP, SolidWorks, Creo, CATIA... (AnyCAD: se pueden mantener vinculados al original).
-  - ↳ **Colocar desde Vault / desde Fusion**: según los complementos.
+  - **Colocar desde el Centro de contenido**: tornillería y perfiles normalizados.
+  - **Colocar componentes importados**: STEP, SolidWorks, Creo, CATIA... (AnyCAD: se pueden mantener vinculados al original).
+  - **Colocar desde Vault / desde Fusion**: según los complementos.
 - **Crear (Create)**: crea una pieza nueva dentro del ensamble (in situ), dibujando sobre las caras de las otras piezas.
 - **Patrón (Pattern)**: repite componentes.
-  - ↳ **Asociativo**: sigue un patrón de operación de una pieza (un tornillo en cada agujero del patrón).
-  - ↳ **Rectangular / circular**: filas o alrededor de un eje.
+  - **Asociativo**: sigue un patrón de operación de una pieza (un tornillo en cada agujero del patrón).
+  - **Rectangular / circular**: filas o alrededor de un eje.
 - **Simetría (Mirror)**: crea la versión espejo de componentes (archivos nuevos para piezas asimétricas).
 - **Copiar (Copy)**: copia componentes como archivos nuevos independientes.
 - **Sustituir (Replace)**: cambia un componente por otro manteniendo restricciones cuando la geometría se parece.
@@ -48,7 +48,7 @@
 
 ## Uniones (Joints) `probado`
 
-#### 🌳 Unión (Joint, J): cada tipo
+#### Unión (Joint, J): cada tipo
 
 - **Automática**: Inventor deduce el tipo según las caras elegidas.
 - **Rígida**: sin movimiento (soldada, atornillada).
@@ -58,12 +58,12 @@
 - **Plana**: se mueve sobre un plano (pieza sobre mesa).
 - **Esférica**: gira en todas direcciones (rótula).
 - **Parámetros comunes**: en todas las uniones.
-  - ↳ **Origen 1 / Origen 2**: punto y ejes de cada pieza que se harán coincidir (centro de un círculo, punto medio de arista, centro de cara).
-  - ↳ **Alinear**: invierte la orientación.
-  - ↳ **Desfase / Espacio entre caras**: separación entre orígenes.
-  - ↳ **Pestaña Límites**: ángulo o distancia mínima y máxima (por ejemplo una puerta que solo abre 110°).
-  - ↳ **Animar**: vista previa del movimiento.
-  - ↳ **Bloquear / Proteger**: clic derecho en la unión; bloquea el grado de libertad temporalmente.
+  - **Origen 1 / Origen 2**: punto y ejes de cada pieza que se harán coincidir (centro de un círculo, punto medio de arista, centro de cara).
+  - **Alinear**: invierte la orientación.
+  - **Desfase / Espacio entre caras**: separación entre orígenes.
+  - **Pestaña Límites**: ángulo o distancia mínima y máxima (por ejemplo una puerta que solo abre 110°).
+  - **Animar**: vista previa del movimiento.
+  - **Bloquear / Proteger**: clic derecho en la unión; bloquea el grado de libertad temporalmente.
 
 Una unión posiciona y define el movimiento en un solo paso usando **orígenes** (centros de aristas circulares, puntos medios, vértices).
 
@@ -80,19 +80,19 @@ Una unión posiciona y define el movimiento en un solo paso usando **orígenes**
 
 ## Restricciones: estándar, movimiento, transicional y conducir `probado`
 
-#### 🌳 Restringir (Constrain, C): cada tipo
+#### Restringir (Constrain, C): cada tipo
 
 - **Pestaña Ensamblaje**: relaciones de posición.
-  - ↳ **Coincidencia (Mate)**: caras enfrentadas, ejes coincidentes, punto con punto.
-    - ↳ *Solución*: Coincidencia (caras opuestas) o Al ras (Flush, caras en el mismo sentido).
-    - ↳ *Desfase*: distancia entre las caras.
-  - ↳ **Ángulo**: ángulo entre caras o aristas: dirigido, no dirigido o con referencia explícita.
-  - ↳ **Tangente**: cilindro o esfera tocando una cara o cilindro (interior o exterior).
-  - ↳ **Inserción (Insert)**: tornillo en agujero en un paso: ejes coincidentes y caras al ras.
-  - ↳ **Simetría**: dos componentes simétricos respecto a un plano.
+  - **Coincidencia (Mate)**: caras enfrentadas, ejes coincidentes, punto con punto.
+    - *Solución*: Coincidencia (caras opuestas) o Al ras (Flush, caras en el mismo sentido).
+    - *Desfase*: distancia entre las caras.
+  - **Ángulo**: ángulo entre caras o aristas: dirigido, no dirigido o con referencia explícita.
+  - **Tangente**: cilindro o esfera tocando una cara o cilindro (interior o exterior).
+  - **Inserción (Insert)**: tornillo en agujero en un paso: ejes coincidentes y caras al ras.
+  - **Simetría**: dos componentes simétricos respecto a un plano.
 - **Pestaña Movimiento**: relaciones de transmisión.
-  - ↳ **Rotación**: dos piezas giran con una relación (engranajes): relación o número de dientes, sentido directo o inverso.
-  - ↳ **Rotación-traslación**: piñón y cremallera: distancia por vuelta.
+  - **Rotación**: dos piezas giran con una relación (engranajes): relación o número de dientes, sentido directo o inverso.
+  - **Rotación-traslación**: piñón y cremallera: distancia por vuelta.
 - **Pestaña Transicional**: una cara sigue a otra mientras se mueve (leva y seguidor).
 - **Pestaña Conjunto de restricciones**: alinear sistemas de coordenadas de usuario (UCS) de dos piezas.
 - **Conducir (Drive)**: clic derecho en una restricción de ángulo o distancia > Conducir: anima de un valor a otro, con pasos, y detecta colisiones durante el movimiento.
@@ -138,11 +138,11 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 ## Estados de modelo y vistas de diseño `probado`
 
-#### 🌳 Vistas de diseño y otras representaciones
+#### Vistas de diseño y otras representaciones
 
 - **Vista de diseño (Design View)**: guarda visibilidad, colores y cámara sin cambiar el modelo. Ejemplo: "Explosion_Visual", "Sin tapa".
-  - ↳ **Bloquear**: impide que se cambie al trabajar.
-  - ↳ **Asociativa**: en planos, la vista sigue los cambios de la vista de diseño.
+  - **Bloquear**: impide que se cambie al trabajar.
+  - **Asociativa**: en planos, la vista sigue los cambios de la vista de diseño.
 - **Posicional (Positional)**: guarda posiciones de movimiento (cilindro recogido / extendido) cambiando valores de restricciones.
 - **Estado de modelo**: suprime componentes, cambia BOM o iProperties por variante (Sin_Guarda).
 - **Estado de sustitución**: reemplaza el ensamble por una pieza simplificada para usarla en ensambles mayores.
@@ -163,7 +163,7 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 ## Interferencias y gestión de grandes ensambles `probado`
 
-#### 🌳 Inspeccionar y rendimiento en ensambles
+#### Inspeccionar y rendimiento en ensambles
 
 - **Análisis de interferencias**: elige conjuntos de componentes; muestra los volúmenes que se atraviesan en rojo y su volumen.
 - **Detección de contacto**: con Conducir o arrastre, detiene el movimiento al chocar (activa "Contact Solver" en los componentes).
@@ -192,17 +192,17 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 ## Lista de materiales (BOM) `probado`
 
-#### 🌳 Lista de materiales (BOM)
+#### Lista de materiales (BOM)
 
 - **Vista Modelo**: árbol completo del ensamble (todo, sin agrupar).
 - **Vista Solo piezas**: todas las piezas en lista plana con cantidades totales (para compras y fabricación).
 - **Vista Estructurada**: por niveles (primer nivel o todos), con subensambles.
 - **Estructura de cada componente**: cómo cuenta en la lista.
-  - ↳ **Normal**: se fabrica o compra, aparece.
-  - ↳ **Comprado**: aparece como un solo elemento aunque sea un subensamble (un motor).
-  - ↳ **Fantasma**: el subensamble no aparece, pero sus piezas sí (agrupación solo para modelar).
-  - ↳ **Referencia**: no aparece ni cuenta masa (contexto, piezas de terceros).
-  - ↳ **Inseparable**: subensamble soldado que se trata como unidad.
+  - **Normal**: se fabrica o compra, aparece.
+  - **Comprado**: aparece como un solo elemento aunque sea un subensamble (un motor).
+  - **Fantasma**: el subensamble no aparece, pero sus piezas sí (agrupación solo para modelar).
+  - **Referencia**: no aparece ni cuenta masa (contexto, piezas de terceros).
+  - **Inseparable**: subensamble soldado que se trata como unidad.
 - **Cantidad base y unidades**: piezas por unidad, metros (perfiles, cables), kg.
 - **Combinar filas con mismo número de pieza**: agrupa idénticos.
 - **Exportar lista de materiales**: a Excel, CSV o Access.
@@ -222,13 +222,13 @@ En el proyecto se usaron, a propósito, dos *Coincidencias* entre planos XY junt
 
 ## Presentaciones (.ipn): despieces y animaciones de montaje
 
-#### 🌳 Entorno de presentación
+#### Entorno de presentación
 
 - **Insertar modelo**: elige el ensamble y la vista de diseño.
 - **Ajustar componentes (Tweak Components)**: mueve o gira componentes; cada ajuste queda como paso de la línea de tiempo.
-  - ↳ **Movimiento**: traslación en X, Y, Z o rotación.
-  - ↳ **Trazo (Trail)**: línea que indica el recorrido del componente en el plano.
-  - ↳ **Duración**: tiempo del paso en la animación.
+  - **Movimiento**: traslación en X, Y, Z o rotación.
+  - **Trazo (Trail)**: línea que indica el recorrido del componente en el plano.
+  - **Duración**: tiempo del paso en la animación.
 - **Panel de guion gráfico (Storyboard)**: línea de tiempo con todos los pasos; arrastra para reordenar o solapar.
 - **Instantánea (Snapshot)**: vistas fijas que puedes usar en planos o como imagen.
 - **Cámara**: captura posiciones de cámara para recorridos.
@@ -239,4 +239,4 @@ Archivo > Nuevo > Presentación. Inserta el ensamble y crea "historias" de despl
 
 ---
 
-[← 2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.md) · [🏠 Índice](../README.md) · [4. Automatización y estandarización →](05_automatizacion.md)
+Anterior: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.md) | [Índice](../README.md) | Siguiente: [4. Automatización y estandarización](05_automatizacion.md)

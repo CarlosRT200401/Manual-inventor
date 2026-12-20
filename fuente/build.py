@@ -114,14 +114,13 @@ def main():
     src = open(BASE, encoding='utf-8').read()
     src = src.replace('</style>', CSS + '</style>', 1)
     src = src.replace('<b>14</b><span>módulos</span>', '<b>15</b><span>módulos</span>')
-    src = src.replace('<b>100+</b><span>capturas reales</span>', '<b>100+</b><span>capturas reales</span></div><div><b>200+</b><span>opciones explicadas</span>')
     blocks = parse_blocks()
     after, before, end, intro, hafter = {}, {}, {}, {}, {}
     for b in blocks:
         t, a = b['type'], b['attrs']
         if t == 'intro':
             body = para_html(b['lines'])
-            intro.setdefault(a['section'], []).append(f'<div class="intro"><b>{a.get("title", "Qué vas a poder hacer con este tema")}</b>\n{body}\n</div>')
+            intro.setdefault(a['section'], []).append(f'<div class="intro"><b>{a.get("title", "Resumen del módulo")}</b>\n{body}\n</div>')
             continue
         if t == 'tree':
             h = tree_html(b['lines'], a.get('title', ''))

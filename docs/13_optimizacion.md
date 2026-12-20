@@ -1,4 +1,4 @@
-[← 11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md) · [🏠 Índice](../README.md) · [13. Diseño generativo y estructuras avanzadas (Inventor → Fusion) →](14_generativo.md)
+Anterior: [11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md) | [Índice](../README.md) | Siguiente: [13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)](14_generativo.md)
 
 <a id="optimizacion"></a>
 
@@ -7,7 +7,7 @@
 **En este módulo:** [Dimensiones paramétricas y tabla paramétrica](#dimensiones-parametricas-y-tabla-paramet) · [Generador de forma (Shape Generator)](#generador-de-forma-shape-generator) · [Flujo completo: de la forma del generador a la pieza fabricable](#o-flujo) · [Paramétrica, generador de forma o diseño generativo: cuál usar](#o-comparar)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > **Optimizar** es dejar que el ordenador busque la mejor pieza. Hay dos caminos. La **optimización paramétrica** prueba combinaciones de medidas que tú eliges (espesor de 10 a 16 mm, radio de 3 a 8) y te dice cuál cumple los límites con menos masa. La **optimización topológica**, que en Inventor se llama **Generador de forma** (Shape Generator), parte de un bloque de material y quita todo lo que no trabaja, dejando una forma orgánica parecida a un hueso. Aquí aprendes las dos, con cada opción explicada, y el flujo completo para pasar de la forma "nube" que propone el generador a una pieza real que se puede fabricar y validar.
 
@@ -28,25 +28,25 @@
 
 ## Generador de forma (Shape Generator)
 
-#### 🌳 Generador de forma: botón por botón
+#### Generador de forma: botón por botón
 
 - **Generador de forma (Modelo 3D > Explorar)**: abre el entorno de optimización topológica sobre la pieza actual.
-  - ↳ **Estudio**: como en Análisis de tensión, puedes tener varios estudios por pieza.
+  - **Estudio**: como en Análisis de tensión, puedes tener varios estudios por pieza.
 - **Material**: material de la pieza (necesita E, Poisson y densidad).
 - **Restricciones**: fija, de pasador, sin fricción (las mismas que en Análisis de tensión). Pon las sujeciones reales; si están mal, la forma resultante no sirve.
 - **Cargas**: fuerza, presión, momento, rodamiento, gravedad, cargas de cuerpo, remota.
-  - ↳ **Varios casos de carga**: si la pieza trabaja de varias maneras (carga de trabajo, de montaje, golpe lateral), defínelas como casos distintos para que la forma resista todas; si las sumas en un solo caso, la forma solo resiste la combinación.
+  - **Varios casos de carga**: si la pieza trabaja de varias maneras (carga de trabajo, de montaje, golpe lateral), defínelas como casos distintos para que la forma resista todas; si las sumas en un solo caso, la forma solo resiste la combinación.
 - **Conservar región (Preserve Region)**: volumen que el generador no puede quitar.
-  - ↳ **Geometría**: cara, cuerpo o caja/cilindro alrededor de agujeros, apoyos y zonas de unión.
-  - ↳ **Desfase / espesor**: cuánto material mínimo dejar alrededor (por ejemplo 5 mm alrededor de cada agujero).
-  - ↳ **Forma**: envolvente de caja o cilindro.
+  - **Geometría**: cara, cuerpo o caja/cilindro alrededor de agujeros, apoyos y zonas de unión.
+  - **Desfase / espesor**: cuánto material mínimo dejar alrededor (por ejemplo 5 mm alrededor de cada agujero).
+  - **Forma**: envolvente de caja o cilindro.
 - **Plano de simetría**: obliga a que el resultado sea simétrico respecto a uno, dos o tres planos (más fácil de fabricar y de remodelar).
 - **Configuración del generador de forma**: objetivos y límites.
-  - ↳ **Objetivo**: maximizar la rigidez (la opción del generador de Inventor).
-  - ↳ **Reducción de masa**: porcentaje a quitar (60% = queda el 40%) o masa objetivo en kg.
-  - ↳ **Tamaño mínimo de miembro (Minimum Member Size)**: espesor mínimo de cualquier nervio o barra; ponlo según tu proceso (3 a 5 mm en fresado o fundición, menos en impresión 3D).
-  - ↳ **Resolución de malla**: tamaño de elemento del cálculo; más fino = formas con más detalle y cálculo más lento. Empieza grueso para explorar y afina al final.
-  - ↳ **Opciones avanzadas**: control de malla, tolerancias de convergencia.
+  - **Objetivo**: maximizar la rigidez (la opción del generador de Inventor).
+  - **Reducción de masa**: porcentaje a quitar (60% = queda el 40%) o masa objetivo en kg.
+  - **Tamaño mínimo de miembro (Minimum Member Size)**: espesor mínimo de cualquier nervio o barra; ponlo según tu proceso (3 a 5 mm en fresado o fundición, menos en impresión 3D).
+  - **Resolución de malla**: tamaño de elemento del cálculo; más fino = formas con más detalle y cálculo más lento. Empieza grueso para explorar y afina al final.
+  - **Opciones avanzadas**: control de malla, tolerancias de convergencia.
 - **Generar forma (Generate Shape)**: ejecuta la optimización. Muestra la masa conservada.
 - **Resultados**: la forma como malla, con regulador de densidad para ver más o menos material.
 - **Subir de nivel la forma (Promote Shape)**: envía la malla resultante al entorno de pieza como cuerpo de malla de referencia.
@@ -107,9 +107,9 @@
 | Herramienta | Qué varía | Resultado | Cuándo usarla |
 |---|---|---|---|
 | Tabla paramétrica (Inventor) | Medidas que tú eliges | La mejor combinación de valores | La forma ya es buena; solo falta afinar espesores y radios |
-| Generador de forma (Inventor) | Dónde hay material dentro de un volumen | Una malla orientativa que remodelas | Aligerar una pieza existente; ideas de forma en minutos, en tu PC |
+| Generador de forma (Inventor) | Dónde hay material dentro de un volumen | Una malla orientativa que remodelas | Aligerar una pieza existente; explorar formas rápido, en tu PC |
 | Diseño generativo (Fusion) | La forma completa, con procesos de fabricación y materiales | Decenas de diseños sólidos ya fabricables para comparar | Piezas nuevas con objetivos de masa o coste, varios materiales y procesos |
 
 ---
 
-[← 11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md) · [🏠 Índice](../README.md) · [13. Diseño generativo y estructuras avanzadas (Inventor → Fusion) →](14_generativo.md)
+Anterior: [11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md) | [Índice](../README.md) | Siguiente: [13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)](14_generativo.md)

@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual de Inventor paso a paso</title>
-<meta name="claude:search" content="Manual completo de Autodesk Inventor 2024 en español, paso a paso, construido sobre un proyecto modelo real (soporte de reductor). Cubre piezas, superficies, chapa, estructuras, ensambles, iLogic, planos 2D, gestión de datos y análisis de tensión, con más de cien capturas de pantalla e índice navegable. Guía, tutorial o curso práctico de CAD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +99,7 @@ footer{background:var(--deep);color:var(--lime);padding:30px 0;font-size:14px}
 <section id="indice">
   <div class="wrap">
     <h2>Índice: dónde encontrar cada cosa</h2>
-    <p class="lead">Las etiquetas <span class="tag">probado</span> marcan lo que se construyó de verdad en el proyecto modelo; <span class="tag no">no instalado</span> marca módulos que tu Inventor no tiene (se explican igual, paso a paso).</p>
+    <p class="lead">Las etiquetas <span class="tag">probado</span> marcan lo que se construyó en el proyecto modelo; <span class="tag no">no instalado</span> marca módulos que tu Inventor no tiene (se explican igual, paso a paso).</p>
     <ul class="toc">
       <li><a href="#preparacion">0. Preparación</a><ul>
         <li><a href="#p-proyecto">Proyecto modelo y lista de archivos</a></li>
@@ -174,7 +173,7 @@ footer{background:var(--deep);color:var(--lime);padding:30px 0;font-size:14px}
 <section id="preparacion" class="band">
   <div class="wrap">
     <h2>0. Preparación: antes de dibujar la primera línea</h2>
-    <p class="lead">Tres decisiones evitan el 80% de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.</p>
+    <p class="lead">Tres decisiones evitan la mayoría de los problemas posteriores: dónde viven los archivos (proyecto), en qué unidades y norma trabajas (plantillas) y cómo nombras las cosas.</p>
 
     <h3 id="p-proyecto">Proyecto modelo y lista de archivos</h3>
     <p>Todo el manual se apoya en un único producto: un <b>soporte de reductor</b>. Los archivos están en <code>Manual_Inventor\modelo</code>. Ábrelos en paralelo mientras lees: verás el árbol, los nombres y los parámetros reales.</p>
@@ -195,7 +194,7 @@ footer{background:var(--deep);color:var(--lime);padding:30px 0;font-size:14px}
         <tr><td>.pdf / .stp / .dxf</td><td>Salidas exportadas</td><td>Exportación</td></tr>
       </tbody>
     </table></div>
-    <div class="tip"><b>Convención de nombres usada</b>Códigos <code>MR-xxx</code> como número de pieza, operaciones con nombre que explica su función (<code>Ext_Placa</code>, <code>Corte_Eje</code>, <code>Patron_Agujeros</code>) y parámetros cortos sin chocar con unidades. Renombrar operaciones es gratis y vale oro cuando el modelo falla seis meses después.</div>
+    <div class="tip"><b>Convención de nombres usada</b>Códigos <code>MR-xxx</code> como número de pieza, operaciones con nombre que explica su función (<code>Ext_Placa</code>, <code>Corte_Eje</code>, <code>Patron_Agujeros</code>) y parámetros cortos sin chocar con unidades. Renombrar operaciones cuesta poco y ayuda mucho cuando hay que revisar el modelo meses después.</div>
 
     <h3 id="p-ipj">Archivo de proyecto (.ipj)</h3>
     <p>El proyecto le dice a Inventor <b>dónde buscar</b> archivos, bibliotecas y el Centro de contenido. Si un ensamble abre con piezas "no encontradas", casi siempre es el proyecto.</p>
@@ -208,7 +207,7 @@ footer{background:var(--deep);color:var(--lime);padding:30px 0;font-size:14px}
       <li>Doble clic en el proyecto para activarlo (aparece un check).</li>
     </ol>
     <figure><img src="img/11_04_proyectos_ipj.jpg" loading="lazy" alt="Diálogo Proyectos"><figcaption>Diálogo Proyectos: arriba la lista de proyectos, abajo las rutas del activo. Las carpetas de plantillas y estilos se pueden apuntar a un servidor común para toda la empresa.</figcaption></figure>
-    <div class="tip"><b>Regla de oro</b>Un proyecto por cliente o por producto, todas las rutas relativas dentro de la carpeta raíz y las bibliotecas fuera. Así puedes mover o zipear la carpeta completa sin romper vínculos.</div>
+    <div class="tip"><b>Recomendación</b>Un proyecto por cliente o por producto, todas las rutas relativas dentro de la carpeta raíz y las bibliotecas fuera. Así puedes mover o zipear la carpeta completa sin romper vínculos.</div>
 
     <h3 id="p-opciones">Opciones de aplicación, opciones del documento y unidades</h3>
     <p><b>Opciones de la aplicación</b> (<span class="path">Herramientas › Opciones › Opciones de la aplicación</span>) afectan a tu Inventor en cualquier archivo; <b>Configuración del documento</b> (<span class="path">Herramientas › Configuración del documento</span>) se guarda dentro de cada archivo.</p>
@@ -1084,7 +1083,7 @@ End Select</code></pre>
 <!-- ================= 13 GENERATIVO ================= -->
 <section id="generativo">
   <div class="wrap">
-    <h2>13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)</h2>
+    <h2>13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)</h2>
     <p>El diseño generativo vive en Fusion (requiere créditos o suscripción de Simulation Extension). Tu Inventor tiene la pestaña <b>Fusion</b> (Interoperabilidad de Fusion) para enviar el modelo.</p>
     <ol class="steps">
       <li>En Inventor, prepara un ensamble o pieza con la geometría que debe conservarse y la que es obstáculo (por ejemplo: alojamiento, caras de apoyo y un cilindro del espacio del eje). <span class="path">Fusion › Enviar a Fusion</span> (o exporta STEP).</li>

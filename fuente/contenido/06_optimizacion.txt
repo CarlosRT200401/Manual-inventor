@@ -45,7 +45,7 @@ Exportar :: STL u OBJ para impresión 3D o para trabajar la malla en otro progra
   <thead><tr><th>Herramienta</th><th>Qué varía</th><th>Resultado</th><th>Cuándo usarla</th></tr></thead>
   <tbody>
     <tr><td>Tabla paramétrica (Inventor)</td><td>Medidas que tú eliges</td><td>La mejor combinación de valores</td><td>La forma ya es buena; solo falta afinar espesores y radios</td></tr>
-    <tr><td>Generador de forma (Inventor)</td><td>Dónde hay material dentro de un volumen</td><td>Una malla orientativa que remodelas</td><td>Aligerar una pieza existente; ideas de forma en minutos, en tu PC</td></tr>
+    <tr><td>Generador de forma (Inventor)</td><td>Dónde hay material dentro de un volumen</td><td>Una malla orientativa que remodelas</td><td>Aligerar una pieza existente; explorar formas rápido, en tu PC</td></tr>
     <tr><td>Diseño generativo (Fusion)</td><td>La forma completa, con procesos de fabricación y materiales</td><td>Decenas de diseños sólidos ya fabricables para comparar</td><td>Piezas nuevas con objetivos de masa o coste, varios materiales y procesos</td></tr>
   </tbody>
 </table></div>
@@ -89,7 +89,7 @@ Crear diseño desde el resultado :: convierte el resultado en geometría editabl
 Volver a Inventor :: exporta STEP o usa la pestaña Fusion de Inventor para traer el diseño a tu ensamble.
 
 === intro section=post
-Calcular es fácil; <b>creerse el resultado</b> es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el <b>informe técnico</b> y cómo comprobar con una <b>cuenta a mano</b> que el orden de magnitud es correcto. Un FEA sin verificación es una ilustración bonita, no una prueba de ingeniería.
+Calcular es fácil; <b>creerse el resultado</b> es lo difícil. Este módulo es el control de calidad de todo lo anterior: qué criterio de falla usar según el material, en qué orden revisar los resultados para descubrir errores, cómo generar el <b>informe técnico</b> y cómo comprobar con una <b>cuenta a mano</b> que el orden de magnitud es correcto. Un FEA sin verificación no demuestra que la pieza aguante.
 
 === tree after=lo-que-hay-que-mirar-en-orden title="Lista de comprobación antes de dar por bueno un FEA"
 Unidades :: ¿N y mm?, ¿MPa?, ¿la carga es 3 000 N y no 3 000 kN?
@@ -109,13 +109,13 @@ Factor de seguridad :: ¿supera el objetivo con cargas mayoradas y en el caso m�
   <div class="wrap">
     <h2>15. Tecnologías nuevas y hacia dónde va el diseño mecánico <span class="tag new">tendencias</span></h2>
     <p class="lead">Las herramientas cambian rápido. Este módulo resume las tecnologías que se están extendiendo en diseño y simulación, cómo se relacionan con Inventor y qué conviene aprender después de dominar el resto del manual. Las funciones exactas cambian en cada versión: revisa <span class="path">Ayuda › Novedades</span> de tu Inventor y de Fusion.</p>
-    <div class="intro"><b>Qué vas a poder hacer con este tema</b>
+    <div class="intro"><b>Resumen del módulo</b>
     <p>Entender qué son el diseño generativo, la optimización topológica, las estructuras reticulares (lattice), la simulación en la nube y en tiempo real, la simulación sin malla, la IA aplicada al CAD, la automatización con la API y el gemelo digital, y decidir cuándo vale la pena usarlas en tus proyectos.</p></div>
 
     <h3 id="n-mapa">Mapa de tecnologías</h3>
 <h3 id="n-ruta">Qué aprender después de este manual</h3>
 <ol class="steps">
-  <li><b>Domina la validación</b>: convergencia, singularidades y verificación a mano (módulos 9 y 14). Es lo que separa a quien colorea modelos de quien hace ingeniería.</li>
+  <li><b>Domina la validación</b>: convergencia, singularidades y verificación a mano (módulos 9 y 14). Sin esto, los resultados de simulación no son fiables.</li>
   <li><b>Aprende iLogic y un poco de la API</b>: automatizar te ahorra más horas que cualquier comando nuevo.</li>
   <li><b>Haz un diseño generativo completo</b> en Fusion con la base MR-001: conserva agujeros y alojamiento, obstáculo en el espacio del eje, dos casos de carga, aluminio y acero, fresado de 3 ejes e impresión 3D. Compara con lo que dio el Generador de forma.</li>
   <li><b>Diseña una pieza para impresión 3D</b> con estructura reticular interior y valídala.</li>
@@ -145,7 +145,7 @@ IA aplicada al CAD :: funciones que automatizan tareas repetitivas.
 Automatización con la API de Inventor :: todo lo que haces con el ratón se puede programar en VB.NET, C# o Python (vía COM).
   iLogic :: reglas dentro de Inventor (módulo 4).
   Complementos (Add-ins) :: aplicaciones propias con botones en la cinta.
-  Agentes de IA conectados a Inventor :: este mismo manual se construyó así: un asistente de IA controló Inventor por la API para crear las piezas, el ensamble, el plano, los estudios y las capturas.
+  Scripts externos :: programas en Python que abren Inventor, crean piezas, ensambles y planos, y exportan resultados por lotes.
 Integración Inventor–Fusion :: la pestaña Fusion de Inventor envía modelos para usar diseño generativo, CAM o simulación en la nube y trae los resultados.
 Gemelo digital (Digital Twin) :: modelo 3D conectado a los datos reales de la máquina en funcionamiento (sensores) para predecir mantenimiento y comparar con la simulación.
 Colaboración en la nube y PDM :: Vault, Autodesk Docs y Fusion Manage: datos en un servidor central, revisiones, flujos de aprobación y acceso desde cualquier lugar.

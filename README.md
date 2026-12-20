@@ -4,19 +4,16 @@
 
 Cada herramienta explicada sobre el mismo proyecto modelo: un soporte de reductor con base, eje, carcasa, guarda de chapa, bastidor, plano y análisis. Sigue el índice o salta directo a lo que necesitas hacer hoy.
 
-**15** módulos · **100+** capturas reales · **200+** opciones explicadas · **12** archivos del proyecto
+También hay una versión en una sola página: `index.html` (se abre en cualquier navegador o con GitHub Pages).
 
-> [!TIP]
-> **¿Prefieres la versión web?** Descarga el repositorio y abre `index.html`, o actívala con GitHub Pages (Settings › Pages › Deploy from a branch › main / root). Tiene barra de navegación fija, imágenes que se amplían al hacer clic y botón para copiar el código.
-
-## 📚 Índice
+## Índice
 
 | # | Módulo | Qué aprendes |
 |---|---|---|
-| – | [Ruta de aprendizaje: de novato a maestro](docs/00_ruta.md) | Inventor es un programa de diseño mecánico 3D paramétrico: dibujas piezas en 3D a partir de bocetos con medidas, las unes en ensambles que se mueven como la máquina real, sacas planos para el taller y compruebas por simulación si van a aguantar. |
+| – | [Ruta de aprendizaje](docs/00_ruta.md) | Inventor es un programa de diseño mecánico 3D paramétrico: dibujas piezas en 3D a partir de bocetos con medidas, las unes en ensambles que se mueven como la máquina real, sacas planos para el taller y compruebas por simulación si van a aguantar. |
 | 0 | [Preparación: antes de dibujar la primera línea](docs/01_preparacion.md) | Antes de modelar hay que saber moverse por la pantalla y dejar el programa bien configurado. |
 | 1 | [Modelado de piezas de nivel avanzado](docs/02_piezas.md) | Una pieza (.ipt) se construye siempre igual: boceto 2D con medidas, luego una operación que lo convierte en sólido (extrusión, revolución, barrido...) y después operaciones que lo modifican (agujeros, empalmes, patrones, vaciados). |
-| 2 | [Chapa, estructuras, tuberías y Design Accelerator](docs/03_especiales.md) | Inventor tiene entornos especializados que hacen en minutos lo que a mano llevaría horas. |
+| 2 | [Chapa, estructuras, tuberías y Design Accelerator](docs/03_especiales.md) | Inventor tiene entornos especializados que automatizan trabajos que a mano llevarían mucho tiempo. |
 | 3 | [Ensambles complejos y rendimiento](docs/04_ensambles.md) | Un ensamble (.iam) junta piezas y define cómo se tocan y cómo se mueven entre sí, igual que en la máquina real. |
 | 4 | [Automatización y estandarización](docs/05_automatizacion.md) | Automatizar es enseñarle a Inventor a tomar decisiones de diseño por ti. |
 | 5 | [Documentación técnica 2D y manufactura](docs/06_dibujo.md) | El plano es lo que se entrega al taller. |
@@ -27,14 +24,14 @@ Cada herramienta explicada sobre el mismo proyecto modelo: un soporte de reducto
 | 10 | [Análisis avanzados con Inventor Nastran](docs/11_nastran.md) | Inventor Nastran es el solucionador profesional de Autodesk (el mismo núcleo que se usa en aeronáutica). |
 | 11 | [Simulación dinámica y acoplamiento de cargas](docs/12_dinamica.md) | La Simulación dinámica convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. |
 | 12 | [Optimización paramétrica y de forma](docs/13_optimizacion.md) | Optimizar es dejar que el ordenador busque la mejor pieza. |
-| 13 | [Diseño generativo y estructuras avanzadas (Inventor → Fusion)](docs/14_generativo.md) | El diseño generativo es el paso siguiente a la optimización topológica: en lugar de pedir "quita material de este bloque", le dices al programa qué debe conectar, qué espacio no puede ocupar, qué cargas soporta y cómo se fabricará, y la nube calcula decenas de soluciones distintas con varios materiales y procesos (impresión 3D, fresado de 3 y 5 ejes, fundición, corte 2D). |
+| 13 | [Diseño generativo y estructuras avanzadas (de Inventor a Fusion)](docs/14_generativo.md) | El diseño generativo es el paso siguiente a la optimización topológica: en lugar de pedir "quita material de este bloque", le dices al programa qué debe conectar, qué espacio no puede ocupar, qué cargas soporta y cómo se fabricará, y la nube calcula decenas de soluciones distintas con varios materiales y procesos (impresión 3D, fresado de 3 y 5 ejes, fundición, corte 2D). |
 | 14 | [Post-procesamiento y validación de resultados](docs/15_post.md) | Calcular es fácil; creerse el resultado es lo difícil. |
 | 15 | [Tecnologías nuevas y hacia dónde va el diseño mecánico](docs/16_nuevas.md) | Entender qué son el diseño generativo, la optimización topológica, las estructuras reticulares (lattice), la simulación en la nube y en tiempo real, la simulación sin malla, la IA aplicada al CAD, la automatización con la API y el gemelo digital, y decidir cuándo vale la pena usarlas en tus proyectos. |
 | – | [Anexos](docs/17_anexos.md) | Errores reales encontrados al construir el proyecto (y cómo evitarlos), Atajos por defecto y glosario español / inglés |
 
-## 🔎 Índice detallado
+## Índice detallado
 
-<details><summary><b>Ruta de aprendizaje: de novato a maestro</b></summary>
+<details><summary><b>Ruta de aprendizaje</b></summary>
 
 - [Cómo leer este manual](docs/00_ruta.md#r-leer)
 - [Los cinco niveles](docs/00_ruta.md#r-niveles)
@@ -177,7 +174,7 @@ Cada herramienta explicada sobre el mismo proyecto modelo: un soporte de reducto
 
 </details>
 
-<details><summary><b>13. Diseño generativo y estructuras avanzadas (Inventor → Fusion)</b></summary>
+<details><summary><b>13. Diseño generativo y estructuras avanzadas (de Inventor a Fusion)</b></summary>
 
 
 </details>
@@ -205,17 +202,17 @@ Cada herramienta explicada sobre el mismo proyecto modelo: un soporte de reducto
 
 </details>
 
-## 🧩 Cómo leer los árboles de opciones
+## Cómo leer los árboles de opciones
 
 Cada comando de Inventor se explica así:
 
 - **Opción (botón de la cinta)**: qué hace el comando y cuándo usarlo.
-  - ↳ **Parámetro**: un campo o casilla del cuadro de diálogo.
-    - ↳ *Subparámetro*: una opción dentro de ese campo.
+  - **Parámetro**: un campo o casilla del cuadro de diálogo.
+    - *Subparámetro*: una opción dentro de ese campo.
 
-Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las etiquetas `probado` marcan lo que se construyó de verdad en el proyecto modelo; `no instalado`, módulos que se explican sin capturas.
+Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés. Las etiquetas `probado` marcan lo que se construyó en el proyecto modelo; `no instalado`, módulos que se explican sin capturas.
 
-## 📁 Contenido del repositorio
+## Contenido del repositorio
 
 | Carpeta / archivo | Qué es |
 |---|---|
@@ -224,15 +221,15 @@ Los nombres van en español como en Inventor 2024 y, entre paréntesis, en ingl�
 | [`img/`](img/) | Capturas optimizadas que usa el manual |
 | [`modelo/`](modelo/) | Archivos de Inventor del proyecto: piezas, ensambles, plano, Excel de parámetros, PDF, STEP y DXF |
 | [`capturas_originales/`](capturas_originales/) | Capturas en PNG a resolución completa (respaldo) |
-| [`fuente/`](fuente/) | Generadores (`build.py` → HTML, `build_md.py` → Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |
+| [`fuente/`](fuente/) | Generadores (`build.py` genera el HTML y `build_md.py` el Markdown), textos de los árboles y scripts que construyeron el modelo vía la API de Inventor |
 
-## 🛠️ Abrir el proyecto modelo en Inventor
+## Abrir el proyecto modelo en Inventor
 
 1. Cierra todos los archivos en Inventor.
 2. **Archivo › Gestionar › Proyectos › Nuevo › Nuevo proyecto de usuario único**, con la carpeta `modelo/` como espacio de trabajo.
 3. Activa el proyecto (doble clic) y abre `MR-100_Reductor.iam`. Si pide resolver un vínculo, apunta a `modelo/`.
 
-## ✏️ Editar el manual
+## Editar el manual
 
 1. Cambia los textos en `fuente/contenido/*.txt` (resúmenes, árboles, secciones) o los pasos en `fuente/index_base.html`.
 2. Regenera las dos versiones:

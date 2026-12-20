@@ -1,4 +1,4 @@
-[← 9. Mallado avanzado y validación numérica](10_malla.md) · [🏠 Índice](../README.md) · [11. Simulación dinámica y acoplamiento de cargas →](12_dinamica.md)
+Anterior: [9. Mallado avanzado y validación numérica](10_malla.md) | [Índice](../README.md) | Siguiente: [11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md)
 
 <a id="nastran"></a>
 
@@ -7,41 +7,41 @@
 Inventor Nastran es un complemento aparte (incluido en Product Design & Manufacturing Collection). Al instalarlo aparece **Entornos › Inventor Nastran**. El flujo es siempre: **Análisis nuevo** (tipo) › idealizaciones y materiales › restricciones › cargas › contactos/conectores › malla › ejecutar › resultados.
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > **Inventor Nastran** es el solucionador profesional de Autodesk (el mismo núcleo que se usa en aeronáutica). Hace todo lo que Análisis de tensión no puede: materiales que plastifican, grandes deformaciones, contactos con fricción, pandeo, vibraciones (modal, armónico, aleatorio), transitorios, caídas e impactos, transferencia de calor, fatiga y materiales compuestos. Este equipo no lo tiene instalado, así que no hay capturas, pero el árbol describe su interfaz para que la reconozcas cuando lo abras.
 
-#### 🌳 Inventor Nastran: árbol del modelo y cinta
+#### Inventor Nastran: árbol del modelo y cinta
 
 - **Análisis (Analysis)**: tipo de estudio. Clic derecho > Editar.
-  - ↳ **Tipo**: estático lineal, estático no lineal, modos normales (modal), pandeo lineal y no lineal, transitorio lineal y no lineal, respuesta en frecuencia, vibración aleatoria, espectro de respuesta (sismo), impacto/caída (explícito), transferencia de calor estacionaria y transitoria, fatiga (alta y baja), multiaxial.
-  - ↳ **Opciones**: unidades, salida de resultados (tensiones, deformaciones, fuerzas en nudos), número de modos, pasos de carga.
+  - **Tipo**: estático lineal, estático no lineal, modos normales (modal), pandeo lineal y no lineal, transitorio lineal y no lineal, respuesta en frecuencia, vibración aleatoria, espectro de respuesta (sismo), impacto/caída (explícito), transferencia de calor estacionaria y transitoria, fatiga (alta y baja), multiaxial.
+  - **Opciones**: unidades, salida de resultados (tensiones, deformaciones, fuerzas en nudos), número de modos, pasos de carga.
 - **Idealizaciones (Idealizations)**: tipo de elemento y propiedades.
-  - ↳ **Sólido**: tetraedros/hexaedros para piezas macizas.
-  - ↳ **Lámina (Shell)**: espesor para chapas y superficies medias.
-  - ↳ **Línea (Beam/Rod)**: vigas y barras con sección.
-  - ↳ **Masa concentrada / Elementos de masa**: masas puntuales unidas con RBE.
-  - ↳ **Compuesto (Laminate)**: capas con espesor y orientación.
+  - **Sólido**: tetraedros/hexaedros para piezas macizas.
+  - **Lámina (Shell)**: espesor para chapas y superficies medias.
+  - **Línea (Beam/Rod)**: vigas y barras con sección.
+  - **Masa concentrada / Elementos de masa**: masas puntuales unidas con RBE.
+  - **Compuesto (Laminate)**: capas con espesor y orientación.
 - **Materiales**: isótropo, ortótropo 2D/3D, anisótropo, hiperelástico, elastoplástico (bilineal o curva), térmicas; curvas S-N para fatiga.
 - **Restricciones**: fija, pasador, sin fricción, simetría, antisimetría, desplazamiento impuesto, rotación impuesta.
 - **Cargas**: fuerza, momento, presión, presión hidrostática, gravedad, aceleración, rotacional (centrífuga), carga de rodamiento, perno (precarga), temperatura, flujo de calor, convección, radiación; con tablas en función del tiempo o la frecuencia.
 - **Contactos (Surface Contact)**: unido, separación, deslizamiento, separación sin deslizamiento, desfase unido (une caras con hueco), con coeficiente de fricción.
 - **Conectores**: elementos de unión.
-  - ↳ **Rígido RBE2**: une nodos como cuerpo rígido (añade rigidez).
-  - ↳ **Interpolación RBE3**: reparte una carga sin rigidizar.
-  - ↳ **Perno (Bolt)**: modela tornillo con precarga entre agujeros.
-  - ↳ **Muelle, amortiguador, barra, cable**: uniones elásticas.
+  - **Rígido RBE2**: une nodos como cuerpo rígido (añade rigidez).
+  - **Interpolación RBE3**: reparte una carga sin rigidizar.
+  - **Perno (Bolt)**: modela tornillo con precarga entre agujeros.
+  - **Muelle, amortiguador, barra, cable**: uniones elásticas.
 - **Malla**: control fino.
-  - ↳ **Configuración de malla**: tamaño, parabólica o lineal, malla continua entre piezas.
-  - ↳ **Control de malla local**: por cara, arista o cuerpo.
-  - ↳ **Malla de barrido / hexaedros**: para piezas extruidas.
-  - ↳ **Calidad de malla**: relación de aspecto, jacobiano, oblicuidad.
+  - **Configuración de malla**: tamaño, parabólica o lineal, malla continua entre piezas.
+  - **Control de malla local**: por cara, arista o cuerpo.
+  - **Malla de barrido / hexaedros**: para piezas extruidas.
+  - **Calidad de malla**: relación de aspecto, jacobiano, oblicuidad.
 - **Casos de carga (Subcases)**: varias combinaciones de cargas y restricciones en un mismo estudio.
 - **Ejecutar (Run)**: resolución local en tu PC.
 - **Resultados**: tensiones, desplazamientos, deformación plástica, modos, curvas XY (respuesta en el tiempo o frecuencia), vida a fatiga, daño, temperatura.
 - **Optimización y estudios de parámetros**: variar parámetros y comparar.
 
-#### 🌳 Qué análisis elegir según la pregunta
+#### Qué análisis elegir según la pregunta
 
 - **¿Aguanta con la carga normal?**: estático lineal (o Análisis de tensión).
 - **¿Se deforma permanentemente? / ¿cuánto se plastifica?**: estático no lineal con material elastoplástico.
@@ -76,4 +76,4 @@ Inventor Nastran es un complemento aparte (incluido en Product Design & Manufact
 
 ---
 
-[← 9. Mallado avanzado y validación numérica](10_malla.md) · [🏠 Índice](../README.md) · [11. Simulación dinámica y acoplamiento de cargas →](12_dinamica.md)
+Anterior: [9. Mallado avanzado y validación numérica](10_malla.md) | [Índice](../README.md) | Siguiente: [11. Simulación dinámica y acoplamiento de cargas](12_dinamica.md)

@@ -1,4 +1,4 @@
-[← 8. Análisis estático estructural (Análisis de tensión)](09_tension.md) · [🏠 Índice](../README.md) · [10. Análisis avanzados con Inventor Nastran →](11_nastran.md)
+Anterior: [8. Análisis estático estructural (Análisis de tensión)](09_tension.md) | [Índice](../README.md) | Siguiente: [10. Análisis avanzados con Inventor Nastran](11_nastran.md)
 
 <a id="malla"></a>
 
@@ -7,7 +7,7 @@
 **En este módulo:** [Control global y local de malla](#control-global-y-local-de-malla) · [Elementos lineales vs parabólicos; tetraedros, hexaedros y lámina](#elementos-lineales-vs-parabolicos-tetrae) · [Métricas de calidad de malla](#metricas-de-calidad-de-malla) · [Convergencia de malla (h-adaptativa)](#convergencia-de-malla-h-adaptativa) · [Diagnóstico y tratamiento de singularidades](#diagnostico-y-tratamiento-de-singularida)
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > El resultado de un FEA solo es tan bueno como su **malla**. Aprendes a controlar el tamaño de los elementos en toda la pieza y en zonas concretas, la diferencia entre elementos lineales, parabólicos, tetraedros, hexaedros y láminas, cómo juzgar la calidad de una malla, cómo hacer un estudio de **convergencia** (refinar hasta que el resultado deje de cambiar) y cómo reconocer y tratar **singularidades**, el error más común en FEA: tensiones "infinitas" que no existen.
 
@@ -15,7 +15,7 @@
 
 ## Control global y local de malla
 
-#### 🌳 Configuración de malla: cada campo
+#### Configuración de malla: cada campo
 
 - **Tamaño medio de elemento**: fracción de la diagonal de la caja que envuelve el modelo. 0,1 por defecto; 0,05 da el doble de detalle (y unas 8 veces más elementos).
 - **Tamaño mínimo de elemento**: fracción del tamaño medio; permite elementos más pequeños en detalles finos.
@@ -58,7 +58,7 @@
 
 ## Convergencia de malla (h-adaptativa)
 
-#### 🌳 Configuración de convergencia: cada campo
+#### Configuración de convergencia: cada campo
 
 - **Número máximo de refinamientos h**: cuántas veces vuelve a mallar más fino donde hace falta (0 = sin convergencia; 2 a 4 típico).
 - **Criterio de detención (%)**: si el resultado cambia menos de este porcentaje entre dos refinamientos, para.
@@ -84,4 +84,4 @@
 
 ---
 
-[← 8. Análisis estático estructural (Análisis de tensión)](09_tension.md) · [🏠 Índice](../README.md) · [10. Análisis avanzados con Inventor Nastran →](11_nastran.md)
+Anterior: [8. Análisis estático estructural (Análisis de tensión)](09_tension.md) | [Índice](../README.md) | Siguiente: [10. Análisis avanzados con Inventor Nastran](11_nastran.md)

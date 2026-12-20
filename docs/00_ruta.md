@@ -1,8 +1,8 @@
-[🏠 Índice](../README.md) · [0. Preparación: antes de dibujar la primera línea →](01_preparacion.md)
+[Índice](../README.md) | Siguiente: [0. Preparación: antes de dibujar la primera línea](01_preparacion.md)
 
 <a id="ruta"></a>
 
-# Ruta de aprendizaje: de novato a maestro
+# Ruta de aprendizaje
 
 **En este módulo:** [Cómo leer este manual](#r-leer) · [Los cinco niveles](#r-niveles)
 
@@ -12,18 +12,18 @@ Inventor es un programa de **diseño mecánico 3D paramétrico**: dibujas piezas
 
 ## Cómo leer este manual
 
-Cada módulo empieza con un recuadro de nota que resume **qué vas a poder hacer**. Después vienen los **árboles de opciones**: cada botón de Inventor con lo que hace, sus parámetros y los subparámetros de cada uno, en este formato:
+Cada módulo empieza con un resumen de lo que cubre. Después vienen los **árboles de opciones**: cada botón de Inventor con lo que hace, sus parámetros y los subparámetros de cada uno, en este formato:
 
-#### 🌳 Ejemplo de árbol
+#### Ejemplo de árbol
 
 - **Opción (botón de la cinta)**: qué hace el comando y cuándo usarlo.
-  - ↳ **Parámetro**: un campo o casilla del cuadro de diálogo de ese comando.
-    - ↳ *Subparámetro*: una opción dentro de ese campo (por ejemplo, cada valor de una lista desplegable).
-  - ↳ **Otro parámetro**: …
+  - **Parámetro**: un campo o casilla del cuadro de diálogo de ese comando.
+    - *Subparámetro*: una opción dentro de ese campo (por ejemplo, cada valor de una lista desplegable).
+  - **Otro parámetro**: …
 
-**Opción / comando** → ↳ **parámetro** → ↳ *subparámetro*
+Niveles: **opción o comando**, **parámetro** (primera sangría) y *subparámetro* (segunda sangría).
 
-Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés, porque los tutoriales de internet suelen estar en inglés. Las secciones con pasos numerados son recetas que se hicieron de verdad en el proyecto modelo: síguelas con Inventor abierto.
+Los nombres van en español como en Inventor 2024 y, entre paréntesis, en inglés, porque los tutoriales de internet suelen estar en inglés. Los pasos numerados corresponden a lo que se hizo en el proyecto modelo; conviene seguirlos con Inventor abierto.
 
 <a id="r-niveles"></a>
 
@@ -39,4 +39,4 @@ Los nombres van en español como en Inventor 2024 y, entre paréntesis, en ingl�
 
 ---
 
-[🏠 Índice](../README.md) · [0. Preparación: antes de dibujar la primera línea →](01_preparacion.md)
+[Índice](../README.md) | Siguiente: [0. Preparación: antes de dibujar la primera línea](01_preparacion.md)

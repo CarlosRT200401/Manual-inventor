@@ -1,4 +1,4 @@
-[← 0. Preparación: antes de dibujar la primera línea](01_preparacion.md) · [🏠 Índice](../README.md) · [2. Chapa, estructuras, tuberías y Design Accelerator →](03_especiales.md)
+Anterior: [0. Preparación: antes de dibujar la primera línea](01_preparacion.md) | [Índice](../README.md) | Siguiente: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.md)
 
 <a id="piezas"></a>
 
@@ -9,11 +9,11 @@
 Se construye la base **MR-001** completamente parametrizada: cambiando un número (largo, ancho, diámetro del eje) todo el modelo se recalcula sin errores.
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > Una **pieza** (.ipt) se construye siempre igual: **boceto 2D** con medidas, luego una **operación** que lo convierte en sólido (extrusión, revolución, barrido...) y después operaciones que lo modifican (agujeros, empalmes, patrones, vaciados). En este módulo aprendes a dibujar bocetos que no se deforman (totalmente restringidos), a gobernar todo con **parámetros** y fórmulas, a usar cada operación del panel Crear y Modificar, a crear planos y ejes de trabajo cuando no hay una cara donde dibujar, a hacer **variantes** de una misma pieza (estados de modelo, Excel), a trabajar con **varios cuerpos** en una pieza y repartirlos en piezas separadas, y a modelar formas orgánicas con **superficies** y **forma libre**.
 >
-> Al terminar podrás modelar el 90% de las piezas mecánicas que existen: placas, ejes, carcasas, soportes, tapas, mangos y tolvas, y cambiar sus medidas en segundos sin que nada falle.
+> Con esto se pueden modelar la mayoría de las piezas mecánicas habituales (placas, ejes, carcasas, soportes, tapas, mangos y tolvas) y cambiar sus medidas sin que el modelo falle.
 
 <a id="m-intencion"></a>
 
@@ -34,21 +34,21 @@ Se construye la base **MR-001** completamente parametrizada: cambiando un númer
 
 ## Parámetros de usuario y ecuaciones `probado`
 
-#### 🌳 Cuadro Parámetros (fx): qué es cada columna
+#### Cuadro Parámetros (fx): qué es cada columna
 
 - **Parámetros del modelo**: los crea Inventor al acotar (d0, d1, d2...). Puedes renombrarlos.
 - **Parámetros de usuario**: los creas tú para gobernar el diseño (L, Anc, esp).
 - **Parámetros de referencia**: cotas conducidas; solo lectura.
 - **Parámetros vinculados**: vienen de un Excel o de otra pieza (derivada).
 - **Columnas**: cada fila es un parámetro.
-  - ↳ **Nombre**: sin espacios; evita nombres de unidades (A, Lb, dag, Wb, m, s, e).
-  - ↳ **Unidad / Tipo**: mm, deg, ul (sin unidad, para cantidades), texto o verdadero/falso.
-  - ↳ **Ecuación**: número o fórmula: `L/2 - mx`, `ceil(L/100)`.
-  - ↳ **Valor nominal**: resultado calculado.
-  - ↳ **Tolerancia**: nominal, superior, inferior o media; el modelo se puede regenerar en cualquiera.
-  - ↳ **Clave**: lo marca como importante (filtros, iLogic, piezas derivadas).
-  - ↳ **Exportar**: lo convierte en iProperty personalizada (sale en la lista de piezas y cajetín).
-  - ↳ **Comentario**: explica la regla de diseño.
+  - **Nombre**: sin espacios; evita nombres de unidades (A, Lb, dag, Wb, m, s, e).
+  - **Unidad / Tipo**: mm, deg, ul (sin unidad, para cantidades), texto o verdadero/falso.
+  - **Ecuación**: número o fórmula: `L/2 - mx`, `ceil(L/100)`.
+  - **Valor nominal**: resultado calculado.
+  - **Tolerancia**: nominal, superior, inferior o media; el modelo se puede regenerar en cualquiera.
+  - **Clave**: lo marca como importante (filtros, iLogic, piezas derivadas).
+  - **Exportar**: lo convierte en iProperty personalizada (sale en la lista de piezas y cajetín).
+  - **Comentario**: explica la regla de diseño.
 - **Añadir numérico / texto / verdadero-falso**: crea un parámetro de usuario de ese tipo.
 - **Vincular**: conecta una hoja de Excel (ver más abajo).
 - **Lista multivalor**: clic derecho en un parámetro > Hacer multivalor: aparece una lista desplegable de valores permitidos.
@@ -77,66 +77,66 @@ Funciones útiles en ecuaciones: `ceil()`, `floor()`, `round()`, `max()`, `min()
 
 ## Boceto totalmente restringido `probado`
 
-#### 🌳 Pestaña Boceto: herramientas de dibujo (panel Crear)
+#### Pestaña Boceto: herramientas de dibujo (panel Crear)
 
 - **Línea (Line, L)**: dibuja segmentos encadenados. Arrastrando desde el final de una línea sale un arco tangente sin cambiar de comando.
 - **Círculo (Circle)**: círculos.
-  - ↳ **Centro**: clic en el centro y otro en el radio.
-  - ↳ **Tangente**: círculo tangente a tres líneas.
+  - **Centro**: clic en el centro y otro en el radio.
+  - **Tangente**: círculo tangente a tres líneas.
 - **Arco (Arc)**: arcos.
-  - ↳ **Tres puntos**: inicio, fin y un punto del arco.
-  - ↳ **Tangente**: arranca tangente a una línea existente.
-  - ↳ **Punto central**: centro, inicio y fin.
+  - **Tres puntos**: inicio, fin y un punto del arco.
+  - **Tangente**: arranca tangente a una línea existente.
+  - **Punto central**: centro, inicio y fin.
 - **Rectángulo (Rectangle)**: rectángulos.
-  - ↳ **Dos puntos**: esquina opuesta a esquina, alineado a los ejes.
-  - ↳ **Tres puntos**: inclinado.
-  - ↳ **Dos puntos centro / tres puntos centro**: desde el centro (ideal para piezas simétricas respecto al origen).
+  - **Dos puntos**: esquina opuesta a esquina, alineado a los ejes.
+  - **Tres puntos**: inclinado.
+  - **Dos puntos centro / tres puntos centro**: desde el centro (ideal para piezas simétricas respecto al origen).
 - **Ranura (Slot)**: agujeros alargados (colisos) en un solo paso: centro a centro, total, punto central, arco.
 - **Spline**: curva suave libre.
-  - ↳ **Interpolación**: pasa por los puntos que marcas.
-  - ↳ **Vértice de control**: los puntos tiran de la curva como imanes; mejor calidad de superficie.
+  - **Interpolación**: pasa por los puntos que marcas.
+  - **Vértice de control**: los puntos tiran de la curva como imanes; mejor calidad de superficie.
 - **Elipse**: centro, eje mayor y eje menor.
 - **Punto (Point)**: puntos sueltos. En Inventor sirven como centro de agujero automático.
 - **Polígono**: polígonos regulares inscritos o circunscritos (tuercas hexagonales).
 - **Texto**: texto para grabados y repujados. Texto geométrico sigue un arco o línea.
 - **Empalme y chaflán 2D**: redondea o achaflana esquinas del boceto (mejor hacerlo en 3D salvo casos concretos).
 - **Proyectar geometría (Project Geometry)**: trae al boceto aristas, ejes o el punto de origen de otras partes del modelo. Clave para que el boceto quede amarrado al resto.
-  - ↳ **Proyectar geometría**: aristas y vértices elegidos.
-  - ↳ **Proyectar aristas de corte**: el contorno donde el plano de boceto corta la pieza.
-  - ↳ **Proyectar en superficie 3D**: envuelve curvas sobre una cara curva.
-  - ↳ **Proyectar DWG**: geometría de un dibujo 2D.
+  - **Proyectar geometría**: aristas y vértices elegidos.
+  - **Proyectar aristas de corte**: el contorno donde el plano de boceto corta la pieza.
+  - **Proyectar en superficie 3D**: envuelve curvas sobre una cara curva.
+  - **Proyectar DWG**: geometría de un dibujo 2D.
 - **Formato**: tipo de línea.
-  - ↳ **Construcción**: líneas auxiliares que no crean sólido (líneas de guía).
-  - ↳ **Línea de centro**: eje de revolución; al acotar a ella sale la cota de diámetro automáticamente.
-  - ↳ **Punto central**: convierte un punto en centro de agujero.
-  - ↳ **Cota de conducción / conducida**: conducción gobierna la geometría; conducida solo informa (entre paréntesis).
+  - **Construcción**: líneas auxiliares que no crean sólido (líneas de guía).
+  - **Línea de centro**: eje de revolución; al acotar a ella sale la cota de diámetro automáticamente.
+  - **Punto central**: convierte un punto en centro de agujero.
+  - **Cota de conducción / conducida**: conducción gobierna la geometría; conducida solo informa (entre paréntesis).
 
-#### 🌳 Pestaña Boceto: modificar, patrón y restricciones
+#### Pestaña Boceto: modificar, patrón y restricciones
 
 - **Modificar**: editar lo dibujado.
-  - ↳ **Mover / Copiar / Girar**: desplaza o rota geometría con punto base.
-  - ↳ **Recortar (Trim)**: borra el tramo de línea entre intersecciones (pasa el cursor por encima y clic).
-  - ↳ **Extender (Extend)**: alarga una línea hasta la siguiente.
-  - ↳ **Partir (Split)**: corta una línea en dos en una intersección.
-  - ↳ **Desfase (Offset)**: copia paralela de un contorno a una distancia (paredes de espesor constante).
-  - ↳ **Escala / Estirar**: cambia tamaño de la geometría seleccionada.
+  - **Mover / Copiar / Girar**: desplaza o rota geometría con punto base.
+  - **Recortar (Trim)**: borra el tramo de línea entre intersecciones (pasa el cursor por encima y clic).
+  - **Extender (Extend)**: alarga una línea hasta la siguiente.
+  - **Partir (Split)**: corta una línea en dos en una intersección.
+  - **Desfase (Offset)**: copia paralela de un contorno a una distancia (paredes de espesor constante).
+  - **Escala / Estirar**: cambia tamaño de la geometría seleccionada.
 - **Patrón**: repetir geometría del boceto.
-  - ↳ **Rectangular**: filas y columnas.
-  - ↳ **Circular**: alrededor de un punto.
-  - ↳ **Simetría (Mirror)**: refleja respecto a una línea y añade restricción simétrica.
+  - **Rectangular**: filas y columnas.
+  - **Circular**: alrededor de un punto.
+  - **Simetría (Mirror)**: refleja respecto a una línea y añade restricción simétrica.
 - **Restringir (Constrain)**: reglas geométricas que fijan la forma sin medidas.
-  - ↳ **Coincidente**: dos puntos juntos o un punto sobre una curva.
-  - ↳ **Colineal**: dos líneas sobre la misma recta.
-  - ↳ **Concéntrica**: arcos o círculos con el mismo centro.
-  - ↳ **Fija**: bloquea la posición (úsala poco; mejor acotar al origen).
-  - ↳ **Paralela / Perpendicular**: entre líneas.
-  - ↳ **Horizontal / Vertical**: respecto a los ejes del boceto.
-  - ↳ **Tangente**: línea o arco que toca sin cortar.
-  - ↳ **Suave (G2)**: tangente y además misma curvatura: transición sin "salto" visual en superficies.
-  - ↳ **Simétrica**: dos elementos espejados respecto a una línea.
-  - ↳ **Igual**: mismas longitudes o radios (cambias uno y cambian todos).
-  - ↳ **Mostrar / Ocultar restricciones**: F8 / F9.
-  - ↳ **Relajar (Relax Mode)**: deja arrastrar geometría ignorando temporalmente restricciones.
+  - **Coincidente**: dos puntos juntos o un punto sobre una curva.
+  - **Colineal**: dos líneas sobre la misma recta.
+  - **Concéntrica**: arcos o círculos con el mismo centro.
+  - **Fija**: bloquea la posición (úsala poco; mejor acotar al origen).
+  - **Paralela / Perpendicular**: entre líneas.
+  - **Horizontal / Vertical**: respecto a los ejes del boceto.
+  - **Tangente**: línea o arco que toca sin cortar.
+  - **Suave (G2)**: tangente y además misma curvatura: transición sin "salto" visual en superficies.
+  - **Simétrica**: dos elementos espejados respecto a una línea.
+  - **Igual**: mismas longitudes o radios (cambias uno y cambian todos).
+  - **Mostrar / Ocultar restricciones**: F8 / F9.
+  - **Relajar (Relax Mode)**: deja arrastrar geometría ignorando temporalmente restricciones.
 - **Cota (Dimension, D)**: un solo comando para todas las medidas: clic en una línea da su longitud, en dos líneas la distancia o ángulo, en un círculo el diámetro. Escribe un número, un nombre de parámetro o una fórmula.
 - **Cotas automáticas y restricciones (Automatic Dimensions)**: rellena lo que falta para dejar el boceto totalmente restringido.
 - **Insertar**: imagen, puntos desde Excel, archivo DWG/ACAD.
@@ -163,51 +163,51 @@ Funciones útiles en ecuaciones: `ceil()`, `floor()`, `round()`, `max()`, `min()
 
 ## Extrusión, agujero, patrón, empalme y chaflán `probado`
 
-#### 🌳 Extrusión (Extrude, E): todas las opciones
+#### Extrusión (Extrude, E): todas las opciones
 
 - **Extrusión**: convierte un perfil 2D cerrado en sólido empujándolo en línea recta.
-  - ↳ **Entrada**: qué se extruye.
-    - ↳ *Perfiles*: regiones cerradas del boceto. Clic en varias para extruir varias a la vez.
-    - ↳ *De (From)*: cara o plano desde donde empieza (por defecto el plano del boceto).
-  - ↳ **Comportamiento**: hasta dónde llega.
-    - ↳ *Dirección*: normal, inversa, simétrica (mitad a cada lado) o asimétrica (dos distancias).
-    - ↳ *Distancia*: medida fija o parámetro.
-    - ↳ *Hasta*: hasta una cara o vértice elegido.
-    - ↳ *Hasta siguiente*: hasta la primera cara que encuentra.
-    - ↳ *Pasante (Through All)*: atraviesa todo el sólido (típico de cortes).
-    - ↳ *Entre*: entre dos caras.
-  - ↳ **Salida**: qué hace con el sólido existente.
-    - ↳ *Unir (Join)*: suma material.
-    - ↳ *Cortar (Cut)*: quita material.
-    - ↳ *Intersecar*: deja solo la parte común.
-    - ↳ *Nuevo sólido*: crea un cuerpo aparte (multicuerpo).
-    - ↳ *Sólido / Superficie*: sale sólido o solo una superficie sin espesor.
-  - ↳ **Propiedades avanzadas**: detalles.
-    - ↳ *Ahusamiento (Taper)*: ángulo de inclinación de las paredes (desmoldeo de piezas fundidas o inyectadas).
-    - ↳ *Solución óptima*: cuando hay varias soluciones, la menor.
-    - ↳ *iMate*: crea un punto de unión automático para ensambles.
-  - ↳ **Botón + verde**: aplica y deja el comando abierto para otra extrusión.
+  - **Entrada**: qué se extruye.
+    - *Perfiles*: regiones cerradas del boceto. Clic en varias para extruir varias a la vez.
+    - *De (From)*: cara o plano desde donde empieza (por defecto el plano del boceto).
+  - **Comportamiento**: hasta dónde llega.
+    - *Dirección*: normal, inversa, simétrica (mitad a cada lado) o asimétrica (dos distancias).
+    - *Distancia*: medida fija o parámetro.
+    - *Hasta*: hasta una cara o vértice elegido.
+    - *Hasta siguiente*: hasta la primera cara que encuentra.
+    - *Pasante (Through All)*: atraviesa todo el sólido (típico de cortes).
+    - *Entre*: entre dos caras.
+  - **Salida**: qué hace con el sólido existente.
+    - *Unir (Join)*: suma material.
+    - *Cortar (Cut)*: quita material.
+    - *Intersecar*: deja solo la parte común.
+    - *Nuevo sólido*: crea un cuerpo aparte (multicuerpo).
+    - *Sólido / Superficie*: sale sólido o solo una superficie sin espesor.
+  - **Propiedades avanzadas**: detalles.
+    - *Ahusamiento (Taper)*: ángulo de inclinación de las paredes (desmoldeo de piezas fundidas o inyectadas).
+    - *Solución óptima*: cuando hay varias soluciones, la menor.
+    - *iMate*: crea un punto de unión automático para ensambles.
+  - **Botón + verde**: aplica y deja el comando abierto para otra extrusión.
 
-#### 🌳 Panel Crear: el resto de operaciones de sólido
+#### Panel Crear: el resto de operaciones de sólido
 
 - **Revolución (Revolve, R)**: gira un perfil alrededor de un eje: ejes, poleas, bridas.
-  - ↳ **Perfil**: región cerrada a un lado del eje.
-  - ↳ **Eje**: línea del boceto (mejor línea de centro) o eje de trabajo.
-  - ↳ **Extensión**: completo (360°), ángulo, hasta, entre.
+  - **Perfil**: región cerrada a un lado del eje.
+  - **Eje**: línea del boceto (mejor línea de centro) o eje de trabajo.
+  - **Extensión**: completo (360°), ángulo, hasta, entre.
 - **Barrido (Sweep)**: desplaza un perfil a lo largo de una trayectoria: tubos doblados, asas, juntas tórica.
-  - ↳ **Perfil**: sección (perpendicular a la trayectoria en su inicio).
-  - ↳ **Trayectoria**: curva 2D o 3D abierta o cerrada.
-  - ↳ **Orientación**: trayectoria (el perfil gira con la curva), paralela fija, o guiado por un carril / superficie.
-  - ↳ **Ahusamiento y torsión**: la sección se estrecha o gira a lo largo.
+  - **Perfil**: sección (perpendicular a la trayectoria en su inicio).
+  - **Trayectoria**: curva 2D o 3D abierta o cerrada.
+  - **Orientación**: trayectoria (el perfil gira con la curva), paralela fija, o guiado por un carril / superficie.
+  - **Ahusamiento y torsión**: la sección se estrecha o gira a lo largo.
 - **Solevación (Loft)**: une dos o más secciones distintas con una forma suave: transiciones rectángulo-círculo, cascos.
-  - ↳ **Secciones**: perfiles en planos distintos (en orden).
-  - ↳ **Carriles**: curvas guía que controlan la forma entre secciones.
-  - ↳ **Línea central**: una curva central guía la transición.
-  - ↳ **Condiciones**: en cada extremo libre, tangente o suave (G2) con caras vecinas; con ángulo y peso.
-  - ↳ **Transición**: asignación de puntos entre secciones para evitar torsiones.
+  - **Secciones**: perfiles en planos distintos (en orden).
+  - **Carriles**: curvas guía que controlan la forma entre secciones.
+  - **Línea central**: una curva central guía la transición.
+  - **Condiciones**: en cada extremo libre, tangente o suave (G2) con caras vecinas; con ángulo y peso.
+  - **Transición**: asignación de puntos entre secciones para evitar torsiones.
 - **Bobina (Coil)**: hélices: muelles, roscas reales, serpentines.
-  - ↳ **Tipo**: paso y revolución, revolución y altura, paso y altura, espiral.
-  - ↳ **Extremos**: natural o plano (muelles rectificados).
+  - **Tipo**: paso y revolución, revolución y altura, paso y altura, espiral.
+  - **Extremos**: natural o plano (muelles rectificados).
 - **Repujado (Emboss)**: texto o forma en relieve o grabada sobre una cara, incluso curva.
 - **Calcomanía (Decal)**: pega una imagen (logo) sobre una cara.
 - **Derivar (Derive)**: trae otra pieza o ensamble como cuerpo base (ver más abajo).
@@ -215,27 +215,27 @@ Funciones útiles en ecuaciones: `ceil()`, `floor()`, `round()`, `max()`, `min()
 - **Nervio (Rib)**: nervios de refuerzo a partir de una sola línea abierta; calcula solo hasta dónde llegar.
 - **Desbobinar (Unwrap)**: aplana una superficie curva (etiquetas, piezas de tela o cuero).
 
-#### 🌳 Panel Modificar
+#### Panel Modificar
 
 - **Agujero (Hole, H)**: agujeros normalizados.
-  - ↳ **Posición**: desde puntos de boceto, en una cara con dos aristas de referencia, concéntrico a una arista circular, o en un punto.
-  - ↳ **Tipo**: simple, holgura (para tornillo según norma), roscado, cónico (rosca de tubería).
-  - ↳ **Asiento**: ninguno, escariado (counterbore, cabeza cilíndrica), refrentado (spotface) o avellanado (countersink, cabeza cónica).
-  - ↳ **Comportamiento**: distancia, pasante, hasta; punta plana o en ángulo (118°).
-  - ↳ **Rosca**: norma (ISO métrica), tamaño, paso, clase, mano derecha o izquierda, rosca completa.
-  - ↳ **Holgura**: norma del tornillo, tipo de sujeción y ajuste (cerrado, normal, holgado).
-  - ↳ **iMate y operación de agujero**: sirve después para tablas de agujeros y notas automáticas en el plano.
+  - **Posición**: desde puntos de boceto, en una cara con dos aristas de referencia, concéntrico a una arista circular, o en un punto.
+  - **Tipo**: simple, holgura (para tornillo según norma), roscado, cónico (rosca de tubería).
+  - **Asiento**: ninguno, escariado (counterbore, cabeza cilíndrica), refrentado (spotface) o avellanado (countersink, cabeza cónica).
+  - **Comportamiento**: distancia, pasante, hasta; punta plana o en ángulo (118°).
+  - **Rosca**: norma (ISO métrica), tamaño, paso, clase, mano derecha o izquierda, rosca completa.
+  - **Holgura**: norma del tornillo, tipo de sujeción y ajuste (cerrado, normal, holgado).
+  - **iMate y operación de agujero**: sirve después para tablas de agujeros y notas automáticas en el plano.
 - **Empalme (Fillet)**: redondea aristas.
-  - ↳ **Arista**: radio constante, variable (diferentes radios a lo largo) o retroceso (en esquinas donde se juntan 3 aristas).
-    - ↳ *Seleccionar modo*: arista, bucle (contorno de una cara) u operación (todas las aristas de una operación).
-    - ↳ *Tipo de transición*: suave (G2) o tangente (G1).
-  - ↳ **Cara**: empalme entre dos caras que no comparten arista.
-  - ↳ **Completo**: redondea entera una cara central entre dos laterales (puntas de nervios).
+  - **Arista**: radio constante, variable (diferentes radios a lo largo) o retroceso (en esquinas donde se juntan 3 aristas).
+    - *Seleccionar modo*: arista, bucle (contorno de una cara) u operación (todas las aristas de una operación).
+    - *Tipo de transición*: suave (G2) o tangente (G1).
+  - **Cara**: empalme entre dos caras que no comparten arista.
+  - **Completo**: redondea entera una cara central entre dos laterales (puntas de nervios).
 - **Chaflán (Chamfer)**: achaflana aristas: distancia, distancia y ángulo, o dos distancias.
 - **Vaciado (Shell)**: vacía un sólido dejando paredes de espesor uniforme: cajas, carcasas.
-  - ↳ **Eliminar caras**: las caras abiertas.
-  - ↳ **Espesor**: interior, exterior o ambos lados.
-  - ↳ **Espesor único**: caras con otro espesor.
+  - **Eliminar caras**: las caras abiertas.
+  - **Espesor**: interior, exterior o ambos lados.
+  - **Espesor único**: caras con otro espesor.
 - **Inclinación de cara (Face Draft)**: inclina caras existentes para desmoldeo: dirección de desmoldeo, caras y ángulo.
 - **Rosca (Thread)**: rosca cosmética (dibujo de rosca en una cara cilíndrica, sin modelar los hilos). Ligera y sale bien en planos.
 - **Partir (Split)**: corta caras o el sólido con un plano o superficie; puede quitar un lado o crear dos cuerpos.
@@ -247,23 +247,23 @@ Funciones útiles en ecuaciones: `ceil()`, `floor()`, `round()`, `max()`, `min()
 - **Escala**: escala uniforme o no uniforme de un cuerpo.
 - **Directo (Direct Edit)**: mueve, gira o escala caras arrastrando, ideal para STEP importados.
 
-#### 🌳 Patrón y Trabajo (planos, ejes, puntos)
+#### Patrón y Trabajo (planos, ejes, puntos)
 
 - **Patrón rectangular**: repite operaciones o cuerpos en una o dos direcciones.
-  - ↳ **Operaciones / cuerpos**: qué se repite.
-  - ↳ **Dirección 1 / 2**: arista, eje o plano; recuento y separación (o longitud total con "Distancia").
-  - ↳ **Ocurrencia inicial**: punto de arranque distinto.
-  - ↳ **Método de cálculo**: optimizado (rápido, copias idénticas), idéntico (mismo final), ajustar (cada copia se recalcula contra la geometría: necesario si las copias terminan en caras distintas).
+  - **Operaciones / cuerpos**: qué se repite.
+  - **Dirección 1 / 2**: arista, eje o plano; recuento y separación (o longitud total con "Distancia").
+  - **Ocurrencia inicial**: punto de arranque distinto.
+  - **Método de cálculo**: optimizado (rápido, copias idénticas), idéntico (mismo final), ajustar (cada copia se recalcula contra la geometría: necesario si las copias terminan en caras distintas).
 - **Patrón circular**: alrededor de un eje: recuento, ángulo total, en medio plano o simétrico.
 - **Patrón de boceto**: repite en cada punto de un boceto (agujeros sin orden regular).
 - **Simetría (Mirror)**: refleja operaciones o cuerpos respecto a un plano.
 - **Plano de trabajo (Work Plane)**: plano auxiliar cuando no hay cara donde dibujar.
-  - ↳ **Desfase desde plano**: paralelo a una distancia.
-  - ↳ **Ángulo con plano alrededor de arista**: plano girado.
-  - ↳ **Tangente a superficie**: tocando un cilindro.
-  - ↳ **Plano medio entre dos planos**: plano de simetría.
-  - ↳ **Normal a curva en punto**: para perfiles de barrido.
-  - ↳ **Tres puntos / dos aristas coplanares**: planos libres.
+  - **Desfase desde plano**: paralelo a una distancia.
+  - **Ángulo con plano alrededor de arista**: plano girado.
+  - **Tangente a superficie**: tocando un cilindro.
+  - **Plano medio entre dos planos**: plano de simetría.
+  - **Normal a curva en punto**: para perfiles de barrido.
+  - **Tres puntos / dos aristas coplanares**: planos libres.
 - **Eje de trabajo (Work Axis)**: eje por una cara cilíndrica, dos puntos, intersección de dos planos o normal a un plano por un punto.
 - **Punto de trabajo (Work Point)**: en vértices, intersecciones o centros de bucle.
 - **SCU (UCS)**: sistema de coordenadas de usuario: un origen propio para referenciar operaciones.
@@ -320,23 +320,23 @@ Con la misma lógica se agregó el **alojamiento** (círculo `D_boss` extruido `
 
 ## Material e iProperties `probado`
 
-#### 🌳 iProperties: pestaña por pestaña
+#### iProperties: pestaña por pestaña
 
 - **General**: nombre de archivo, ubicación, fechas.
 - **Resumen**: título, asunto, autor, empresa, comentarios.
 - **Proyecto**: datos de ingeniería.
-  - ↳ **Número de pieza**: código único (MR-001). Sale en la lista de piezas.
-  - ↳ **Descripción**: texto descriptivo de la lista de piezas.
-  - ↳ **Diseñador, ingeniero, revisión, proyecto**: datos para el cajetín.
-  - ↳ **Coste estimado, proveedor, URL**: datos de compras.
+  - **Número de pieza**: código único (MR-001). Sale en la lista de piezas.
+  - **Descripción**: texto descriptivo de la lista de piezas.
+  - **Diseñador, ingeniero, revisión, proyecto**: datos para el cajetín.
+  - **Coste estimado, proveedor, URL**: datos de compras.
 - **Estado**: estado del diseño, revisado por, fecha de aprobación.
 - **Personalizada**: campos propios (tratamiento, acabado, peso en bruto...). Pueden ser texto, número, fecha o sí/no.
 - **Guardar**: miniatura del archivo.
 - **Física**: propiedades de masa.
-  - ↳ **Material**: el asignado.
-  - ↳ **Actualizar**: recalcula masa, área, volumen.
-  - ↳ **Centro de gravedad**: coordenadas X, Y, Z.
-  - ↳ **Momentos de inercia principales y respecto a ejes**: para cálculos dinámicos.
+  - **Material**: el asignado.
+  - **Actualizar**: recalcula masa, área, volumen.
+  - **Centro de gravedad**: coordenadas X, Y, Z.
+  - **Momentos de inercia principales y respecto a ejes**: para cálculos dinámicos.
 
 1. Barra rápida (arriba): lista **Material** › Acero. La lista **Aspecto** solo cambia el color, no la masa.
 2. **Archivo › iProperties**: pestaña **Proyecto** (Número de pieza MR-001, Descripción, Diseñador), **Física** (masa, centro de gravedad, inercias; pulsa Actualizar), **Personalizada** (campos propios para cajetín y BOM).
@@ -396,15 +396,15 @@ Con la misma lógica se agregó el **alojamiento** (círculo `D_boss` extruido `
 
 ## Estados de modelo `probado`
 
-#### 🌳 Estados de modelo (Model States)
+#### Estados de modelo (Model States)
 
 - **Estado maestro**: el estado original; siempre existe.
 - **Nuevo estado**: clic derecho en Estados del modelo > Nuevo. Hereda todo del activo.
 - **Qué puede cambiar en un estado**: todo lo siguiente es independiente por estado.
-  - ↳ **Supresión de operaciones**: una versión con agujeros, otra sin ellos.
-  - ↳ **Valores de parámetros**: largo 50 / 80 / 120.
-  - ↳ **iProperties**: número de pieza distinto por variante.
-  - ↳ **Material**: versión en acero y en aluminio.
+  - **Supresión de operaciones**: una versión con agujeros, otra sin ellos.
+  - **Valores de parámetros**: largo 50 / 80 / 120.
+  - **iProperties**: número de pieza distinto por variante.
+  - **Material**: versión en acero y en aluminio.
 - **Tabla (Edit via Spreadsheet)**: clic derecho > Editar mediante hoja de cálculo: todos los estados en un Excel interno, filas = estados, columnas = parámetros y supresiones.
 - **Ámbito de edición**: al editar, "este estado" o "todos los estados".
 - **Estado de sustitución (en ensambles)**: versión simplificada de un ensamble pesado.
@@ -431,7 +431,7 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 ## Multicuerpo y Crear componentes `probado`
 
-#### 🌳 Crear componentes (Make Components)
+#### Crear componentes (Make Components)
 
 - **Selección de cuerpos**: qué cuerpos de la pieza multicuerpo pasan a ser piezas.
 - **Ensamble de destino**: nuevo .iam o insertar en uno existente.
@@ -466,18 +466,18 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 ## Derivar y esqueletos maestros `probado`
 
-#### 🌳 Derivar componente (Derive)
+#### Derivar componente (Derive)
 
 - **Archivo de origen**: pieza o ensamble del que se toma la geometría.
 - **Estilo de derivación**: cómo se trae.
-  - ↳ **Un único sólido**: une todo en un cuerpo.
-  - ↳ **Mantener cuerpos sólidos**: conserva cada cuerpo por separado.
-  - ↳ **Superficies**: trae caras como superficies (referencia).
+  - **Un único sólido**: une todo en un cuerpo.
+  - **Mantener cuerpos sólidos**: conserva cada cuerpo por separado.
+  - **Superficies**: trae caras como superficies (referencia).
 - **Lista de contenido**: árbol con casillas.
-  - ↳ **Cuerpos sólidos**: incluir, excluir o restar cada cuerpo.
-  - ↳ **Bocetos, operaciones de trabajo**: traer planos y bocetos del esqueleto.
-  - ↳ **Parámetros**: traer parámetros (aparecen como vinculados).
-  - ↳ **iMates**: puntos de unión.
+  - **Cuerpos sólidos**: incluir, excluir o restar cada cuerpo.
+  - **Bocetos, operaciones de trabajo**: traer planos y bocetos del esqueleto.
+  - **Parámetros**: traer parámetros (aparecen como vinculados).
+  - **iMates**: puntos de unión.
 - **Escala**: factor de escala (útil para moldes con contracción).
 - **Simetría**: deriva la versión espejo (pieza izquierda a partir de la derecha).
 - **Estado de modelo**: qué estado del origen usar.
@@ -505,13 +505,13 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 ## Superficies: solevación, parche y coser `probado`
 
-#### 🌳 Superficies: panel Superficie
+#### Superficies: panel Superficie
 
 - **Superficie de extrusión, revolución, barrido, solevación**: las mismas operaciones de sólido con salida "Superficie".
 - **Parche (Patch)**: rellena un contorno cerrado de aristas con una superficie; condiciones de borde libre, tangente o suave.
 - **Coser (Stitch)**: une superficies que se tocan en sus bordes en una sola; si cierran un volumen se convierten en sólido.
-  - ↳ **Tolerancia máxima**: hueco máximo que se puede cerrar.
-  - ↳ **Mantener como superficie**: no convertir a sólido.
+  - **Tolerancia máxima**: hueco máximo que se puede cerrar.
+  - **Mantener como superficie**: no convertir a sólido.
 - **Esculpir (Sculpt)**: añade o quita material del sólido usando superficies como límites.
 - **Recortar superficie (Trim Surface)**: corta una superficie con otra o con curvas.
 - **Alargar superficie (Extend)**: prolonga los bordes, natural o lineal.
@@ -576,14 +576,14 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 ## Análisis de cebra, curvatura y ángulo de salida `probado`
 
-#### 🌳 Pestaña Inspeccionar: análisis de calidad
+#### Pestaña Inspeccionar: análisis de calidad
 
 - **Medir (Measure)**: distancia, ángulo, bucle, área, región. Mide entre lo que selecciones.
 - **Región (Region Properties)**: área, perímetro e inercias de un boceto.
 - **Cebra (Zebra)**: rayas reflejadas sobre las caras; si las rayas se quiebran en una arista no hay tangencia, si se doblan bruscamente no hay curvatura continua.
-  - ↳ **Dirección**: horizontal, vertical o radial.
-  - ↳ **Grosor y opacidad**: aspecto de las rayas.
-  - ↳ **Calidad**: baja a alta.
+  - **Dirección**: horizontal, vertical o radial.
+  - **Grosor y opacidad**: aspecto de las rayas.
+  - **Calidad**: baja a alta.
 - **Ángulo de salida (Draft)**: colorea caras según su inclinación respecto a una dirección de desmoldeo; muestra caras sin salida.
 - **Curvatura (Curvature)**: dibuja "peines" perpendiculares a las aristas; el peine debe ser continuo y sin saltos.
 - **Superficie (Gaussian)**: mapa de colores de curvatura gaussiana: detecta zonas planas, abolladuras.
@@ -613,12 +613,12 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 ## Forma libre (T-Splines)
 
-#### 🌳 Forma libre (Freeform / T-Splines)
+#### Forma libre (Freeform / T-Splines)
 
 - **Primitivas**: punto de partida de la forma.
-  - ↳ **Caja, Plano, Cilindro, Esfera, Toroide, Quadball**: con número de caras en cada dirección (más caras = más control, pero más pesado).
-  - ↳ **Cara**: dibujar caras sueltas.
-  - ↳ **Convertir**: transforma una cara o sólido en forma libre.
+  - **Caja, Plano, Cilindro, Esfera, Toroide, Quadball**: con número de caras en cada dirección (más caras = más control, pero más pesado).
+  - **Cara**: dibujar caras sueltas.
+  - **Convertir**: transforma una cara o sólido en forma libre.
 - **Editar forma (Edit Form)**: arrastra caras, aristas o vértices con el manipulador (mover, girar, escalar). Con Alt+arrastrar extruye caras nuevas.
 - **Subdividir**: divide caras para tener más control local.
 - **Insertar arista / punto**: añade líneas de control.
@@ -647,4 +647,4 @@ Sustituyen a iParts y niveles de detalle (desde 2022): un mismo archivo guarda v
 
 ---
 
-[← 0. Preparación: antes de dibujar la primera línea](01_preparacion.md) · [🏠 Índice](../README.md) · [2. Chapa, estructuras, tuberías y Design Accelerator →](03_especiales.md)
+Anterior: [0. Preparación: antes de dibujar la primera línea](01_preparacion.md) | [Índice](../README.md) | Siguiente: [2. Chapa, estructuras, tuberías y Design Accelerator](03_especiales.md)

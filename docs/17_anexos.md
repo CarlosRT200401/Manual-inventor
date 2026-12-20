@@ -1,4 +1,4 @@
-[← 15. Tecnologías nuevas y hacia dónde va el diseño mecánico](16_nuevas.md) · [🏠 Índice](../README.md)
+Anterior: [15. Tecnologías nuevas y hacia dónde va el diseño mecánico](16_nuevas.md) | [Índice](../README.md)
 
 <a id="anexos"></a>
 
@@ -53,4 +53,4 @@ Los atajos se personalizan en **Herramientas › Personalizar › Teclado**.
 
 ---
 
-[← 15. Tecnologías nuevas y hacia dónde va el diseño mecánico](16_nuevas.md) · [🏠 Índice](../README.md)
+Anterior: [15. Tecnologías nuevas y hacia dónde va el diseño mecánico](16_nuevas.md) | [Índice](../README.md)

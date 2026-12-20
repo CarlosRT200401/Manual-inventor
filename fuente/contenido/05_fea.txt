@@ -5,7 +5,7 @@ En este módulo entiendes los conceptos sin necesidad de matemáticas avanzadas,
 
 === html after=fea-fund
 <h3 id="f-novato">FEA explicado para quien empieza</h3>
-<p>Imagina la pieza hecha de miles de cubitos de gelatina unidos entre sí. Si empujas un lado, cada cubito se aplasta un poco y empuja a sus vecinos. FEA hace exactamente eso con ecuaciones: calcula cuánto se mueve cada esquina de cada cubito (los <b>nodos</b>) y, de ahí, cuánto se estira o comprime el material en cada punto. Lo único que tú decides es <b>dónde está sujeta</b> la pieza, <b>qué fuerzas</b> recibe y <b>de qué material</b> es. Si alguna de esas tres cosas está mal, el resultado será bonito pero falso.</p>
+<p>Imagina la pieza hecha de miles de cubitos de gelatina unidos entre sí. Si empujas un lado, cada cubito se aplasta un poco y empuja a sus vecinos. FEA hace exactamente eso con ecuaciones: calcula cuánto se mueve cada esquina de cada cubito (los <b>nodos</b>) y, de ahí, cuánto se estira o comprime el material en cada punto. Lo que tú defines es <b>dónde está sujeta</b> la pieza, <b>qué fuerzas</b> recibe y <b>de qué material</b> es. Si alguna de esas tres cosas está mal, el resultado no será válido aunque se vea correcto.</p>
 
 === tree after=f-novato title="Vocabulario mínimo de FEA"
 Malla (Mesh) :: la pieza dividida en pequeños elementos (tetraedros). Más fina = más precisa pero más lenta.
@@ -36,7 +36,7 @@ Desfase (Offset) :: crea la lámina desde una cara exterior con espesor hacia de
 Partir caras (Split Face) :: crea una zona exacta en una cara para aplicar una carga solo ahí (la huella de un tornillo, una arandela).
 
 === intro section=tension
-<b>Análisis de tensión</b> es el FEA que viene con Inventor. Sirve para piezas y ensambles con <b>material lineal</b> (no plástico) y cargas que no cambian con el tiempo: lo que necesita el 80% de las piezas de máquinas. Aquí aprendes cada opción: crear el estudio, asignar materiales, todas las <b>restricciones</b> (fija, pasador, sin fricción), todas las <b>cargas</b> (fuerza, presión, rodamiento, momento, gravedad, aceleraciones, remota), <b>contactos</b> entre piezas de un ensamble, malla, simulación, <b>resultados</b> e <b>informe</b>. También el <b>análisis modal</b> (frecuencias naturales) y el análisis de vigas para estructuras.
+<b>Análisis de tensión</b> es el FEA que viene con Inventor. Sirve para piezas y ensambles con <b>material lineal</b> (no plástico) y cargas que no cambian con el tiempo: que es el caso de muchas piezas de máquinas. Aquí aprendes cada opción: crear el estudio, asignar materiales, todas las <b>restricciones</b> (fija, pasador, sin fricción), todas las <b>cargas</b> (fuerza, presión, rodamiento, momento, gravedad, aceleraciones, remota), <b>contactos</b> entre piezas de un ensamble, malla, simulación, <b>resultados</b> e <b>informe</b>. También el <b>análisis modal</b> (frecuencias naturales) y el análisis de vigas para estructuras.
 
 === tree after=tension title="Cinta Análisis de tensión: botón por botón"
 Crear estudio (Create Study) :: define un análisis nuevo. Puede haber varios por pieza.
@@ -129,7 +129,7 @@ Herramientas de visualización :: cómo mirar los resultados.
   <li>Mira en este orden: <b>desplazamiento</b> (deformada creíble, décimas o centésimas de mm), <b>fuerzas de reacción</b> (suman 3 000 N), <b>Von Mises</b> (dónde está el máximo), <b>factor de seguridad</b> mínimo y <b>gráfico de convergencia</b> (plano).</li>
   <li>Compara con el cálculo a mano del módulo 14 (orden de 3,5 MPa en flexión del alojamiento). Si coincide en orden de magnitud, genera el <b>Informe</b>.</li>
 </ol>
-<div class="tip"><b>Por qué la receta usa Pasador + Sin fricción y no Fija</b>Fija hace infinitamente rígida la cara. El borde de la cara fijada siempre muestra una tensión alta que no existe en la realidad (singularidad de restricción). Con apoyos realistas el máximo aparece donde de verdad está: en el empalme del alojamiento.</div>
+<div class="tip"><b>Por qué la receta usa Pasador + Sin fricción y no Fija</b>Fija hace infinitamente rígida la cara. El borde de la cara fijada siempre muestra una tensión alta que no existe en la realidad (singularidad de restricción). Con apoyos realistas el máximo aparece donde realmente está: en el empalme del alojamiento.</div>
 
 <h3 id="t-modal">Análisis modal (frecuencias naturales) dentro de Análisis de tensión</h3>
 <ol class="steps">
@@ -218,7 +218,7 @@ Optimización y estudios de parámetros :: variar parámetros y comparar.
 ¿Aguanta el transporte en camión o un sismo? :: vibración aleatoria (PSD) o espectro de respuesta.
 
 === intro section=dinamica
-La <b>Simulación dinámica</b> convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. Responde preguntas como "¿qué par necesita el motor para arrancar?", "¿qué fuerza soporta este rodamiento en el pico?" o "¿a qué velocidad golpea esta pieza?". Aprendes a convertir uniones en juntas, a imponer movimientos con perfiles de velocidad (<b>Input Grapher</b>), a leer fuerzas y velocidades en el tiempo (<b>Output Grapher</b>) y a <b>exportar esas cargas al análisis de tensión</b>, cerrando el ciclo movimiento → resistencia.
+La <b>Simulación dinámica</b> convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. Responde preguntas como "¿qué par necesita el motor para arrancar?", "¿qué fuerza soporta este rodamiento en el pico?" o "¿a qué velocidad golpea esta pieza?". Aprendes a convertir uniones en juntas, a imponer movimientos con perfiles de velocidad (<b>Input Grapher</b>), a leer fuerzas y velocidades en el tiempo (<b>Output Grapher</b>) y a <b>exportar esas cargas al análisis de tensión</b>, de modo que el cálculo de movimiento alimenta el de resistencia.
 
 === tree after=dinamica title="Simulación dinámica: cinta y navegador"
 Juntas (Joints) :: cómo se mueven las piezas entre sí.

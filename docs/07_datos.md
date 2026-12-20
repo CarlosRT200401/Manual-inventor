@@ -1,4 +1,4 @@
-[← 5. Documentación técnica 2D y manufactura](06_dibujo.md) · [🏠 Índice](../README.md) · [7. Fundamentos y preparación de la geometría para FEA →](08_fea-fund.md)
+Anterior: [5. Documentación técnica 2D y manufactura](06_dibujo.md) | [Índice](../README.md) | Siguiente: [7. Fundamentos y preparación de la geometría para FEA](08_fea-fund.md)
 
 <a id="datos"></a>
 
@@ -9,7 +9,7 @@
 La configuración del .ipj está en [Preparación](01_preparacion.md#p-ipj). Aquí, cómo reparar y versionar.
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
 > Cuando un proyecto crece aparecen problemas que no son de modelado: piezas que "no se encuentran", archivos copiados que apuntan al original, varias personas editando lo mismo, versiones que se pierden. Aquí aprendes a **reparar vínculos rotos**, a renombrar y copiar diseños sin romperlos con **Design Assistant** y **Pack and Go**, a migrar archivos a una versión nueva y los conceptos de **Vault**: proteger y desproteger archivos (check-in / check-out) para que dos personas no editen lo mismo, revisiones, estados de ciclo de vida y aprobación.
 
@@ -17,13 +17,13 @@ La configuración del .ipj está en [Preparación](01_preparacion.md#p-ipj). Aqu
 
 ## Resolución de vínculos rotos y migración de versiones
 
-#### 🌳 Herramientas de gestión de archivos
+#### Herramientas de gestión de archivos
 
 - **Resolver vínculo (Resolve Link)**: al abrir un ensamble con piezas no encontradas, Inventor pregunta: busca el archivo, salta o sustituye. Con "Usar ruta en sesión" corrige todos los iguales.
 - **Design Assistant**: clic derecho en un archivo en el Explorador de Windows > Design Assistant.
-  - ↳ **Gestionar**: renombra, copia o sustituye archivos y actualiza todas las referencias de los ensambles y planos.
-  - ↳ **Propiedades**: edita iProperties de muchos archivos a la vez.
-  - ↳ **Dónde se usa**: qué ensambles y planos usan una pieza.
+  - **Gestionar**: renombra, copia o sustituye archivos y actualiza todas las referencias de los ensambles y planos.
+  - **Propiedades**: edita iProperties de muchos archivos a la vez.
+  - **Dónde se usa**: qué ensambles y planos usan una pieza.
 - **Pack and Go**: clic derecho en el ensamble > Pack and Go: copia el ensamble con todo lo que necesita (piezas, planos, Centro de contenido) a una carpeta nueva y crea un proyecto propio. Ideal para enviar a un cliente o archivar.
 - **Copiar diseño (Copy Design)**: en Vault, duplica un diseño completo con nombres nuevos.
 - **Programador de tareas**: migrar (abrir y guardar en la versión nueva), actualizar estilos, imprimir lotes.
@@ -39,7 +39,7 @@ La configuración del .ipj está en [Preparación](01_preparacion.md#p-ipj). Aqu
 
 ## Control de revisiones, ciclos de vida y check-in / check-out en Vault `no instalado`
 
-#### 🌳 Vault: conceptos y comandos
+#### Vault: conceptos y comandos
 
 - **Bóveda (Vault)**: base de datos en un servidor con todos los archivos y su historial.
 - **Obtener / Desproteger (Check Out)**: bajas el archivo y lo bloqueas para que nadie más lo edite.
@@ -67,4 +67,4 @@ En esta instalación no aparece el complemento de Vault; el flujo estándar es:
 
 ---
 
-[← 5. Documentación técnica 2D y manufactura](06_dibujo.md) · [🏠 Índice](../README.md) · [7. Fundamentos y preparación de la geometría para FEA →](08_fea-fund.md)
+Anterior: [5. Documentación técnica 2D y manufactura](06_dibujo.md) | [Índice](../README.md) | Siguiente: [7. Fundamentos y preparación de la geometría para FEA](08_fea-fund.md)

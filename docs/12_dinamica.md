@@ -1,37 +1,37 @@
-[← 10. Análisis avanzados con Inventor Nastran](11_nastran.md) · [🏠 Índice](../README.md) · [12. Optimización paramétrica y de forma →](13_optimizacion.md)
+Anterior: [10. Análisis avanzados con Inventor Nastran](11_nastran.md) | [Índice](../README.md) | Siguiente: [12. Optimización paramétrica y de forma](13_optimizacion.md)
 
 <a id="dinamica"></a>
 
 # 11. Simulación dinámica y acoplamiento de cargas `probado`
 
 > [!NOTE]
-> **Qué vas a poder hacer con este tema**
+> **Resumen del módulo**
 >
-> La **Simulación dinámica** convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. Responde preguntas como "¿qué par necesita el motor para arrancar?", "¿qué fuerza soporta este rodamiento en el pico?" o "¿a qué velocidad golpea esta pieza?". Aprendes a convertir uniones en juntas, a imponer movimientos con perfiles de velocidad (**Input Grapher**), a leer fuerzas y velocidades en el tiempo (**Output Grapher**) y a **exportar esas cargas al análisis de tensión**, cerrando el ciclo movimiento → resistencia.
+> La **Simulación dinámica** convierte el ensamble en un mecanismo real: con masas, inercias, motores, muelles, fricción y gravedad. Responde preguntas como "¿qué par necesita el motor para arrancar?", "¿qué fuerza soporta este rodamiento en el pico?" o "¿a qué velocidad golpea esta pieza?". Aprendes a convertir uniones en juntas, a imponer movimientos con perfiles de velocidad (**Input Grapher**), a leer fuerzas y velocidades en el tiempo (**Output Grapher**) y a **exportar esas cargas al análisis de tensión**, de modo que el cálculo de movimiento alimenta el de resistencia.
 
-#### 🌳 Simulación dinámica: cinta y navegador
+#### Simulación dinámica: cinta y navegador
 
 - **Juntas (Joints)**: cómo se mueven las piezas entre sí.
-  - ↳ **Convertir restricciones automáticamente**: transforma uniones y restricciones de ensamble en juntas.
-  - ↳ **Insertar junta**: manual.
-    - ↳ *Juntas estándar*: revolución, prismática, cilíndrica, esférica, plana, punto-línea, soldada (rígida).
-    - ↳ *Juntas de rodadura*: engranajes, cremallera, polea-correa, leva-seguidor con relación de transmisión.
-    - ↳ *Juntas deslizantes*: superficie sobre superficie con contacto continuo.
-    - ↳ *Juntas 2D de contacto*: contacto entre curvas en un plano (levas, trinquetes) con rigidez y restitución.
-    - ↳ *Contacto 3D*: choques entre sólidos (lento; solo donde haga falta).
-    - ↳ *Juntas de fuerza*: muelle, amortiguador, gato (actuador lineal) con rigidez y longitud libre.
-  - ↳ **Editar junta (por grado de libertad)**: pestañas dentro de la junta.
-    - ↳ *Movimiento impuesto*: posición, velocidad o aceleración, constante o por tabla del Input Grapher.
-    - ↳ *Condición inicial*: posición o velocidad al empezar.
-    - ↳ *Muelle / amortiguamiento / fricción*: en la propia junta.
+  - **Convertir restricciones automáticamente**: transforma uniones y restricciones de ensamble en juntas.
+  - **Insertar junta**: manual.
+    - *Juntas estándar*: revolución, prismática, cilíndrica, esférica, plana, punto-línea, soldada (rígida).
+    - *Juntas de rodadura*: engranajes, cremallera, polea-correa, leva-seguidor con relación de transmisión.
+    - *Juntas deslizantes*: superficie sobre superficie con contacto continuo.
+    - *Juntas 2D de contacto*: contacto entre curvas en un plano (levas, trinquetes) con rigidez y restitución.
+    - *Contacto 3D*: choques entre sólidos (lento; solo donde haga falta).
+    - *Juntas de fuerza*: muelle, amortiguador, gato (actuador lineal) con rigidez y longitud libre.
+  - **Editar junta (por grado de libertad)**: pestañas dentro de la junta.
+    - *Movimiento impuesto*: posición, velocidad o aceleración, constante o por tabla del Input Grapher.
+    - *Condición inicial*: posición o velocidad al empezar.
+    - *Muelle / amortiguamiento / fricción*: en la propia junta.
 - **Cargas**: fuerza y par externos, constantes o función del tiempo; gravedad (por defecto −Y; cambia la dirección).
 - **Input Grapher**: editor gráfico de leyes de movimiento: puntos, rampas, curvas cúbicas, ecuaciones; una ley de arranque suave evita picos de par falsos.
 - **Reproductor de simulación**: tiempo final, número de imágenes, ejecutar, ver en tiempo real o calcular primero.
 - **Output Grapher**: gráficos y tablas de resultados.
-  - ↳ **Variables por junta**: posición, velocidad, aceleración, fuerza y par de reacción, par impulsor.
-  - ↳ **Trazar trayectoria**: curva que sigue un punto (trayectoria de un brazo).
-  - ↳ **Exportar a Excel**: datos numéricos.
-  - ↳ **Exportar a FEA**: seleccionas instantes y la pieza; las cargas aparecen en Análisis de tensión.
+  - **Variables por junta**: posición, velocidad, aceleración, fuerza y par de reacción, par impulsor.
+  - **Trazar trayectoria**: curva que sigue un punto (trayectoria de un brazo).
+  - **Exportar a Excel**: datos numéricos.
+  - **Exportar a FEA**: seleccionas instantes y la pieza; las cargas aparecen en Análisis de tensión.
 - **Configuración de simulación**: precisión, modo de cálculo, gravedad, unidades.
 - **Publicar película**: vídeo AVI o WMV del movimiento.
 - **Excluir de la simulación**: piezas que no influyen (tornillos) para acelerar.
@@ -55,4 +55,4 @@
 
 ---
 
-[← 10. Análisis avanzados con Inventor Nastran](11_nastran.md) · [🏠 Índice](../README.md) · [12. Optimización paramétrica y de forma →](13_optimizacion.md)
+Anterior: [10. Análisis avanzados con Inventor Nastran](11_nastran.md) | [Índice](../README.md) | Siguiente: [12. Optimización paramétrica y de forma](13_optimizacion.md)
